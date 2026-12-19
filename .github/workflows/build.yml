@@ -1,0 +1,107 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+
+jobs:
+  proot:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bangun proot statis
+        run: bash ci/build-proot.sh 2>&1 | tee proot-build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proot
+          path: out/proot
+          compression-level: 0
+      - name: Simpan log bila gagal
+        if: failure()
+        run: |
+          mkdir -p /tmp/bl && cp proot-build.log /tmp/bl/build.log && echo "$GITHUB_SHA" > /tmp/bl/SUMBER.txt
+          bash ci/push-branch.sh build-log /tmp/bl
+
+  rootfs:
+    needs: proot
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: proot
+          path: out
+      - name: Bangun rootfs Debian
+        run: bash rootfs/build-rootfs.sh 2>&1 | tee rootfs-build.log
+      - name: Uji desktop
+        run: bash rootfs/test-desktop.sh 2>&1 | tee rootfs-test.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rootfs
+          path: out/rootfs.tar.xz
+          compression-level: 0
+          retention-days: 3
+      - name: Simpan hasil uji
+        if: always()
+        run: |
+          mkdir -p /tmp/uji && cp -r shots/. /tmp/uji/ 2>/dev/null || true
+          tail -n 300 rootfs-test.log > /tmp/uji/rootfs-test.log 2>/dev/null || true
+          echo "$GITHUB_SHA" > /tmp/uji/SUMBER.txt
+          bash ci/push-branch.sh test-output /tmp/uji
+      - name: Simpan log bila gagal
+        if: failure()
+        run: |
+          mkdir -p /tmp/bl && tail -n 600 rootfs-build.log > /tmp/bl/build.log; tail -n 200 rootfs-test.log >> /tmp/bl/build.log || true
+          echo "$GITHUB_SHA" > /tmp/bl/SUMBER.txt
+          bash ci/push-branch.sh build-log /tmp/bl
+
+  apk:
+    needs: [proot, rootfs]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: proot
+          path: app/src/main/assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: rootfs
+          path: app/src/main/assets
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+      - name: Ambil noVNC
+        run: bash ci/fetch-novnc.sh
+      - name: Build APK
+        run: |
+          ls -la app/src/main/assets
+          gradle --no-daemon :app:assembleRelease 2>&1 | tee apk-build.log
+      - name: Terbitkan
+        run: |
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          cp "$APK" LinuxTab.apk
+          ls -la LinuxTab.apk
+          gh release create "v1.0.${{ github.run_number }}" LinuxTab.apk \
+            --title "Linux Tab 1.0.${{ github.run_number }}" \
+            --notes "APK Linux desktop bergaya macOS untuk tablet ARM64. Pasang lalu buka Linux Tab." --latest
+      - name: Simpan log bila gagal
+        if: failure()
+        run: |
+          mkdir -p /tmp/bl && tail -n 400 apk-build.log > /tmp/bl/build.log
+          echo "$GITHUB_SHA" > /tmp/bl/SUMBER.txt
+          bash ci/push-branch.sh build-log /tmp/bl

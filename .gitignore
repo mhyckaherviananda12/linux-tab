@@ -1,0 +1,6 @@
+app/src/main/assets/rootfs.tar.xz
+app/src/main/assets/proot
+app/src/main/assets/novnc/
+build/
+.gradle/
+*.log

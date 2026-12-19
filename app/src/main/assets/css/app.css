@@ -1,0 +1,51 @@
+:root { --menu-h: 30px; --dock-h: 84px; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe3f7; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #1b1b1f; user-select: none; -webkit-user-select: none; touch-action: none; }
+.hidden { display: none !important; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.glass { background: rgba(255,255,255,.42); -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,.7); }
+
+#desk { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; background: #1c1c22; overflow: hidden; }
+#desk > div, #desk canvas { touch-action: none; }
+
+#menubar { position: fixed; z-index: 20; top: 6px; left: 10px; right: 10px; height: var(--menu-h); border-radius: 15px; display: flex; align-items: center; gap: 4px; padding: 0 8px; }
+#menubar .sp { flex: 1; }
+.mt { padding: 0 8px; font-weight: 500; font-size: 13px; white-space: nowrap; }
+.mb { all: unset; display: flex; align-items: center; justify-content: center; width: 30px; height: 24px; border-radius: 8px; color: #1b1b1f; }
+.mb svg { width: 17px; height: 17px; }
+.mb:active { background: rgba(60,60,80,.18); }
+
+#menu { position: fixed; z-index: 30; top: 40px; left: 12px; border-radius: 14px; padding: 6px; min-width: 240px; display: flex; flex-direction: column; }
+#menu button { all: unset; padding: 11px 14px; border-radius: 9px; font-size: 14px; }
+#menu button:active { background: rgba(60,60,80,.18); }
+#menu .danger { color: #a32d2d; }
+
+#dock { position: fixed; z-index: 20; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: flex-end; padding: 9px 12px; border-radius: 28px; }
+.app { all: unset; position: relative; width: 56px; height: 56px; border-radius: 15px; background: var(--c); color: #fff; display: flex; align-items: center; justify-content: center; transition: transform .16s cubic-bezier(.3,1.6,.5,1); }
+.app svg { width: 28px; height: 28px; }
+.app i { position: absolute; bottom: -1px; font-style: normal; font-size: 0; }
+.app:active { transform: scale(1.22) translateY(-6px); }
+.app.bounce { animation: bounce .7s ease; }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-16px); } 60% { transform: translateY(0); } 80% { transform: translateY(-6px); } }
+.sep { width: 1px; align-self: stretch; margin: 6px 2px; background: rgba(0,0,0,.2); }
+
+#boot { position: fixed; z-index: 50; inset: 0; background: #cfe3f7; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#boot.gone { display: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); }
+.b1 { width: 60vw; height: 60vw; left: -12vw; top: 28vh; background: #9f8fe8; }
+.b2 { width: 55vw; height: 55vw; left: 38vw; top: -30vh; background: #7fd6c4; }
+.b3 { width: 50vw; height: 50vw; right: -14vw; top: 36vh; background: #f4a58a; }
+.card { position: relative; width: min(460px, 86vw); border-radius: 28px; padding: 30px 28px 26px; text-align: center; background: rgba(255,255,255,.55); }
+.logo { width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 15px; background: #2c2c34; color: #fff; display: flex; align-items: center; justify-content: center; }
+.logo svg { width: 30px; height: 30px; }
+h1 { margin: 6px 0 4px; font-size: 22px; font-weight: 600; }
+#bm { margin: 0 0 18px; font-size: 14px; color: #3a3a42; min-height: 20px; }
+.bar { height: 8px; border-radius: 4px; background: rgba(60,60,80,.18); overflow: hidden; }
+#bp { height: 100%; width: 0; background: #378ADD; border-radius: 4px; transition: width .3s; }
+#bl { text-align: left; user-select: text; -webkit-user-select: text; max-height: 160px; overflow: auto; font-size: 11px; line-height: 1.4; background: rgba(0,0,0,.08); border-radius: 10px; padding: 8px; margin: 14px 0 0; white-space: pre-wrap; word-break: break-all; }
+.row { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+.row button { all: unset; padding: 10px 18px; border-radius: 12px; background: rgba(60,60,80,.14); font-size: 14px; font-weight: 500; }
+.row button:active { background: rgba(60,60,80,.3); }
+
+#kbd { position: fixed; z-index: -1; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; }

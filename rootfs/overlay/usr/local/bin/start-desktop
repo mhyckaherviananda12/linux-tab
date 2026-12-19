@@ -1,0 +1,44 @@
+#!/bin/bash
+# Dijalankan di dalam proot. Menyalakan X server VNC, desktop XFCE, dan jembatan WebSocket untuk noVNC.
+export HOME=/root USER=root LOGNAME=root LANG=C.UTF-8
+export DISPLAY=:1
+export XDG_RUNTIME_DIR=/tmp/runtime-root
+export XDG_SESSION_TYPE=x11 XDG_CURRENT_DESKTOP=XFCE
+export GDK_BACKEND=x11 NO_AT_BRIDGE=1 LIBGL_ALWAYS_SOFTWARE=1
+export MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_SANDBOX=1 MOZ_DISABLE_SOCKET_PROCESS_SANDBOX=1 MOZ_FAKE_NO_SANDBOX=1
+GEOM=${GEOM:-1600x1000}
+DPI=${DPI:-120}
+
+mkdir -p "$XDG_RUNTIME_DIR" /tmp/.X11-unix
+chmod 700 "$XDG_RUNTIME_DIR"; chmod 1777 /tmp/.X11-unix
+rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
+
+Xtigervnc :1 -geometry "$GEOM" -depth 24 -SecurityTypes None -localhost -rfbport 5901 \
+  -AlwaysShared -ac -dpi "$DPI" -desktop "Linux Tab" +extension RANDR &
+
+for i in $(seq 1 60); do xset -display :1 q >/dev/null 2>&1 && break; sleep 0.5; done
+
+eval "$(dbus-launch --sh-syntax)"
+export DBUS_SESSION_BUS_ADDRESS
+
+xfsettingsd --sm-client-disable &
+sleep 1
+xfconf-query -c xsettings -p /Xft/DPI -n -t int -s "$DPI" 2>/dev/null || xfconf-query -c xsettings -p /Xft/DPI -s "$DPI"
+xfwm4 --compositor=on &
+sleep 1
+xfdesktop &
+thunar --daemon &
+
+# Perintah dari aplikasi Android masuk lewat FIFO ini
+FIFO=/run/linuxtab/cmd.fifo
+rm -f "$FIFO"; mkfifo "$FIFO"; chmod 666 "$FIFO"
+(
+  while true; do
+    if read -r line < "$FIFO"; then
+      [ -n "$line" ] && ( setsid bash -c "$line" >/tmp/cmd.log 2>&1 & )
+    fi
+  done
+) &
+
+sleep 2
+exec python3 -m websockify --heartbeat 30 127.0.0.1:6080 127.0.0.1:5901
