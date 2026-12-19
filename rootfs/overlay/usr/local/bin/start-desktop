@@ -18,8 +18,24 @@ Xtigervnc :1 -nolock -geometry "$GEOM" -depth 24 -SecurityTypes None -localhost 
 
 for i in $(seq 1 60); do xset -display :1 q >/dev/null 2>&1 && break; sleep 0.5; done
 
-eval "$(dbus-launch --sh-syntax)"
-export DBUS_SESSION_BUS_ADDRESS
+# proot memalsukan uid 0, jadi kernel menolak kredensial unix socket. Pakai dbus lewat TCP lokal tanpa kredensial.
+cat > /tmp/dbus-linuxtab.conf <<'XML'
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <type>session</type>
+  <listen>tcp:host=127.0.0.1,port=34567</listen>
+  <auth>ANONYMOUS</auth>
+  <allow_anonymous/>
+  <policy context="default">
+    <allow send_destination="*" eavesdrop="true"/>
+    <allow eavesdrop="true"/>
+    <allow own="*"/>
+  </policy>
+</busconfig>
+XML
+dbus-daemon --config-file=/tmp/dbus-linuxtab.conf --fork --nopidfile 2>/tmp/dbus.log
+export DBUS_SESSION_BUS_ADDRESS="tcp:host=127.0.0.1,port=34567"
+sleep 1
 
 xfsettingsd --sm-client-disable &
 sleep 1
