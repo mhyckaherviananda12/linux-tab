@@ -5,7 +5,7 @@ set -x
 W=$PWD/work; SH=$PWD/shots
 rm -rf "$W" "$SH"; mkdir -p "$W/rootfs" "$W/run" "$W/shm" "$W/ptmp" "$SH"
 PROOT=$PWD/out/proot; chmod +x "$PROOT"
-tar --no-same-owner -xJf out/rootfs.tar.xz -C "$W/rootfs" || exit 1
+tar --no-same-owner --exclude="./dev/*" -xJf out/rootfs.tar.xz -C "$W/rootfs" || exit 1
 chmod -R u+rwX "$W/rootfs" 2>/dev/null
 export PROOT_TMP_DIR="$W/ptmp" TMPDIR="$W/ptmp"
 P() { "$PROOT" --link2symlink -0 --kill-on-exit --sysvipc -r "$W/rootfs" -b /dev -b /proc -b /sys \
