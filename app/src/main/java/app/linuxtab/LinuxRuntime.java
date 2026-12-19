@@ -283,7 +283,6 @@ public final class LinuxRuntime {
         c.add("--link2symlink");
         c.add("-0");
         c.add("--kill-on-exit");
-        c.add("--sysvipc");
         c.add("-r"); c.add(rootfs.getPath());
         c.add("-b"); c.add("/dev");
         c.add("-b"); c.add("/proc");
