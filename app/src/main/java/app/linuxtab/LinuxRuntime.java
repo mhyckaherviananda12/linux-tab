@@ -46,6 +46,7 @@ public final class LinuxRuntime {
     private volatile int progress = 0;
     private volatile String message = "";
     private volatile Process proc;
+    private volatile Process xproc;
     private Thread worker;
 
     private LinuxRuntime(Context c) {
@@ -104,6 +105,9 @@ public final class LinuxRuntime {
     public synchronized void stop() {
         Process p = proc;
         proc = null;
+        Process x = xproc;
+        xproc = null;
+        if (x != null) x.destroy();
         if (p != null) {
             p.destroy();
             try { Thread.sleep(300); } catch (InterruptedException ignored) { }
@@ -246,7 +250,10 @@ public final class LinuxRuntime {
 
         for (int attempt = 1; attempt <= 2; attempt++) {
             long t0 = System.currentTimeMillis();
-            Process p = launch(w, h, dpi, attempt == 2);
+            Process xp = launch(w, h, dpi, attempt == 2, "/usr/local/bin/start-x", true);
+            xproc = xp;
+            Thread.sleep(1500);
+            Process p = launch(w, h, dpi, attempt == 2, "/usr/local/bin/start-desktop", false);
             proc = p;
             boolean up = false;
             while (System.currentTimeMillis() - t0 < 180000) {
@@ -267,6 +274,7 @@ public final class LinuxRuntime {
                 return;
             }
             p.destroy();
+            xp.destroy();
             if (attempt == 1 && System.currentTimeMillis() - t0 < 60000) {
                 message = "Mencoba mode kompatibel";
                 continue;
@@ -277,11 +285,11 @@ public final class LinuxRuntime {
         message = "Desktop tidak mau menyala. Lihat log.";
     }
 
-    private Process launch(int w, int h, int dpi, boolean noSeccomp) throws IOException {
+    private Process launch(int w, int h, int dpi, boolean noSeccomp, String script, boolean fakeRoot) throws IOException {
         List<String> c = new ArrayList<>();
         c.add(proot.getPath());
         c.add("--link2symlink");
-        c.add("-0");
+        if (fakeRoot) c.add("-0");
         c.add("--kill-on-exit");
         c.add("-r"); c.add(rootfs.getPath());
         c.add("-b"); c.add("/dev");
@@ -295,12 +303,11 @@ public final class LinuxRuntime {
         c.add("-w"); c.add("/root");
         c.add("/usr/bin/env"); c.add("-i");
         c.add("HOME=/root");
-        c.add("USER=root");
         c.add("LANG=C.UTF-8");
         c.add("PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin");
         c.add("GEOM=" + w + "x" + h);
         c.add("DPI=" + dpi);
-        c.add("/usr/local/bin/start-desktop");
+        c.add(script);
 
         ProcessBuilder pb = new ProcessBuilder(c);
         pb.environment().put("PROOT_TMP_DIR", ptmp.getPath());

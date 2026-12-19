@@ -1,6 +1,6 @@
 #!/bin/bash
 # Dijalankan di dalam proot. Menyalakan X server VNC, desktop XFCE, dan jembatan WebSocket untuk noVNC.
-export HOME=/root USER=root LOGNAME=root LANG=C.UTF-8
+export HOME=/root LANG=C.UTF-8
 export DISPLAY=:1
 export XDG_RUNTIME_DIR=/tmp/runtime-root
 export XDG_SESSION_TYPE=x11 XDG_CURRENT_DESKTOP=XFCE
@@ -9,33 +9,18 @@ export MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_S
 GEOM=${GEOM:-1600x1000}
 DPI=${DPI:-120}
 
-mkdir -p "$XDG_RUNTIME_DIR" /tmp/.X11-unix
-chmod 700 "$XDG_RUNTIME_DIR"; chmod 1777 /tmp/.X11-unix
-rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
-
-Xtigervnc :1 -nolock -geometry "$GEOM" -depth 24 -SecurityTypes None -localhost -rfbport 5901 \
-  -AlwaysShared -ac -dpi "$DPI" -desktop "Linux Tab" +extension RANDR &
+# Dijalankan di proot TANPA root palsu, sebagai uid asli aplikasi, supaya dbus menerima kredensialnya.
+# Server X dinyalakan terpisah oleh start-x.
+U=$(id -u); G=$(id -g)
+grep -q "^[^:]*:[^:]*:$U:" /etc/passwd || echo "user:x:$U:$G:Linux Tab:/root:/bin/bash" >> /etc/passwd
+grep -q "^[^:]*:[^:]*:$G:" /etc/group || echo "user:x:$G:" >> /etc/group
+export USER=user LOGNAME=user
+mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
 
 for i in $(seq 1 60); do xset -display :1 q >/dev/null 2>&1 && break; sleep 0.5; done
 
-# proot memalsukan uid 0, jadi kernel menolak kredensial unix socket. Pakai dbus lewat TCP lokal tanpa kredensial.
-cat > /tmp/dbus-linuxtab.conf <<'XML'
-<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
-<busconfig>
-  <type>session</type>
-  <listen>tcp:host=127.0.0.1,port=34567</listen>
-  <auth>ANONYMOUS</auth>
-  <allow_anonymous/>
-  <policy context="default">
-    <allow send_destination="*" eavesdrop="true"/>
-    <allow eavesdrop="true"/>
-    <allow own="*"/>
-  </policy>
-</busconfig>
-XML
-dbus-daemon --config-file=/tmp/dbus-linuxtab.conf --fork --nopidfile 2>/tmp/dbus.log
-export DBUS_SESSION_BUS_ADDRESS="tcp:host=127.0.0.1,port=34567"
-sleep 1
+eval "$(dbus-launch --sh-syntax)"
+export DBUS_SESSION_BUS_ADDRESS
 
 xfsettingsd --sm-client-disable &
 sleep 1

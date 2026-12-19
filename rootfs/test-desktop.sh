@@ -8,19 +8,23 @@ PROOT=$PWD/out/proot; chmod +x "$PROOT"
 tar --no-same-owner --exclude="./dev/*" -xJf out/rootfs.tar.xz -C "$W/rootfs" || exit 1
 chmod -R u+rwX "$W/rootfs" 2>/dev/null
 export PROOT_TMP_DIR="$W/ptmp" TMPDIR="$W/ptmp"
-P() { "$PROOT" --link2symlink -0 --kill-on-exit -r "$W/rootfs" -b /dev -b /proc -b /sys \
+P0() { "$PROOT" --link2symlink -0 --kill-on-exit -r "$W/rootfs" -b /dev -b /proc -b /sys \
+        -b "$W/shm:/dev/shm" -b "$W/run:/run/linuxtab" -w /root "$@"; }
+P() { "$PROOT" --link2symlink --kill-on-exit -r "$W/rootfs" -b /dev -b /proc -b /sys \
         -b "$W/shm:/dev/shm" -b "$W/run:/run/linuxtab" -w /root "$@"; }
 HASIL=$SH/hasil.txt; : > "$HASIL"
 lulus() { echo "LULUS $1" | tee -a "$HASIL"; }
 gagal() { echo "GAGAL $1" | tee -a "$HASIL"; }
 
+P0 /usr/bin/env -i HOME=/root GEOM=1600x1000 DPI=120 PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/start-x > "$SH/x.log" 2>&1 &
+sleep 3
 P /usr/bin/env -i HOME=/root LANG=C.UTF-8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
   GEOM=1600x1000 DPI=120 /usr/local/bin/start-desktop > "$SH/desktop.log" 2>&1 &
 PID=$!
 UP=0
 for i in $(seq 1 120); do
   if (exec 3<>/dev/tcp/127.0.0.1/6080) 2>/dev/null; then UP=1; break; fi
-  kill $PID 2>/dev/null || break
+  kill $PID 2>/dev/null; pkill -f start-x 2>/dev/null; pkill -f Xtigervnc 2>/dev/null || break
   sleep 2
 done
 [ $UP = 1 ] && lulus "port WebSocket 6080 terbuka" || gagal "port WebSocket 6080 tidak terbuka"
@@ -38,14 +42,7 @@ P /usr/bin/env -i PATH=/usr/bin:/bin python3 --version >> "$HASIL" 2>&1
 P /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons > "$SH/tema.txt" 2>&1
 grep -qi fluent "$SH/tema.txt" && lulus "tema Fluent terpasang" || gagal "tema Fluent tidak ada"
 cp "$W/rootfs/etc/linuxtab-tema" "$SH/"; cp "$W/rootfs/tmp/dbus.log" "$SH/" 2>/dev/null 2>/dev/null
-P /usr/bin/env -i PATH=/usr/bin:/bin bash -c 'ps aux | grep -i dbus | head; python3 - <<PY
-import socket
-s=socket.create_connection(("127.0.0.1",34567),3)
-s.send(b"\0AUTH ANONYMOUS 6d65\r\n")
-try: print("RESP",s.recv(200))
-except Exception as e: print("ERR",e)
-PY' > "$SH/dbus-debug.txt" 2>&1
 echo "RINGKASAN selesai" >> "$HASIL"
-kill $PID 2>/dev/null
+kill $PID 2>/dev/null; pkill -f start-x 2>/dev/null; pkill -f Xtigervnc 2>/dev/null
 grep -q "^GAGAL port" "$HASIL" && exit 1
 exit 0

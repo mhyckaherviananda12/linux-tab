@@ -61,7 +61,7 @@ sudo cp -a "$HERE/overlay/." "$R/"
 sudo mkdir -p "$R/usr/share/backgrounds"
 python3 "$HERE/make-wallpaper.py" /tmp/linuxtab.png
 sudo cp /tmp/linuxtab.png "$R/usr/share/backgrounds/linuxtab.png"
-sudo chmod +x "$R/usr/local/bin/start-desktop"
+sudo chmod +x "$R/usr/local/bin/start-desktop" "$R/usr/local/bin/start-x"
 # Pilih nama tema yang benar-benar terpasang
 GTK=$(ls "$R/usr/share/themes" | grep -i '^Fluent' | grep -i light | grep -vi dark | head -1); GTK=${GTK:-Adwaita}
 ICON=$(ls "$R/usr/share/icons" | grep -i '^Fluent$' | head -1); ICON=${ICON:-$(ls "$R/usr/share/icons" | grep -i '^Fluent' | grep -vi 'cursor\|dark' | head -1)}; ICON=${ICON:-Adwaita}
