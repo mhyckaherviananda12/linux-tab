@@ -8,7 +8,7 @@ PROOT=$PWD/out/proot; chmod +x "$PROOT"
 tar --no-same-owner --exclude="./dev/*" -xJf out/rootfs.tar.xz -C "$W/rootfs" || exit 1
 chmod -R u+rwX "$W/rootfs" 2>/dev/null
 export PROOT_TMP_DIR="$W/ptmp" TMPDIR="$W/ptmp"
-P() { "$PROOT" --link2symlink -0 --kill-on-exit -r "$W/rootfs" -b /dev -b /proc -b /sys \
+P() { "$PROOT" --link2symlink --kill-on-exit -r "$W/rootfs" -b /dev -b /proc -b /sys \
         -b "$W/shm:/dev/shm" -b "$W/run:/run/linuxtab" -w /root "$@"; }
 HASIL=$SH/hasil.txt; : > "$HASIL"
 lulus() { echo "LULUS $1" | tee -a "$HASIL"; }
@@ -20,7 +20,7 @@ PID=$!
 UP=0
 for i in $(seq 1 120); do
   if (exec 3<>/dev/tcp/127.0.0.1/6080) 2>/dev/null; then UP=1; break; fi
-  kill -0 $PID 2>/dev/null || break
+  kill $PID 2>/dev/null || break
   sleep 2
 done
 [ $UP = 1 ] && lulus "port WebSocket 6080 terbuka" || gagal "port WebSocket 6080 tidak terbuka"
