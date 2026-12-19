@@ -38,6 +38,13 @@ P /usr/bin/env -i PATH=/usr/bin:/bin python3 --version >> "$HASIL" 2>&1
 P /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons > "$SH/tema.txt" 2>&1
 grep -qi fluent "$SH/tema.txt" && lulus "tema Fluent terpasang" || gagal "tema Fluent tidak ada"
 cp "$W/rootfs/etc/linuxtab-tema" "$SH/"; cp "$W/rootfs/tmp/dbus.log" "$SH/" 2>/dev/null 2>/dev/null
+P /usr/bin/env -i PATH=/usr/bin:/bin bash -c 'ps aux | grep -i dbus | head; python3 - <<PY
+import socket
+s=socket.create_connection(("127.0.0.1",34567),3)
+s.send(b"\0AUTH ANONYMOUS 6d65\r\n")
+try: print("RESP",s.recv(200))
+except Exception as e: print("ERR",e)
+PY' > "$SH/dbus-debug.txt" 2>&1
 echo "RINGKASAN selesai" >> "$HASIL"
 kill $PID 2>/dev/null
 grep -q "^GAGAL port" "$HASIL" && exit 1
