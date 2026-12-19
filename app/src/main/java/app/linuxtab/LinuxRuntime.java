@@ -281,6 +281,7 @@ public final class LinuxRuntime {
         List<String> c = new ArrayList<>();
         c.add(proot.getPath());
         c.add("--link2symlink");
+        c.add("-0");
         c.add("--kill-on-exit");
         c.add("-r"); c.add(rootfs.getPath());
         c.add("-b"); c.add("/dev");
