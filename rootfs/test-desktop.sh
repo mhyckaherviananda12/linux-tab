@@ -27,7 +27,7 @@ PID=$!
 UP=0
 for i in $(seq 1 120); do
   if (exec 3<>/dev/tcp/127.0.0.1/6080) 2>/dev/null; then UP=1; break; fi
-  kill $PID 2>/dev/null; pkill -f start-x 2>/dev/null; pkill -f Xtigervnc 2>/dev/null || break
+  kill -0 $PID 2>/dev/null || break
   sleep 2
 done
 [ $UP = 1 ] && lulus "port WebSocket 6080 terbuka" || gagal "port WebSocket 6080 tidak terbuka"
