@@ -32,18 +32,16 @@ apt-get install -y --no-install-recommends \
   gnome-themes-extra adwaita-icon-theme libgl1-mesa-dri libglib2.0-bin \
   git curl wget nano less procps psmisc build-essential python3-pip python3-venv \
   tar xz-utils unzip file sassc libglib2.0-dev-bin libxml2-utils
-# Tema bergaya macOS (WhiteSur, GPL) dipasang dari sumbernya
+# Tema bergaya Windows 11 (Fluent, GPL) dipasang dari sumbernya
 cd /tmp
-git clone --depth 1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git ws-gtk
-(cd ws-gtk && ./install.sh -d /usr/share/themes -c Light -t default) || echo "GAGAL tema GTK"
-git clone --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git ws-icon
+git clone --depth 1 https://github.com/vinceliuice/Fluent-gtk-theme.git ws-gtk
+(cd ws-gtk && ./install.sh -d /usr/share/themes -c light -t default --tweaks round) || (cd ws-gtk && ./install.sh -d /usr/share/themes -c light -t default) || echo "GAGAL tema GTK"
+git clone --depth 1 https://github.com/vinceliuice/Fluent-icon-theme.git ws-icon
 (cd ws-icon && ./install.sh -d /usr/share/icons) || echo "GAGAL ikon"
-git clone --depth 1 https://github.com/vinceliuice/WhiteSur-cursors.git ws-cur
-(cd ws-cur && ./install.sh) || echo "GAGAL kursor"
-[ -d /usr/share/icons/WhiteSur-cursors ] || { [ -d ws-cur/dist ] && cp -r ws-cur/dist /usr/share/icons/WhiteSur-cursors; } || true
-ls /usr/share/themes | grep -i whitesur || true
-ls /usr/share/icons | grep -i whitesur || true
-rm -rf /tmp/ws-gtk /tmp/ws-icon /tmp/ws-cur
+if [ -d ws-icon/cursors/dist ]; then cp -r ws-icon/cursors/dist /usr/share/icons/Fluent-cursors; fi
+ls /usr/share/themes | grep -i fluent || true
+ls /usr/share/icons | grep -i fluent || true
+rm -rf /tmp/ws-gtk /tmp/ws-icon
 # Bersih-bersih supaya kecil
 apt-get purge -y sassc libglib2.0-dev-bin || true
 apt-get autoremove -y --purge || true
@@ -64,6 +62,15 @@ sudo mkdir -p "$R/usr/share/backgrounds"
 python3 "$HERE/make-wallpaper.py" /tmp/linuxtab.png
 sudo cp /tmp/linuxtab.png "$R/usr/share/backgrounds/linuxtab.png"
 sudo chmod +x "$R/usr/local/bin/start-desktop"
+# Pilih nama tema yang benar-benar terpasang
+GTK=$(ls "$R/usr/share/themes" | grep -i '^Fluent' | grep -i light | grep -vi dark | head -1); GTK=${GTK:-Adwaita}
+ICON=$(ls "$R/usr/share/icons" | grep -i '^Fluent$' | head -1); ICON=${ICON:-$(ls "$R/usr/share/icons" | grep -i '^Fluent' | grep -vi 'cursor\|dark' | head -1)}; ICON=${ICON:-Adwaita}
+CUR=$(ls "$R/usr/share/icons" | grep -i 'Fluent.*cursor' | head -1); CUR=${CUR:-Adwaita}
+echo "TEMA gtk=$GTK ikon=$ICON kursor=$CUR"
+for f in $(sudo grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$R/root"); do
+  sudo sed -i "s/@GTK@/$GTK/g; s/@ICON@/$ICON/g; s/@CURSOR@/$CUR/g" "$f"
+done
+echo "gtk=$GTK ikon=$ICON kursor=$CUR" | sudo tee "$R/etc/linuxtab-tema" >/dev/null
 
 sudo umount "$R/sys" "$R/dev/pts" "$R/dev" "$R/proc"
 sudo rm -rf "$R"/tmp/* "$R"/run/* "$R/var/tmp"/* || true

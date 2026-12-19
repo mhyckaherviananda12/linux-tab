@@ -45,7 +45,7 @@ async function connect() {
   rfb.scaleViewport = true;
   rfb.resizeSession = false;
   rfb.clipViewport = false;
-  rfb.background = '#1c1c22';
+  rfb.background = '#cfe0f7';
   rfb.qualityLevel = 7;
   rfb.compressionLevel = 2;
   rfb.addEventListener('connect', () => { retry = 0; $('boot').classList.add('gone'); rfb.focus(); });
@@ -56,24 +56,23 @@ async function connect() {
   });
 }
 
-// Dock
-document.querySelectorAll('.app').forEach((b) => {
+// Start dan taskbar
+const start = $('start'), pmenu = $('pmenu');
+function closeAll() { start.classList.add('hidden'); pmenu.classList.add('hidden'); }
+$('bStart').addEventListener('click', (e) => { e.stopPropagation(); pmenu.classList.add('hidden'); start.classList.toggle('hidden'); });
+$('power').addEventListener('click', (e) => { e.stopPropagation(); pmenu.classList.toggle('hidden'); });
+document.addEventListener('click', (e) => { if (!start.contains(e.target) && !pmenu.contains(e.target)) closeAll(); });
+document.querySelectorAll('[data-cmd]').forEach((b) => {
   b.addEventListener('click', () => {
-    b.classList.remove('bounce'); void b.offsetWidth; b.classList.add('bounce');
-    let cmd = b.dataset.cmd;
-    if (cmd) L.run(cmd);
+    L.run(b.dataset.cmd);
+    closeAll();
     if (rfb) rfb.focus();
   });
 });
-
-// Menu
-const menu = $('menu');
-$('mApple').addEventListener('click', (e) => { e.stopPropagation(); menu.classList.toggle('hidden'); });
-document.addEventListener('click', () => menu.classList.add('hidden'));
-menu.addEventListener('click', async (e) => {
+pmenu.addEventListener('click', async (e) => {
   const a = e.target.dataset.a;
   if (!a) return;
-  menu.classList.add('hidden');
+  closeAll();
   if (a === 'restart') { userStopped = false; retry = 0; L.stop(); if (rfb) { rfb.disconnect(); rfb = null; } wantRunning = false; setTimeout(startLinux, 800); }
   if (a === 'stop') { userStopped = true; wantRunning = false; started = true; L.stop(); if (rfb) { rfb.disconnect(); rfb = null; } setBoot('Desktop berhenti', 'Ketuk Coba lagi untuk menyalakan', 100, true); }
   if (a === 'log') showLog();
@@ -97,19 +96,15 @@ kbd.addEventListener('input', () => {
   kbd.value = '';
 });
 
-// Jam dan baterai
+// Jam
 function tick() {
-  const d = new Date();
-  const hari = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'][d.getDay()];
-  $('clock').textContent = hari + ' ' + d.getDate() + '  ' + String(d.getHours()).padStart(2, '0') + '.' + String(d.getMinutes()).padStart(2, '0');
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  $('ctime').textContent = p(d.getHours()) + '.' + p(d.getMinutes());
+  $('cdate').textContent = p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
 }
 tick(); setInterval(tick, 15000);
-if (navigator.getBattery) navigator.getBattery().then((b) => {
-  const u = () => { $('batt').textContent = Math.round(b.level * 100) + '%' + (b.charging ? ' +' : ''); };
-  u(); b.addEventListener('levelchange', u); b.addEventListener('chargingchange', u);
-});
 
-window.onAndroidBack = () => { if (!menu.classList.contains('hidden')) { menu.classList.add('hidden'); return true; } return true; };
+window.onAndroidBack = () => { closeAll(); return true; };
 
 // Cadangan untuk uji di Chrome biasa, tanpa Android
 function mockLinux() {
@@ -127,4 +122,4 @@ function mockLinux() {
   };
 }
 
-poll();
+if (!window.Linux && location.search.includes('demo')) { import('./demo.js').then((m) => { document.getElementById('boot').style.display = 'none'; m.demo(); }); } else poll();

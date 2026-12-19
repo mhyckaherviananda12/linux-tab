@@ -36,7 +36,8 @@ P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin MOZ_DISABLE_CONTENT_S
 [ -f "$W/run/ff.png" ] && lulus "Firefox jalan" || gagal "Firefox tidak jalan"
 P /usr/bin/env -i PATH=/usr/bin:/bin python3 --version >> "$HASIL" 2>&1
 P /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons > "$SH/tema.txt" 2>&1
-grep -qi whitesur "$SH/tema.txt" && lulus "tema WhiteSur terpasang" || gagal "tema WhiteSur tidak ada"
+grep -qi fluent "$SH/tema.txt" && lulus "tema Fluent terpasang" || gagal "tema Fluent tidak ada"
+cp "$W/rootfs/etc/linuxtab-tema" "$SH/" 2>/dev/null
 echo "RINGKASAN selesai" >> "$HASIL"
 kill $PID 2>/dev/null
 grep -q "^GAGAL port" "$HASIL" && exit 1

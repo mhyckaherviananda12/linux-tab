@@ -11,49 +11,63 @@
 <body>
 <div id="desk"></div>
 
-<div id="menubar" class="glass">
-  <button id="mApple" class="mb" aria-label="Menu Linux Tab">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
-  </button>
-  <span class="mt">Linux Tab</span>
-  <span class="sp"></span>
-  <button id="mKbd" class="mb" aria-label="Papan ketik">
-    <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg>
-  </button>
-  <button id="mFull" class="mb" aria-label="Layar penuh">
-    <svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg>
-  </button>
-  <span id="batt" class="mt"></span>
-  <span id="clock" class="mt"></span>
+<div id="start" class="mica hidden">
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Cari aplikasi, pengaturan, dan dokumen</span></div>
+  <div class="sec"><b>Disematkan</b><button class="all" data-cmd="xfce4-appfinder">Semua aplikasi ›</button></div>
+  <div class="grid">
+    <button class="tile" data-cmd="thunar"><span class="ic ic-folder"></span>Berkas</button>
+    <button class="tile" data-cmd="xfce4-terminal"><span class="ic ic-term"></span>Terminal</button>
+    <button class="tile" data-cmd="firefox-esr"><span class="ic ic-web"></span>Peramban</button>
+    <button class="tile" data-cmd="mousepad"><span class="ic ic-note"></span>Catatan</button>
+    <button class="tile" data-cmd="xfce4-settings-manager"><span class="ic ic-set"></span>Pengaturan</button>
+    <button class="tile" data-cmd="xfce4-appfinder"><span class="ic ic-apps"></span>Aplikasi</button>
+  </div>
+  <div class="sec"><b>Rekomendasi</b></div>
+  <div class="rec">
+    <button data-cmd="thunar /root"><span class="ic ic-folder sm"></span><div><u>Folder pribadi</u><i>Beranda</i></div></button>
+    <button data-cmd="thunar /sdcard"><span class="ic ic-folder sm"></span><div><u>Penyimpanan tablet</u><i>Berkas Android</i></div></button>
+  </div>
+  <div class="foot">
+    <div class="user"><span class="av">M</span>Mhycka</div>
+    <button id="power" aria-label="Daya"><svg viewBox="0 0 24 24"><path d="M12 3v8M7 6.5a7.5 7.5 0 1 0 10 0"/></svg></button>
+  </div>
 </div>
 
-<div id="menu" class="glass hidden">
+<div id="pmenu" class="mica hidden">
   <button data-a="restart">Mulai ulang desktop</button>
   <button data-a="stop">Hentikan desktop</button>
   <button data-a="log">Lihat catatan</button>
   <button data-a="reset" class="danger">Hapus dan pasang ulang Linux</button>
 </div>
 
-<div id="dock" class="glass">
-  <button class="app" data-cmd="thunar" style="--c:#378ADD"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><i>Berkas</i></button>
-  <button class="app" data-cmd="xfce4-terminal" style="--c:#2c2c34"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2M12 15h5"/></svg><i>Terminal</i></button>
-  <button class="app" data-cmd="firefox-esr" style="--c:#1D9E75"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><i>Peramban</i></button>
-  <button class="app" data-cmd="mousepad" style="--c:#534AB7"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><i>Teks</i></button>
-  <button class="app" data-cmd="xfce4-settings-manager" style="--c:#878787"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><i>Pengaturan</i></button>
-  <span class="sep"></span>
-  <button class="app" data-cmd="xfce4-appfinder" style="--c:#D4537E"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><i>Aplikasi</i></button>
+<div id="taskbar" class="mica">
+  <div class="mid">
+    <button id="bStart" class="tb" aria-label="Mulai"><span class="ic ic-start"></span></button>
+    <button id="bSearch" class="tb wide" data-cmd="xfce4-appfinder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Cari</span></button>
+    <button class="tb" data-cmd="thunar" aria-label="Berkas"><span class="ic ic-folder"></span></button>
+    <button class="tb" data-cmd="xfce4-terminal" aria-label="Terminal"><span class="ic ic-term"></span></button>
+    <button class="tb" data-cmd="firefox-esr" aria-label="Peramban"><span class="ic ic-web"></span></button>
+    <button class="tb" data-cmd="mousepad" aria-label="Catatan"><span class="ic ic-note"></span></button>
+    <button class="tb" data-cmd="xfce4-settings-manager" aria-label="Pengaturan"><span class="ic ic-set"></span></button>
+  </div>
+  <div class="tray">
+    <button id="mKbd" class="tt" aria-label="Papan ketik"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></button>
+    <button id="mFull" class="tt" aria-label="Layar penuh"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg></button>
+    <div class="tt sys"><svg viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3"/></svg></div>
+    <div class="tt clk"><span id="ctime"></span><span id="cdate"></span></div>
+  </div>
 </div>
 
 <div id="boot">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-  <div class="card glass">
-    <div class="logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></div>
+  <div class="bloom"></div>
+  <div class="card">
+    <div class="spin"><i></i><i></i><i></i><i></i><i></i></div>
     <h1 id="bt">Linux Tab</h1>
     <p id="bm">Menyiapkan</p>
     <div class="bar"><div id="bp"></div></div>
     <pre id="bl" class="hidden"></pre>
     <div id="bb" class="row hidden">
-      <button id="bRetry">Coba lagi</button>
+      <button id="bRetry" class="primary">Coba lagi</button>
       <button id="bLog">Lihat catatan</button>
     </div>
   </div>
