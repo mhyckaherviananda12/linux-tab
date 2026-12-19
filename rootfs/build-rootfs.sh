@@ -74,6 +74,6 @@ echo "gtk=$GTK ikon=$ICON kursor=$CUR" | sudo tee "$R/etc/linuxtab-tema" >/dev/n
 
 sudo umount "$R/sys" "$R/dev/pts" "$R/dev" "$R/proc"
 sudo rm -rf "$R"/tmp/* "$R"/run/* "$R/var/tmp"/* || true
-du -sh "$R"
+sudo du -sh "$R" || true
 sudo tar --numeric-owner -C "$R" -cf - . | xz -T0 -6 > "$OUT/rootfs.tar.xz"
 ls -la "$OUT"
