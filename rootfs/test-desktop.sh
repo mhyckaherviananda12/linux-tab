@@ -109,18 +109,19 @@ grep -q '^L {"dtr": false' "$SH/usb-papan.log" && lulus "Sinyal DTR untuk reset 
 grep -q '^O {"baud": 115200' "$SH/usb-papan.log" || grep -q '^B {"baud": 115200' "$SH/usb-papan.log" && lulus "Baud 115200 sampai ke papan" || gagal "Baud tidak sampai"
 PE python3 -c "import serial, esptool; print('pyserial', serial.__version__, 'esptool', esptool.__version__)" >> "$HASIL" 2>&1 && lulus "pyserial dan esptool tersedia" || gagal "pyserial atau esptool tidak ada"
 # Kamera: OpenCV cv2.VideoCapture(0) dan (1) membaca kamera tablet lewat jembatan
-PE timeout 90 python3 -c "
+PE timeout 90 python3 -X faulthandler -c "
 import cv2
 for i in (0, 1):
     c = cv2.VideoCapture(i); ok, f = c.read()
     print('kamera', i, ok, None if f is None else f.shape)
     assert ok and f.shape[0] > 100
+    c.release()
 print('opencv', cv2.__version__)
 " > "$SH/opencv.log" 2>&1 </dev/null && lulus "OpenCV cv2.VideoCapture(0) dan (1) membaca kamera $(grep opencv "$SH/opencv.log")" || gagal "OpenCV gagal membaca kamera (lihat opencv.log)"
 # Aplikasi Kamera memotret dengan tombol spasi, foto tersimpan di ~/Gambar
 echo "mhyos-kamera" > "$W/run/cmd.fifo"; sleep 8
-PE bash -c 'xdotool search --class mhyos-kamera | head -1 | xargs -I{} xdotool windowactivate --sync {} key space; sleep 2; ls -la /root/Gambar' > "$SH/foto.log" 2>&1 </dev/null
-ls "$W/rootfs/root/Gambar"/Foto_*.jpg >/dev/null 2>&1 && lulus "Kamera memotret dan menyimpan foto" || gagal "Kamera tidak menyimpan foto (lihat foto.log)"
+PE bash -c 'xdotool search --class mhyos-kamera | head -1 | xargs -I{} xdotool windowactivate --sync {} key space; sleep 2; ls -la /sdcard/DCIM/MhyOs /root/Gambar' > "$SH/foto.log" 2>&1 </dev/null
+ls "$W/rootfs/sdcard/DCIM/MhyOs"/Foto_*.jpg "$W/rootfs/root/Gambar"/Foto_*.jpg 2>/dev/null | grep -q Foto_ && lulus "Kamera memotret dan menyimpan foto" || gagal "Kamera tidak menyimpan foto (lihat foto.log)"
 PE pkill -f '[m]hyos-kamera' </dev/null
 PE python3 -c "import tkinter, sys; print('python', sys.version.split()[0])" >> "$HASIL" 2>&1 && lulus "Python dan tkinter tersedia" || gagal "Python atau tkinter bermasalah"
 cp "$W/rootfs/tmp/serialbridge.log" "$W/rootfs/tmp/xfwm4.log" "$W/rootfs/tmp/cmd.log" "$W/rootfs/tmp/winlist.log" "$W/rootfs/etc/linuxtab-aplikasi" "$SH/" 2>/dev/null
