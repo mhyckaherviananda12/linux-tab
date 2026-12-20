@@ -120,6 +120,14 @@ for i in (0, 1):
     c.release()
 print('opencv', cv2.__version__)
 " > "$SH/opencv.log" 2>&1 </dev/null && lulus "OpenCV cv2.VideoCapture(0) dan (1) membaca kamera $(grep opencv "$SH/opencv.log")" || gagal "OpenCV gagal membaca kamera (lihat opencv.log)"
+# Mode gelap dan wallpaper dari Pengaturan MhyOs
+echo "mhyos-tema gelap malam" > "$W/run/cmd.fifo"; sleep 4
+echo "xfce4-terminal" > "$W/run/cmd.fifo"; echo "thunar" > "$W/run/cmd.fifo"; sleep 6
+snap tema-gelap
+PE xfconf-query -c xsettings -p /Net/ThemeName > "$SH/tema-gelap.txt" 2>&1 </dev/null
+grep -qi dark "$SH/tema-gelap.txt" && lulus "Mode gelap berlaku di Linux ($(cat "$SH/tema-gelap.txt"))" || gagal "Mode gelap tidak berlaku (lihat tema-gelap.txt)"
+PE pkill -f '[x]fce4-terminal' </dev/null; PE pkill -x thunar </dev/null
+echo "mhyos-tema terang aurora" > "$W/run/cmd.fifo"; sleep 3
 # Aplikasi Kamera memotret dengan tombol spasi, foto tersimpan di ~/Gambar
 echo "mhyos-kamera" > "$W/run/cmd.fifo"; sleep 8
 PE bash -c 'xdotool search --class mhyos-kamera | head -1 | xargs -I{} xdotool windowactivate --sync {} key space; sleep 2; ls -la /sdcard/DCIM/MhyOs /root/Gambar' > "$SH/foto.log" 2>&1 </dev/null

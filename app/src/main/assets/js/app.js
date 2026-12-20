@@ -1,41 +1,64 @@
-// Cangkang MhyOs. Kaca, dock dan bilah menu digambar di sini, layar Linux datang dari noVNC.
+// Cangkang MhyOs. Taskbar, Start, panel, dan Pengaturan digambar di sini, layar Linux datang dari noVNC.
 const L = window.Linux || mockLinux();
+const A = window.Android || {};
 const $ = (id) => document.getElementById(id);
-const S = 1.25; // resolusi desktop dibanding piksel CSS layar, supaya tajam tapi tetap ringan
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('mhyos.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('mhyos.' + k, JSON.stringify(v)); } catch (e) { } },
+};
 
-let rfb = null, RFB = null, started = false, retry = 0, wantRunning = false, userStopped = false;
+/* ---------------- Tema dan wallpaper ---------------- */
+const WALLS = [['aurora', 'Aurora'], ['senja', 'Senja'], ['laut', 'Laut'], ['malam', 'Malam']];
+let theme = store.get('tema', 'terang');      // terang, gelap, otomatis
+let wall = store.get('wallpaper', 'aurora');
+const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+function isDark() { return theme === 'gelap' || (theme === 'otomatis' && mq && mq.matches); }
+function applyTheme(sendLinux) {
+  const dark = isDark();
+  document.body.classList.toggle('dark', dark);
+  document.body.classList.toggle('light', !dark);
+  $('desk').style.backgroundImage = 'url("wallpapers/mhyos-' + wall + '-kecil.jpg")';
+  $('tDark').classList.toggle('on', dark);
+  $('tDarkS').textContent = dark ? 'Nyala' : 'Mati';
+  if (sendLinux) L.run('mhyos-tema ' + (dark ? 'gelap' : 'terang') + ' ' + wall);
+}
+if (mq && mq.addEventListener) mq.addEventListener('change', () => { if (theme === 'otomatis') applyTheme(true); });
+
+/* ---------------- Menyalakan Linux ---------------- */
+const SCALES = { kecil: 1.0, sedang: 1.25, besar: 1.5 };
+let skala = store.get('skala', 'sedang');
+let S = SCALES[skala] || 1.25; // resolusi desktop dibanding piksel CSS layar
+let rfb = null, RFB = null, started = false, retry = 0, wantRunning = false, userStopped = false, themedOnce = false;
 
 function geom() {
   let w = Math.round(innerWidth * S), h = Math.round(innerHeight * S);
   return [w - (w % 2), h - (h % 2)];
 }
-
 function startLinux() {
   const [w, h] = geom();
   wantRunning = true;
   started = true;
+  themedOnce = false;
   L.start(w, h, Math.round(96 * S));
 }
-
 function setBoot(title, msg, pct, err) {
   $('boot').classList.remove('gone');
   $('bt').textContent = title;
   $('bm').textContent = msg;
   $('bp').style.width = Math.max(2, pct) + '%';
   $('bb').classList.toggle('hidden', !err);
+  $('bring').classList.toggle('hidden', !!err);
 }
-
 async function poll() {
   let s = {};
   try { s = JSON.parse(L.status()); } catch (e) { }
   if (s.state === 'extracting') setBoot('Menyiapkan MhyOs', 'Hanya sekali setelah pasang atau perbarui, beberapa menit. Progres ' + s.progress + '%', s.progress);
-  else if (s.state === 'starting') setBoot('Menyalakan desktop', s.message || 'Sebentar lagi', s.progress);
+  else if (s.state === 'starting') setBoot('Menyalakan MhyOs', s.message || 'Sebentar lagi', s.progress);
   else if (s.state === 'error') { setBoot('Ada masalah', s.message || 'Gagal', 100, true); wantRunning = false; }
   else if (s.state === 'running') { if (!rfb && !userStopped && retry <= 8) { wantRunning = true; started = true; await connect(); } }
   else if (s.state === 'idle' && !started) startLinux();
   setTimeout(poll, 600);
 }
-
 async function connect() {
   if (!RFB) RFB = (await import('../novnc/core/rfb.js')).default;
   setBoot('Menghubungkan', 'Membuka layar desktop', 100);
@@ -45,20 +68,28 @@ async function connect() {
   rfb.scaleViewport = true;
   rfb.resizeSession = false;
   rfb.clipViewport = false;
-  rfb.background = '#cfe0f7';
+  rfb.background = 'transparent';
   rfb.qualityLevel = 7;
   rfb.compressionLevel = 2;
-  rfb.addEventListener('connect', () => { retry = 0; $('boot').classList.add('gone'); rfb.focus(); });
+  rfb.addEventListener('connect', () => {
+    retry = 0; $('boot').classList.add('gone'); rfb.focus();
+    if (!themedOnce) { themedOnce = true; applyTheme(true); }
+  });
   rfb.addEventListener('disconnect', () => {
     rfb = null;
     if (userStopped) return;
     if (++retry > 8) setBoot('Terputus', 'Layar desktop terputus', 100, true);
   });
 }
+function restartDesktop() {
+  userStopped = false; retry = 0; L.stop();
+  if (rfb) { rfb.disconnect(); rfb = null; }
+  wantRunning = false; setTimeout(startLinux, 800);
+}
 
-// Katalog aplikasi dan ikonnya (ikon diambil dari Linux saat build)
+/* ---------------- Katalog aplikasi ---------------- */
 let APPS = [], ICONS = {};
-const FALLBACK = { files: 'ic-folder', home: 'ic-folder', sdcard: 'ic-folder', terminal: 'ic-term', chromium: 'ic-web', notepad: 'ic-note', settings: 'ic-set' };
+const FALLBACK = { files: 'ic-folder', home: 'ic-folder', sdcard: 'ic-folder', terminal: 'ic-term', notepad: 'ic-note', settings: 'ic-set' };
 function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function icon(a) {
   if (a && a.svg) return '<img class="ai" src="icons-mhyos/' + a.svg + '" alt="">';
@@ -70,31 +101,55 @@ function appOf(cls) {
   for (const a of APPS) { if (a.cls && new RegExp(a.cls, 'i').test(cls)) return a; }
   return null;
 }
-function launch(cmd) { L.run(cmd); closeAll(); if (rfb) rfb.focus(); }
-
-// Start
-const start = $('start'), pmenu = $('pmenu'), jump = $('jump'), sq = $('sq');
-function view(v) { ['vPinned', 'vAll', 'vSearch'].forEach((x) => $(x).classList.toggle('hidden', x !== v)); }
-function closeAll() { start.classList.add('hidden'); pmenu.classList.add('hidden'); jump.classList.add('hidden'); sq.value = ''; sq.blur(); view('vPinned'); }
-function openStart(search) {
-  pmenu.classList.add('hidden'); jump.classList.add('hidden');
-  start.classList.remove('hidden'); view('vPinned');
-  if (search) setTimeout(() => sq.focus(), 50);
+function launch(cmd) {
+  closeAll();
+  if (cmd === '@settings') { openSettings('sistem'); return; }
+  L.run(cmd);
+  if (rfb) rfb.focus();
 }
-$('bStart').addEventListener('click', (e) => { e.stopPropagation(); if (start.classList.contains('hidden')) openStart(false); else closeAll(); });
-$('bSearch').addEventListener('click', (e) => { e.stopPropagation(); openStart(true); });
+function toast(m) {
+  const t = $('toast');
+  t.textContent = m; t.classList.remove('hidden');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), 2600);
+}
+
+/* ---------------- Panel ---------------- */
+const start = $('start'), pmenu = $('pmenu'), jump = $('jump'), sq = $('sq'), qs = $('qs'), cal = $('cal');
+function view(v) { ['vPinned', 'vAll', 'vSearch'].forEach((x) => $(x).classList.toggle('hidden', x !== v)); }
+function closeAll() {
+  [start, pmenu, jump, qs, cal].forEach((p) => p.classList.add('hidden'));
+  $('bQs').classList.remove('open'); $('bClock').classList.remove('open');
+  sq.value = ''; sq.blur(); view('vPinned');
+}
+function toggle(p, btn) {
+  const was = !p.classList.contains('hidden');
+  closeAll();
+  if (!was) { p.classList.remove('hidden'); if (btn) btn.classList.add('open'); }
+  return !was;
+}
+$('bStart').addEventListener('click', (e) => { e.stopPropagation(); toggle(start); });
+$('bSearch').addEventListener('click', (e) => { e.stopPropagation(); if (toggle(start)) setTimeout(() => sq.focus(), 60); });
+$('bQs').addEventListener('click', (e) => { e.stopPropagation(); if (toggle(qs, $('bQs'))) refreshQs(); });
+$('bClock').addEventListener('click', (e) => { e.stopPropagation(); if (toggle(cal, $('bClock'))) { calOff = 0; renderCal(); } });
 $('power').addEventListener('click', (e) => { e.stopPropagation(); pmenu.classList.toggle('hidden'); });
 $('bAll').addEventListener('click', (e) => { e.stopPropagation(); view('vAll'); });
 $('bBack').addEventListener('click', (e) => { e.stopPropagation(); view('vPinned'); });
-document.addEventListener('click', (e) => { if (!start.contains(e.target) && !pmenu.contains(e.target) && !jump.contains(e.target)) closeAll(); });
+$('bSetFoot').addEventListener('click', (e) => { e.stopPropagation(); closeAll(); openSettings('sistem'); });
+$('bUser').addEventListener('click', (e) => { e.stopPropagation(); closeAll(); openSettings('tentang'); });
+$('bSetQs').addEventListener('click', (e) => { e.stopPropagation(); closeAll(); openSettings('personal'); });
+document.addEventListener('click', (e) => {
+  if (![start, qs, cal, jump, $('settings')].some((p) => p.contains(e.target))) closeAll();
+});
 start.addEventListener('click', (e) => { const b = e.target.closest('[data-cmd]'); if (b) launch(b.dataset.cmd); });
 jump.addEventListener('click', (e) => { const b = e.target.closest('[data-cmd]'); if (b) launch(b.dataset.cmd); });
+qs.addEventListener('click', (e) => e.stopPropagation());
+cal.addEventListener('click', (e) => e.stopPropagation());
 
 function renderStart() {
   $('grid').innerHTML = APPS.filter((a) => a.start).map((a) => '<button class="tile" data-cmd="' + esc(a.cmd) + '">' + icon(a) + esc(a.name) + '</button>').join('');
   $('rec').innerHTML = ['home', 'sdcard', 'allapps'].map(byId).filter(Boolean).map((a) =>
     '<button data-cmd="' + esc(a.cmd) + '">' + icon(a) + '<div><u>' + esc(a.name) + '</u><i>' + ({ home: 'Beranda MhyOs', sdcard: 'Berkas Android', allapps: 'Semua program yang terpasang' }[a.id]) + '</i></div></button>').join('');
-  const sorted = APPS.slice().sort((x, y) => x.name.localeCompare(y.name, 'id'));
+  const sorted = APPS.filter((a) => !a.hidden).slice().sort((x, y) => x.name.localeCompare(y.name, 'id'));
   let last = '', h = '';
   for (const a of sorted) {
     const l = a.name[0].toUpperCase();
@@ -107,7 +162,7 @@ function searchRender() {
   const q = sq.value.trim().toLowerCase();
   if (!q) { view('vPinned'); return; }
   view('vSearch');
-  const hits = APPS.filter((a) => a.name.toLowerCase().includes(q) || a.id.includes(q) || a.cmd.split(' ')[0].toLowerCase().startsWith(q));
+  const hits = APPS.filter((a) => !a.hidden && (a.name.toLowerCase().includes(q) || a.id.includes(q) || a.cmd.split(' ')[0].toLowerCase().startsWith(q)));
   let h = hits.map((a, i) => '<button data-cmd="' + esc(a.cmd) + '"' + (i === 0 ? ' class="first"' : '') + '>' + icon(a) + '<div>' + esc(a.name) + '<i>Aplikasi</i></div></button>').join('');
   h += '<button data-cmd="' + esc(sq.value.trim()) + '"' + (hits.length ? '' : ' class="first"') + '><span class="cmdic">&gt;_</span><div>Jalankan ' + esc(sq.value.trim()) + '<i>Perintah terminal</i></div></button>';
   $('sTitle').textContent = hits.length ? 'Hasil terbaik' : 'Tidak ada aplikasi yang cocok';
@@ -117,7 +172,7 @@ sq.addEventListener('input', searchRender);
 sq.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const f = $('slist').querySelector('.first'); if (f) launch(f.dataset.cmd); } if (e.key === 'Escape') closeAll(); });
 sq.addEventListener('click', (e) => e.stopPropagation());
 
-// Taskbar: aplikasi yang disematkan ditambah jendela yang sedang terbuka
+/* ---------------- Taskbar ---------------- */
 let WIN = { w: [] }, lastWinJson = '', cycle = {};
 function groups() {
   const g = [];
@@ -151,19 +206,23 @@ function tbClick(key) {
   L.run('wmctrl -ia ' + x.wins[i].id);
   if (rfb) rfb.focus();
 }
+const ICO = {
+  win: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9h17"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+};
 function tbJump(key, btn) {
   const x = groups().find((y) => y.key === key);
   if (!x) return;
-  let h = '<div class="h">' + icon(x.app) + esc(x.app ? x.app.name : x.cls) + '</div>';
-  h += x.wins.map((w) => '<button data-cmd="wmctrl -ia ' + w.id + '">' + esc(w.title || 'Jendela') + '</button>').join('');
-  h += '<hr>';
-  if (x.app) h += '<button data-cmd="' + esc(x.app.cmd) + '">Buka jendela baru</button>';
-  if (x.wins.length) h += '<button data-cmd="' + x.wins.map((w) => 'wmctrl -ic ' + w.id).join('; ') + '">' + (x.wins.length > 1 ? 'Tutup semua jendela' : 'Tutup jendela') + '</button>';
+  let h = x.wins.map((w) => '<button data-cmd="wmctrl -ia ' + w.id + '">' + ICO.win + esc(w.title || 'Jendela') + '</button>').join('');
+  if (x.app) h += '<button data-cmd="' + esc(x.app.cmd) + '">' + icon(x.app).replace('class="ai"', 'class="ai" style="width:18px;height:18px"') + 'Buka jendela baru</button>';
+  if (x.wins.length) h += '<button class="danger" data-cmd="' + x.wins.map((w) => 'wmctrl -ic ' + w.id).join('; ') + '">' + ICO.x + (x.wins.length > 1 ? 'Tutup semua jendela' : 'Tutup jendela') + '</button>';
   jump.innerHTML = h;
-  start.classList.add('hidden'); pmenu.classList.add('hidden');
+  closeAll();
   jump.classList.remove('hidden');
   const r = btn.getBoundingClientRect();
   jump.style.left = Math.max(8, Math.min(innerWidth - jump.offsetWidth - 8, r.left + r.width / 2 - jump.offsetWidth / 2)) + 'px';
+  jump.style.bottom = (innerHeight - r.top + 14) + 'px';
 }
 let pressT = null, pressed = false;
 $('tbApps').addEventListener('pointerdown', (e) => {
@@ -190,30 +249,157 @@ function pollWindows() {
   setTimeout(pollWindows, 700);
 }
 
-async function loadCatalog() {
-  try { APPS = (await (await fetch('apps.json')).json()).apps; } catch (e) { APPS = []; }
-  try { ICONS = await (await fetch('icons/index.json')).json(); } catch (e) { ICONS = {}; }
-  renderStart(); renderTaskbar(); pollWindows();
+/* ---------------- Pengaturan cepat dan status ---------------- */
+let kbdOn = false, full = true, usbInfo = {}, camInfo = {}, battery = null;
+function setTile(id, on, txt) { $(id).classList.toggle('on', !!on); if (txt !== undefined) $(id + 'S').textContent = txt; }
+function refreshQs() {
+  setTile('tKbd', kbdOn, kbdOn ? 'Tampil' : 'Tersembunyi');
+  setTile('tFull', full, full ? 'Nyala' : 'Mati');
+  setTile('tUsb', usbInfo.attached, usbInfo.attached ? (usbInfo.open ? 'Dipakai ' + usbInfo.baud + ' baud' : 'Tersambung') : 'Tidak ada');
+  setTile('tCam', camInfo.open, camInfo.open ? 'Sedang dipakai' : 'Tidak dipakai');
+  $('qBat').textContent = battery ? 'Baterai ' + Math.round(battery.level * 100) + '%' + (battery.charging ? ', mengisi' : '') : '';
 }
-loadCatalog();
-pmenu.addEventListener('click', async (e) => {
-  const a = e.target.dataset.a;
-  if (!a) return;
+$('tDark').addEventListener('click', () => { theme = isDark() ? 'terang' : 'gelap'; store.set('tema', theme); applyTheme(true); refreshSettings(); });
+$('tKbd').addEventListener('click', () => { kbdOn = !kbdOn; L.keyboard(kbdOn); if (kbdOn) $('kbd').focus(); else if (rfb) rfb.focus(); refreshQs(); });
+$('tFull').addEventListener('click', () => { full = !full; L.immersive(full); refreshQs(); });
+$('tUsb').addEventListener('click', () => { closeAll(); openSettings('perangkat'); });
+$('tCam').addEventListener('click', () => { closeAll(); openSettings('perangkat'); });
+$('tShot').addEventListener('click', () => {
   closeAll();
-  if (a === 'restart') { userStopped = false; retry = 0; L.stop(); if (rfb) { rfb.disconnect(); rfb = null; } wantRunning = false; setTimeout(startLinux, 800); }
-  if (a === 'stop') { userStopped = true; wantRunning = false; started = true; L.stop(); if (rfb) { rfb.disconnect(); rfb = null; } setBoot('Desktop berhenti', 'Ketuk Coba lagi untuk menyalakan', 100, true); }
+  L.run('mkdir -p /sdcard/Pictures/MhyOs 2>/dev/null; scrot -o "/sdcard/Pictures/MhyOs/Layar_$(date +%Y%m%d_%H%M%S).png" || scrot -o "$HOME/Layar_$(date +%Y%m%d_%H%M%S).png"');
+  toast('Tangkapan layar disimpan ke Pictures/MhyOs');
+});
+function pollStatus() {
+  try { usbInfo = JSON.parse(L.usb ? L.usb() : '{}'); } catch (e) { usbInfo = {}; }
+  try { camInfo = JSON.parse(L.camera ? L.camera() : '{}'); } catch (e) { camInfo = {}; }
+  $('mUsb').classList.toggle('hidden', !usbInfo.attached);
+  $('mCam').classList.toggle('hidden', !camInfo.open);
+  $('icNet').style.opacity = navigator.onLine ? 1 : .35;
+  if (battery) $('batFill').style.width = Math.max(1.5, battery.level * 11.4) + 'px';
+  if (!qs.classList.contains('hidden')) refreshQs();
+  if (!$('settings').classList.contains('hidden') && curPage === 'perangkat') renderPage('perangkat');
+  setTimeout(pollStatus, 1500);
+}
+$('mUsb').addEventListener('click', (e) => { e.stopPropagation(); closeAll(); openSettings('perangkat'); });
+$('mCam').addEventListener('click', (e) => { e.stopPropagation(); closeAll(); openSettings('perangkat'); });
+if (navigator.getBattery) navigator.getBattery().then((b) => { battery = b; }).catch(() => { });
+
+/* ---------------- Kalender ---------------- */
+let calOff = 0;
+const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+function renderCal() {
+  const now = new Date();
+  const first = new Date(now.getFullYear(), now.getMonth() + calOff, 1);
+  $('calTitle').textContent = BULAN[first.getMonth()] + ' ' + first.getFullYear();
+  let h = ['Sn', 'Sl', 'Rb', 'Km', 'Jm', 'Sb', 'Mg'].map((d) => '<div class="wd">' + d + '</div>').join('');
+  const lead = (first.getDay() + 6) % 7;
+  const startD = new Date(first); startD.setDate(1 - lead);
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(startD); d.setDate(startD.getDate() + i);
+    const today = d.toDateString() === now.toDateString();
+    h += '<div class="d' + (d.getMonth() !== first.getMonth() ? ' mute' : '') + (today ? ' today' : '') + '">' + d.getDate() + '</div>';
+  }
+  $('calGrid').innerHTML = h;
+  $('calDay').textContent = HARI[now.getDay()] + ', ' + now.getDate() + ' ' + BULAN[now.getMonth()] + ' ' + now.getFullYear();
+}
+$('calPrev').addEventListener('click', () => { calOff--; renderCal(); });
+$('calNext').addEventListener('click', () => { calOff++; renderCal(); });
+
+/* ---------------- Aplikasi Pengaturan ---------------- */
+let curPage = 'sistem';
+const settings = $('settings');
+function openSettings(p) { settings.classList.remove('hidden'); renderPage(p || curPage); }
+$('setClose').addEventListener('click', () => { settings.classList.add('hidden'); if (rfb) rfb.focus(); });
+$('setNav').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) renderPage(b.dataset.p); });
+function row(iconSvg, title, sub, right) {
+  return '<div class="row2">' + (iconSvg || '') + '<div class="rt"><b>' + title + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</div>' + (right || '') + '</div>';
+}
+const SI = (p) => '<svg class="ri" viewBox="0 0 24 24">' + p + '</svg>';
+function refreshSettings() { if (!settings.classList.contains('hidden')) renderPage(curPage); }
+function renderPage(p) {
+  curPage = p;
+  document.querySelectorAll('#setNav [data-p]').forEach((b) => b.classList.toggle('on', b.dataset.p === p));
+  const m = $('setMain');
+  let h = '';
+  if (p === 'sistem') {
+    const seg = Object.keys(SCALES).map((k) => '<button data-skala="' + k + '" class="' + (k === skala ? 'on' : '') + '">' + k[0].toUpperCase() + k.slice(1) + '</button>').join('');
+    h = '<h2>Sistem</h2><div class="card hero"><div class="prev" style="background-image:url(wallpapers/mhyos-' + wall + '-kecil.jpg)"></div><div><b>MhyOs</b><i>Desktop Linux di tablet</i><br><br><span class="tag">' + (isDark() ? 'Mode gelap' : 'Mode terang') + '</span></div></div>' +
+      '<h3>Tampilan</h3><div class="card">' +
+      row(SI('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/>'), 'Ukuran tampilan', 'Teks dan jendela Linux. Desktop dinyalakan ulang saat diganti', '<div class="seg" id="segSkala">' + seg + '</div>') +
+      row(SI('<path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/>'), 'Layar penuh', 'Sembunyikan bilah status dan navigasi Android', '<button class="btn" id="sFull">' + (full ? 'Matikan' : 'Nyalakan') + '</button>') +
+      '</div><h3>Daya dan pemulihan</h3><div class="card">' +
+      row(SI('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'), 'Mulai ulang desktop', 'Semua jendela Linux ditutup', '<button class="btn" id="sRestart">Mulai ulang</button>') +
+      row(SI('<path d="M7 4h7l4 4v12H7zM10 12h5M10 16h5"/>'), 'Catatan sistem', 'Untuk mencari tahu bila ada masalah', '<button class="btn" id="sLog">Lihat</button>') +
+      row(SI('<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>'), 'Pasang ulang MhyOs', 'Semua berkas di dalam Linux dihapus', '<button class="btn" id="sReset">Pasang ulang</button>') +
+      row(SI('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>'), 'Pengaturan Linux lanjutan', 'Pengaturan XFCE bawaan', '<button class="btn" id="sAdv">Buka</button>') + '</div>';
+  } else if (p === 'personal') {
+    const seg = [['terang', 'Terang'], ['gelap', 'Gelap'], ['otomatis', 'Ikuti Android']].map(([k, n]) => '<button data-tema="' + k + '" class="' + (k === theme ? 'on' : '') + '">' + n + '</button>').join('');
+    h = '<h2>Personalisasi</h2><div class="card hero"><div class="prev" style="background-image:url(wallpapers/mhyos-' + wall + '-kecil.jpg)"></div><div><b>' + (WALLS.find((w) => w[0] === wall) || ['', ''])[1] + '</b><i>Wallpaper saat ini</i></div></div>' +
+      '<h3>Mode warna</h3><div class="card">' + row(SI('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'), 'Tema', 'Berlaku untuk taskbar, menu, dan jendela Linux', '<div class="seg" id="segTema">' + seg + '</div>') + '</div>' +
+      '<h3>Wallpaper</h3><div class="card" style="padding:14px"><div class="wps">' + WALLS.map(([k, n]) => '<button data-wall="' + k + '" class="' + (k === wall ? 'on' : '') + '" style="background-image:url(wallpapers/mhyos-' + k + '-kecil.jpg)"><span>' + n + '</span></button>').join('') + '</div></div>';
+  } else if (p === 'perangkat') {
+    const u = usbInfo.attached ? '<span class="tag">' + (usbInfo.open ? 'Dipakai ' + usbInfo.baud + ' baud' : 'Tersambung') + '</span>' : '<span class="tag off">Tidak ada</span>';
+    const c = camInfo.open ? '<span class="tag">Sedang dipakai</span>' : '<span class="tag off">Siaga</span>';
+    h = '<h2>Perangkat</h2><h3>Papan USB</h3><div class="card">' +
+      row(SI('<path d="M12 3v14M12 3l-2.5 3h5zM12 13l-5-3V7.5M12 11l5-3V6"/><circle cx="12" cy="19" r="2"/>'), usbInfo.attached ? esc(usbInfo.name || 'Papan USB') : 'Belum ada papan', 'Arduino, ESP32, CH340, CP2102 lewat kabel OTG. Port Linux ' + esc(usbInfo.port || '/run/linuxtab/ttyUSB0'), u) +
+      row(SI('<path d="M8 4h8M9 4v5l-4 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-9V4"/>'), 'Arduino IDE', 'Port sudah diatur, tinggal tekan Upload', '<button class="btn" data-open="arduino-ide">Buka</button>') + '</div>' +
+      '<h3>Kamera</h3><div class="card">' +
+      row(SI('<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/>'), 'Kamera tablet', 'OpenCV cv2.VideoCapture(0) kamera depan, (1) kamera belakang', c) +
+      row(SI('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'), 'Aplikasi Kamera', 'Memotret dan menyimpan ke DCIM/MhyOs', '<button class="btn" data-open="mhyos-kamera">Buka</button>') + '</div>' +
+      '<h3>Masukan</h3><div class="card">' +
+      row(SI('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>'), 'Papan ketik layar', 'Tampilkan papan ketik Android untuk mengetik di Linux', '<button class="btn" id="sKbd">' + (kbdOn ? 'Sembunyikan' : 'Tampilkan') + '</button>') + '</div>';
+  } else if (p === 'aplikasi') {
+    h = '<h2>Aplikasi</h2><h3>Terpasang di MhyOs</h3><div class="card">' +
+      APPS.filter((a) => a.start && a.cmd !== '@settings').map((a) => row(icon(a), esc(a.name), esc(a.cmd.split(' ')[0]), '<button class="btn" data-open="' + esc(a.cmd) + '">Buka</button>')).join('') + '</div>' +
+      '<h3>Tambah aplikasi</h3><div class="card">' + row(SI('<path d="M12 5v14M5 12h14"/>'), 'Pasang program Linux lain', 'Lewat Terminal, misalnya sudo apt install gimp', '<button class="btn" data-open="xfce4-terminal">Terminal</button>') + '</div>';
+  } else if (p === 'tentang') {
+    let ver = '';
+    try { ver = A.version ? A.version() : ''; } catch (e) { }
+    h = '<h2>Tentang MhyOs</h2><div class="card hero"><div class="logo" style="width:72px;height:72px;animation:none">' + $('boot').querySelector('.logo').innerHTML + '</div><div><b>MhyOs</b><i>Versi ' + esc(ver || '1.0') + '</i></div></div>' +
+      '<div class="card">' + row('', 'Sistem', 'Debian 12 ARM64 dengan desktop XFCE, berjalan di proot') +
+      row('', 'Perangkat', 'Samsung Galaxy Tab S10 FE') + row('', 'Pemilik', 'Mhycka') +
+      row('', 'Aplikasi bawaan', 'Chromium, VSCodium, Arduino IDE, LibreOffice, Thonny, dan lainnya') + '</div>';
+  }
+  m.innerHTML = h;
+  m.scrollTop = 0;
+}
+$('setMain').addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.skala) { skala = t.dataset.skala; S = SCALES[skala]; store.set('skala', skala); renderPage('sistem'); toast('Ukuran tampilan diganti, desktop dinyalakan ulang'); restartDesktop(); }
+  else if (t.dataset.tema) { theme = t.dataset.tema; store.set('tema', theme); applyTheme(true); renderPage('personal'); }
+  else if (t.dataset.wall) { wall = t.dataset.wall; store.set('wallpaper', wall); applyTheme(true); renderPage('personal'); }
+  else if (t.dataset.open) { settings.classList.add('hidden'); launch(t.dataset.open); }
+  else if (t.id === 'sFull') { full = !full; L.immersive(full); renderPage('sistem'); }
+  else if (t.id === 'sRestart') { settings.classList.add('hidden'); restartDesktop(); }
+  else if (t.id === 'sLog') { settings.classList.add('hidden'); showLog(); }
+  else if (t.id === 'sReset') { if (confirmReset()) { settings.classList.add('hidden'); doReset(); } }
+  else if (t.id === 'sAdv') { settings.classList.add('hidden'); launch('xfce4-settings-manager'); }
+  else if (t.id === 'sKbd') { kbdOn = !kbdOn; L.keyboard(kbdOn); renderPage('perangkat'); }
+});
+let resetArmed = 0;
+function confirmReset() {
+  if (Date.now() - resetArmed < 4000) return true;
+  resetArmed = Date.now(); toast('Ketuk sekali lagi untuk memasang ulang MhyOs'); return false;
+}
+function doReset() { userStopped = false; retry = 0; wantRunning = false; if (rfb) { rfb.disconnect(); rfb = null; } L.reset(); started = false; setBoot('Menghapus', 'MhyOs akan dipasang ulang', 5); }
+
+/* ---------------- Menu daya ---------------- */
+pmenu.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  closeAll();
+  if (a === 'restart') restartDesktop();
+  if (a === 'stop') { userStopped = true; wantRunning = false; started = true; L.stop(); if (rfb) { rfb.disconnect(); rfb = null; } setBoot('MhyOs berhenti', 'Ketuk Coba lagi untuk menyalakan', 100, true); }
   if (a === 'log') showLog();
-  if (a === 'reset') { userStopped = false; retry = 0; wantRunning = false; if (rfb) { rfb.disconnect(); rfb = null; } L.reset(); started = false; setBoot('Menghapus', 'MhyOs akan dipasang ulang', 5); }
+  if (a === 'reset') { if (confirmReset()) doReset(); }
 });
 $('bRetry').addEventListener('click', () => { userStopped = false; retry = 0; if (rfb) { rfb.disconnect(); rfb = null; } L.stop(); setTimeout(startLinux, 600); });
 $('bLog').addEventListener('click', showLog);
-function showLog() { const p = $('bl'); p.textContent = L.log() || '(catatan kosong)'; p.classList.remove('hidden'); $('boot').classList.remove('gone'); $('bb').classList.remove('hidden'); }
+function showLog() { const p = $('bl'); p.textContent = L.log() || '(catatan kosong)'; p.classList.remove('hidden'); $('boot').classList.remove('gone'); $('bb').classList.remove('hidden'); $('bring').classList.add('hidden'); }
 
-// Papan ketik layar dan layar penuh
-let kbdOn = false, full = true;
-$('mKbd').addEventListener('click', () => { kbdOn = !kbdOn; L.keyboard(kbdOn); if (kbdOn) $('kbd').focus(); else if (rfb) rfb.focus(); });
-$('mFull').addEventListener('click', () => { full = !full; L.immersive(full); });
-
+/* ---------------- Papan ketik layar ---------------- */
 const SPECIAL = { Backspace: 0xFF08, Enter: 0xFF0D, Tab: 0xFF09, Escape: 0xFF1B, ArrowLeft: 0xFF51, ArrowUp: 0xFF52, ArrowRight: 0xFF53, ArrowDown: 0xFF54, Delete: 0xFFFF };
 const kbd = $('kbd');
 function tap(sym) { if (rfb) { rfb.sendKey(sym, null, true); rfb.sendKey(sym, null, false); } }
@@ -223,33 +409,27 @@ kbd.addEventListener('input', () => {
   kbd.value = '';
 });
 
-// Papan USB (Arduino, ESP32) yang tersambung lewat jembatan USB
-let usbInfo = {};
-function pollUsb() {
-  try { usbInfo = JSON.parse(L.usb ? L.usb() : '{}'); } catch (e) { usbInfo = {}; }
-  const b = $('mUsb');
-  b.classList.toggle('hidden', !usbInfo.attached);
-  b.classList.toggle('busy', !!usbInfo.open);
-  let cam = {};
-  try { cam = JSON.parse(L.camera ? L.camera() : '{}'); } catch (e) { }
-  $('mCam').classList.toggle('hidden', !cam.open);
-  setTimeout(pollUsb, 1500);
-}
-$('mUsb').addEventListener('click', () => {
-  const m = usbInfo.attached ? 'Papan ' + usbInfo.name + ' di port ' + usbInfo.port + (usbInfo.open ? ', sedang dipakai ' + usbInfo.baud + ' baud' : '') : 'Tidak ada papan USB';
-  if (L.toast) L.toast(m); else if (window.Android && Android.toast) Android.toast(m);
-});
-pollUsb();
-
-// Jam
+/* ---------------- Jam ---------------- */
 function tick() {
   const d = new Date(), p = (n) => String(n).padStart(2, '0');
   $('ctime').textContent = p(d.getHours()) + '.' + p(d.getMinutes());
   $('cdate').textContent = p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
 }
-tick(); setInterval(tick, 15000);
+tick(); setInterval(tick, 10000);
 
-window.onAndroidBack = () => { closeAll(); return true; };
+window.onAndroidBack = () => {
+  if (!settings.classList.contains('hidden')) { settings.classList.add('hidden'); return true; }
+  closeAll(); return true;
+};
+
+async function loadCatalog() {
+  try { APPS = (await (await fetch('apps.json')).json()).apps; } catch (e) { APPS = []; }
+  try { ICONS = await (await fetch('icons/index.json')).json(); } catch (e) { ICONS = {}; }
+  renderStart(); renderTaskbar(); pollWindows();
+}
+applyTheme(false);
+loadCatalog();
+pollStatus();
 
 // Cadangan untuk uji di Chrome biasa, tanpa Android
 function mockLinux() {
@@ -262,7 +442,7 @@ function mockLinux() {
       if (dt < 6) return JSON.stringify({ state: 'starting', progress: 60, message: 'Menyalakan desktop' });
       return JSON.stringify({ state: 'error', progress: 100, message: 'Mode uji tanpa Android' });
     },
-    start() { st = 'run'; t0 = Date.now(); }, stop() { }, run() { }, reset() { }, log() { return 'uji lokal'; },
+    start() { st = 'run'; t0 = Date.now(); }, stop() { }, run(c) { (window.__ran = window.__ran || []).push(c); }, reset() { }, log() { return 'uji lokal'; },
     keyboard() { }, immersive() { },
     windows() { return JSON.stringify(window.__mockWin || { w: [] }); },
     usb() { return JSON.stringify(window.__mockUsb || {}); },

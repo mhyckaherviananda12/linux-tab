@@ -1,0 +1,23 @@
+#!/bin/bash
+# Mengganti mode warna dan wallpaper MhyOs di Linux.
+# Pemakaian: mhyos-tema terang|gelap [aurora|senja|laut|malam]
+MODE=${1:-terang}
+WALL=${2:-}
+GTK=Adwaita; ICON=Adwaita
+. /etc/linuxtab-tema 2>/dev/null
+CFG="$HOME/.config/mhyos"
+mkdir -p "$CFG"
+[ -z "$WALL" ] && WALL=$(cat "$CFG/wallpaper" 2>/dev/null || echo aurora)
+echo "$MODE" > "$CFG/tema"
+echo "$WALL" > "$CFG/wallpaper"
+if [ "$MODE" = gelap ]; then T=${GTK_DARK:-$GTK}; I=${ICON_DARK:-$ICON}; SCHEME=prefer-dark; else T=$GTK; I=$ICON; SCHEME=default; fi
+xfconf-query -c xsettings -p /Net/ThemeName -s "$T"
+xfconf-query -c xsettings -p /Net/IconThemeName -s "$I"
+xfconf-query -c xfwm4 -p /general/theme -s "$T"
+gsettings set org.gnome.desktop.interface color-scheme "$SCHEME" 2>/dev/null
+gsettings set org.gnome.desktop.interface gtk-theme "$T" 2>/dev/null
+IMG="/usr/share/backgrounds/mhyos-$WALL.jpg"
+if [ -f "$IMG" ]; then
+  for p in $(xfconf-query -c xfce4-desktop -l | grep last-image); do xfconf-query -c xfce4-desktop -p "$p" -s "$IMG"; done
+fi
+echo "tema $MODE ($T, $I), wallpaper $WALL"

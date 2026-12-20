@@ -222,8 +222,8 @@
   {
    "id": "settings",
    "name": "Pengaturan",
-   "cmd": "xfce4-settings-manager",
-   "cls": "xfce4-settings-manager",
+   "cmd": "@settings",
+   "cls": "mhyos-pengaturan-tidak-ada",
    "icons": [
     "preferences-system",
     "org.xfce.settings.manager",
@@ -231,7 +231,6 @@
     "systemsettings"
    ],
    "start": true,
-   "test": "settings",
    "svg": "settings.svg"
   },
   {
@@ -269,6 +268,18 @@
     "folder"
    ],
    "svg": "home.svg"
+  },
+  {
+   "id": "xfsettings",
+   "name": "Pengaturan Linux",
+   "cmd": "xfce4-settings-manager",
+   "cls": "xfce4-settings-manager",
+   "icons": [
+    "preferences-system"
+   ],
+   "svg": "settings.svg",
+   "hidden": true,
+   "test": "settings"
   }
  ]
 }

@@ -3,24 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>MhyOs</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/app.css">
 </head>
-<body>
+<body class="light">
 <div id="desk"></div>
 
-<div id="start" class="mica hidden">
+<!-- Menu Start -->
+<div id="start" class="panel hidden">
   <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="sq" type="search" placeholder="Cari aplikasi, atau ketik perintah" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
   <div id="vPinned" class="view">
-    <div class="sec"><b>Disematkan</b><button class="all" id="bAll">Semua aplikasi<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+    <div class="sec"><b>Disematkan</b><button class="chip" id="bAll">Semua aplikasi<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
     <div class="grid" id="grid"></div>
     <div class="sec"><b>Rekomendasi</b></div>
     <div class="rec" id="rec"></div>
   </div>
   <div id="vAll" class="view hidden">
-    <div class="sec"><b>Semua aplikasi</b><button class="all" id="bBack"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kembali</button></div>
+    <div class="sec"><b>Semua aplikasi</b><button class="chip" id="bBack"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kembali</button></div>
     <div class="list" id="alist"></div>
   </div>
   <div id="vSearch" class="view hidden">
@@ -28,43 +29,90 @@
     <div class="list" id="slist"></div>
   </div>
   <div class="foot">
-    <div class="user"><span class="av">M</span>Mhycka</div>
-    <button id="power" aria-label="Daya"><svg viewBox="0 0 24 24"><path d="M12 3v8M7 6.5a7.5 7.5 0 1 0 10 0"/></svg></button>
+    <button class="user" id="bUser"><span class="av">M</span><span>Mhycka</span></button>
+    <div class="foot-r">
+      <button class="round" id="bSetFoot" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button>
+      <button class="round" id="power" aria-label="Daya"><svg viewBox="0 0 24 24"><path d="M12 3v8M7 6.5a7.5 7.5 0 1 0 10 0"/></svg></button>
+    </div>
+  </div>
+  <div id="pmenu" class="panel small hidden">
+    <button data-a="restart"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Mulai ulang desktop</button>
+    <button data-a="stop"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>Hentikan desktop</button>
+    <button data-a="log"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7zM10 12h5M10 16h5"/></svg>Lihat catatan</button>
+    <button data-a="reset" class="danger"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></svg>Pasang ulang MhyOs</button>
   </div>
 </div>
 
-<div id="pmenu" class="mica hidden">
-  <button data-a="restart">Mulai ulang desktop</button>
-  <button data-a="stop">Hentikan desktop</button>
-  <button data-a="log">Lihat catatan</button>
-  <button data-a="reset" class="danger">Hapus dan pasang ulang MhyOs</button>
+<!-- Pengaturan cepat -->
+<div id="qs" class="panel hidden">
+  <div class="tiles">
+    <button class="tile2" id="tDark"><span class="ti"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><b>Mode gelap</b><i id="tDarkS">Mati</i></button>
+    <button class="tile2" id="tKbd"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></span><b>Papan ketik</b><i id="tKbdS">Tersembunyi</i></button>
+    <button class="tile2 on" id="tFull"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg></span><b>Layar penuh</b><i id="tFullS">Nyala</i></button>
+    <button class="tile2" id="tUsb"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3v14M12 3l-2.5 3h5zM12 13l-5-3V7.5M12 11l5-3V6"/><circle cx="12" cy="19" r="2"/></svg></span><b>Papan USB</b><i id="tUsbS">Tidak ada</i></button>
+    <button class="tile2" id="tCam"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg></span><b>Kamera</b><i id="tCamS">Tidak dipakai</i></button>
+    <button class="tile2" id="tShot"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg></span><b>Tangkap layar</b><i>Simpan ke tablet</i></button>
+  </div>
+  <div class="qfoot">
+    <span id="qBat"></span>
+    <button class="round" id="bSetQs" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button>
+  </div>
 </div>
 
-<div id="jump" class="mica hidden"></div>
+<!-- Kalender -->
+<div id="cal" class="panel hidden">
+  <div class="calhead"><b id="calTitle"></b><span><button class="round sm" id="calPrev"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="round sm" id="calNext"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
+  <div class="calgrid" id="calGrid"></div>
+  <div class="calday" id="calDay"></div>
+</div>
 
-<div id="taskbar" class="mica">
-  <div class="mid">
+<!-- Aplikasi Pengaturan MhyOs -->
+<div id="settings" class="win hidden">
+  <div class="wtitle"><span><img src="icons-mhyos/settings.svg" alt="">Pengaturan</span><button class="wclose" id="setClose" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="wbody">
+    <nav id="setNav">
+      <div class="me"><span class="av big">M</span><div><b>Mhycka</b><i>Akun lokal MhyOs</i></div></div>
+      <button data-p="sistem" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Sistem</button>
+      <button data-p="personal"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-1 1.4-2-.5-1.3.4-2.5 1.8-2.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.8" r="1.2"/></svg>Personalisasi</button>
+      <button data-p="perangkat"><svg viewBox="0 0 24 24"><path d="M12 3v14M12 3l-2.5 3h5zM12 13l-5-3V7.5M12 11l5-3V6"/><circle cx="12" cy="19" r="2"/></svg>Perangkat</button>
+      <button data-p="aplikasi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Aplikasi</button>
+      <button data-p="tentang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Tentang MhyOs</button>
+    </nav>
+    <main id="setMain"></main>
+  </div>
+</div>
+
+<div id="jump" class="panel small hidden"></div>
+
+<!-- Taskbar melayang -->
+<div id="taskbar">
+  <div class="pill mid">
     <button id="bStart" class="tb" aria-label="Mulai"><span class="ic ic-start"></span></button>
-    <button id="bSearch" class="tb wide"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Cari</span></button>
+    <button id="bSearch" class="tb search-tb" aria-label="Cari"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Cari</span></button>
+    <span class="sep"></span>
     <div id="tbApps"></div>
   </div>
-  <div class="tray">
-    <button id="mCam" class="tt hidden" aria-label="Kamera dipakai"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg></button>
-    <button id="mUsb" class="tt hidden" aria-label="Papan USB"><svg viewBox="0 0 24 24"><path d="M12 3v14M12 3l-2.5 3h5zM12 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 13l-5-3V7.5M12 11l5-3V6"/><rect x="5.6" y="5.6" width="2.8" height="2.2" rx=".4"/><circle cx="17" cy="5.2" r="1.3"/></svg></button>
-    <button id="mKbd" class="tt" aria-label="Papan ketik"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></button>
-    <button id="mFull" class="tt" aria-label="Layar penuh"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg></button>
-    <div class="tt sys"><svg viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3"/></svg></div>
-    <div class="tt clk"><span id="ctime"></span><span id="cdate"></span></div>
+  <div class="pill tray">
+    <button id="mCam" class="tt hidden" aria-label="Kamera dipakai"><span class="dot red"></span><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg></button>
+    <button id="mUsb" class="tt hidden" aria-label="Papan USB"><svg viewBox="0 0 24 24"><path d="M12 3v14M12 3l-2.5 3h5zM12 13l-5-3V7.5M12 11l5-3V6"/><circle cx="12" cy="19" r="2"/></svg></button>
+    <button id="bQs" class="tt cluster" aria-label="Pengaturan cepat">
+      <svg viewBox="0 0 24 24" id="icNet"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/></svg>
+      <span class="bat"><svg viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="17" height="9" rx="2.5"/><path d="M21.5 11v2"/></svg><i id="batFill"></i></span>
+    </button>
+    <button id="bClock" class="tt clk" aria-label="Kalender"><span id="ctime"></span><span id="cdate"></span></button>
   </div>
 </div>
 
+<!-- Layar menyala -->
 <div id="boot">
-  <div class="bloom"></div>
-  <div class="card">
-    <div class="spin"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="bootbg"></div>
+  <div class="bootc">
+    <div class="logo"><svg viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa9ff"/><stop offset="1" stop-color="#1f5fe0"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#lg)"/><path d="M14 33V16l10 11 10-11v17" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h1 id="bt">MhyOs</h1>
     <p id="bm">Menyiapkan</p>
     <div class="bar"><div id="bp"></div></div>
+    <div class="ring" id="bring"><i></i><i></i><i></i><i></i><i></i></div>
     <pre id="bl" class="hidden"></pre>
     <div id="bb" class="row hidden">
       <button id="bRetry" class="primary">Coba lagi</button>
@@ -73,6 +121,7 @@
   </div>
 </div>
 
+<div id="toast" class="hidden"></div>
 <textarea id="kbd" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
 
 <script src="js/diag.js"></script>

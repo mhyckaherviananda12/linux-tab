@@ -33,6 +33,10 @@ xfconf-query -c xsettings -p /Xft/DPI -n -t int -s "$DPI" 2>/dev/null || xfconf-
 sleep 1
 ( while true; do xfdesktop >>/tmp/xfdesktop.log 2>&1; sleep 2; done ) &
 thunar --daemon &
+# Taskbar melayang MhyOs setinggi 60 piksel CSS, jendela yang dimaksimalkan berhenti di atasnya
+xfconf-query -c xfwm4 -p /general/margin_bottom -s $(( (60 * DPI + 48) / 96 )) 2>/dev/null
+# Tema dan wallpaper terakhir yang dipilih di Pengaturan
+[ -f "$HOME/.config/mhyos/tema" ] && /usr/local/bin/mhyos-tema "$(cat "$HOME/.config/mhyos/tema")" "$(cat "$HOME/.config/mhyos/wallpaper" 2>/dev/null)" > /tmp/tema.log 2>&1
 /usr/local/bin/winlist > /tmp/winlist.log 2>&1 &
 # Port serial virtual untuk papan USB dari Android (Arduino, ESP32)
 ( while true; do /usr/local/bin/serialbridge >> /tmp/serialbridge.log 2>&1; sleep 1; done ) &

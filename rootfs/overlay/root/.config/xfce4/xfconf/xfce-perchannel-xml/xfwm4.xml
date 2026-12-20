@@ -10,7 +10,7 @@
     <property name="show_popup_shadow" type="bool" value="true"/>
     <property name="shadow_opacity" type="int" value="70"/>
     <property name="margin_top" type="int" value="0"/>
-    <property name="margin_bottom" type="int" value="60"/>
+    <property name="margin_bottom" type="int" value="75"/>
     <property name="double_click_action" type="string" value="maximize"/>
     <property name="snap_to_border" type="bool" value="true"/>
     <property name="workspace_count" type="int" value="1"/>

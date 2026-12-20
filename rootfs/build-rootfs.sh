@@ -68,7 +68,7 @@ fi
 # Tema bergaya Windows 11 (Fluent, GPL) dipasang dari sumbernya
 cd /tmp
 git clone --depth 1 https://github.com/vinceliuice/Fluent-gtk-theme.git ws-gtk
-(cd ws-gtk && ./install.sh -d /usr/share/themes -c light -t default --tweaks round) || (cd ws-gtk && ./install.sh -d /usr/share/themes -c light -t default) || echo "GAGAL tema GTK"
+(cd ws-gtk && ./install.sh -d /usr/share/themes -t default --tweaks round) || (cd ws-gtk && ./install.sh -d /usr/share/themes -t default) || echo "GAGAL tema GTK"
 git clone --depth 1 https://github.com/vinceliuice/Fluent-icon-theme.git ws-icon
 (cd ws-icon && ./install.sh -d /usr/share/icons) || echo "GAGAL ikon"
 if [ -d ws-icon/cursors/dist ]; then cp -r ws-icon/cursors/dist /usr/share/icons/Fluent-cursors; fi
@@ -93,8 +93,10 @@ sudo rm -f "$R/tmp/setup.sh"
 # Berkas milik kita (skrip start, konfigurasi tema, wallpaper)
 sudo cp -a "$HERE/overlay/." "$R/"
 sudo mkdir -p "$R/usr/share/backgrounds"
-python3 "$HERE/make-wallpaper.py" /tmp/linuxtab.png
-sudo cp /tmp/linuxtab.png "$R/usr/share/backgrounds/linuxtab.png"
+python3 -m pip install --break-system-packages -q numpy pillow 2>/dev/null || sudo apt-get install -y python3-numpy python3-pil
+python3 "$HERE/make-wallpaper.py" /tmp/wallpapers 2560 1600
+sudo cp /tmp/wallpapers/mhyos-*.jpg "$R/usr/share/backgrounds/"
+sudo ln -sf mhyos-aurora.jpg "$R/usr/share/backgrounds/linuxtab.png"
 sudo chmod +x "$R"/usr/local/bin/*
 # Jalankan VSCodium lewat pembungkus tanpa sandbox, juga dari menu aplikasi
 sudo chroot "$R" glib-compile-schemas /usr/share/glib-2.0/schemas || true
@@ -121,11 +123,14 @@ fi
 GTK=$(ls "$R/usr/share/themes" | grep -i '^Fluent' | grep -i light | grep -vi dark | head -1); GTK=${GTK:-Adwaita}
 ICON=$(ls "$R/usr/share/icons" | grep -i '^Fluent$' | head -1); ICON=${ICON:-$(ls "$R/usr/share/icons" | grep -i '^Fluent' | grep -vi 'cursor\|dark' | head -1)}; ICON=${ICON:-Adwaita}
 CUR=$(ls "$R/usr/share/icons" | grep -i 'Fluent.*cursor' | head -1); CUR=${CUR:-Adwaita}
-echo "TEMA gtk=$GTK ikon=$ICON kursor=$CUR"
+GTK_DARK=$(ls "$R/usr/share/themes" | grep -i '^Fluent' | grep -i 'dark$' | grep -vi compact | head -1); GTK_DARK=${GTK_DARK:-$GTK}
+ICON_DARK=$(ls "$R/usr/share/icons" | grep -i '^Fluent-dark$' | head -1); ICON_DARK=${ICON_DARK:-$ICON}
+ls "$R/usr/share/themes" "$R/usr/share/icons"
+echo "TEMA gtk=$GTK gelap=$GTK_DARK ikon=$ICON ikon-gelap=$ICON_DARK kursor=$CUR"
 for f in $(sudo grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$R/root"); do
   sudo sed -i "s/@GTK@/$GTK/g; s/@ICON@/$ICON/g; s/@CURSOR@/$CUR/g" "$f"
 done
-echo "gtk=$GTK ikon=$ICON kursor=$CUR" | sudo tee "$R/etc/linuxtab-tema" >/dev/null
+printf 'GTK=%s\nGTK_DARK=%s\nICON=%s\nICON_DARK=%s\nCURSOR=%s\n' "$GTK" "$GTK_DARK" "$ICON" "$ICON_DARK" "$CUR" | sudo tee "$R/etc/linuxtab-tema" >/dev/null
 # Ikon aplikasi untuk taskbar Android
 sudo python3 "$HERE/export-icons.py" "$R" "$HERE/../app/src/main/assets/apps.json" "$OUT/icons" "$ICON"
 sudo chown -R "$(id -u):$(id -g)" "$OUT/icons"
