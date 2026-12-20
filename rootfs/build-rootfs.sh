@@ -56,7 +56,7 @@ apt-get install -y --no-install-recommends \
   tar xz-utils unzip zip file sassc libglib2.0-dev-bin libxml2-utils \
   chromium libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-gtk3
 # Paket tambahan dipasang satu per satu supaya satu yang gagal tidak menggagalkan semuanya
-for p in python3-pil python3-pil.imagetk python3-numpy chromium-l10n libreoffice-style-colibre libreoffice-l10n-id galculator ristretto tumbler drawing celluloid thonny gvfs; do
+for p in cups-daemon cups-client ghostscript libjpeg62-turbo-dev v4l-utils python3-pil python3-pil.imagetk python3-numpy chromium-l10n libreoffice-style-colibre libreoffice-l10n-id galculator ristretto tumbler drawing celluloid thonny gvfs; do
   apt-get install -y --no-install-recommends "$p" || echo "GAGAL paket $p"
 done
 # VSCodium (dari rilis resminya) dan Arduino IDE
@@ -101,6 +101,10 @@ sudo chmod +x "$R"/usr/local/bin/*
 # Jalankan VSCodium lewat pembungkus tanpa sandbox, juga dari menu aplikasi
 sudo chroot "$R" glib-compile-schemas /usr/share/glib-2.0/schemas || true
 sudo chroot "$R" gcc -O2 -shared -fPIC -o /usr/local/lib/libserialshim.so /usr/local/src/serialshim.c -ldl
+sudo chroot "$R" gcc -O2 -shared -fPIC -o /usr/local/lib/mhyos-v4l2.so /usr/local/src/mhyos-v4l2.c -ldl -ljpeg -lpthread || echo "GAGAL kamera virtual"
+sudo chmod 755 "$R/usr/lib/cups/backend/mhyos"
+# CUPS bawaan Debian tidak dipakai, MhyOs menyalakan cupsd sendiri tanpa root
+sudo rm -f "$R"/etc/systemd/system/*/cups* 2>/dev/null || true
 sudo chroot "$R" python3 -m pip install --break-system-packages -q pyserial esptool || true
 sudo chroot "$R" python3 -m pip install --break-system-packages -q opencv-python || echo "GAGAL pasang opencv-python"
 sudo chroot "$R" rm -rf /root/.cache/pip

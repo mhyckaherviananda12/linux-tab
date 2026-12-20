@@ -1,0 +1,45 @@
+#!/usr/bin/python3
+# Backend CUPS "mhyos". Pekerjaan cetak diubah ke PDF lalu dikirim ke aplikasi MhyOs di Android, yang membuka
+# dialog Cetak Android. Dari sana dokumen bisa dicetak ke printer USB, printer WiFi, atau disimpan sebagai PDF.
+import os, subprocess, sys, tempfile, urllib.parse, urllib.request
+
+URL = os.environ.get('MHYOS_PRINT_URL', 'http://127.0.0.1:8091/print')
+
+if len(sys.argv) == 1:
+    print('direct mhyos "MhyOs" "Printer lewat Android"')
+    sys.exit(0)
+if len(sys.argv) < 6:
+    sys.stderr.write('ERROR: pemakaian mhyos job user judul salinan opsi [berkas]\n')
+    sys.exit(1)
+
+job, user, title, copies = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+data = open(sys.argv[6], 'rb').read() if len(sys.argv) > 6 else sys.stdin.buffer.read()
+if not data:
+    sys.stderr.write('ERROR: pekerjaan cetak kosong\n')
+    sys.exit(1)
+
+if data.startswith(b'#CUPS-COMMAND'):
+    sys.exit(0)  # perintah perawatan printer, tidak ada yang dicetak
+
+if not data.lstrip()[:5].startswith(b'%PDF'):
+    # PostScript (misalnya dari LibreOffice) diubah ke PDF dengan Ghostscript
+    with tempfile.TemporaryDirectory() as d:
+        src, dst = os.path.join(d, 'in.ps'), os.path.join(d, 'out.pdf')
+        open(src, 'wb').write(data)
+        r = subprocess.run(['gs', '-q', '-dSAFER', '-dNOPAUSE', '-dBATCH', '-sDEVICE=pdfwrite', '-sOutputFile=' + dst, src],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        if r.returncode != 0 or not os.path.exists(dst):
+            sys.stderr.write('ERROR: gagal mengubah ke PDF %s\n' % r.stderr.decode(errors='replace')[-300:])
+            sys.exit(1)
+        data = open(dst, 'rb').read()
+
+q = urllib.parse.urlencode({'title': title or 'Dokumen', 'copies': copies, 'job': job})
+req = urllib.request.Request(URL + '?' + q, data=data, headers={'Content-Type': 'application/pdf'})
+try:
+    with urllib.request.urlopen(req, timeout=30) as r:
+        r.read()
+except Exception as e:
+    sys.stderr.write('ERROR: aplikasi MhyOs tidak menjawab (%s)\n' % e)
+    sys.exit(1)
+sys.stderr.write('INFO: dikirim ke dialog Cetak Android\n')
+sys.exit(0)

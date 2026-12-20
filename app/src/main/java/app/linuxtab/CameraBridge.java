@@ -37,8 +37,9 @@ import java.util.Collections;
 
 /**
  * Jembatan kamera. Android membuka kamera tablet lewat Camera2, lalu mengirim gambarnya sebagai aliran MJPEG di
- * http://127.0.0.1:8090/video?cam=front|back&w=640&h=480. Di Linux, OpenCV cv2.VideoCapture(0) diarahkan ke
- * aliran ini, dan aplikasi Kamera MhyOs memakainya untuk memotret.
+ * http://127.0.0.1:8090/video?cam=front|back|external&w=640&h=480. Di Linux, OpenCV cv2.VideoCapture(0) diarahkan ke
+ * aliran ini, pustaka mhyos-v4l2 menampilkannya sebagai /dev/video0, /dev/video1, dan /dev/video2 (webcam USB)
+ * untuk Chromium dan aplikasi Linux lain, dan aplikasi Kamera MhyOs memakainya untuk memotret.
  */
 public final class CameraBridge {
     public static final int PORT = 8090;
@@ -89,6 +90,18 @@ public final class CameraBridge {
         thread.start();
         bg = new Handler(thread.getLooper());
         new Thread(this::serverLoop, "kamera-server").start();
+        // Beri tahu saat webcam USB dicolok atau dicabut (hanya bila Android mendukung kamera eksternal)
+        try {
+            cm.registerAvailabilityCallback(new CameraManager.AvailabilityCallback() {
+                @Override public void onCameraAvailable(String id) {
+                    if (isExternal(id) && knownExternal.add(id)) {
+                        Listener l = listener;
+                        if (l != null) l.onCameraMessage("Webcam USB terdeteksi. Pakai sebagai kamera ketiga di aplikasi Linux.");
+                    }
+                }
+                @Override public void onCameraUnavailable(String id) { }
+            }, bg);
+        } catch (Exception ignored) { }
         // Tutup kamera bila tidak ada yang menonton selama 3 detik
         new Thread(() -> {
             while (true) {
@@ -100,9 +113,30 @@ public final class CameraBridge {
         }, "kamera-tutup").start();
     }
 
+    private final java.util.Set<String> knownExternal = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+
+    private boolean isExternal(String id) {
+        try {
+            Integer f = cm.getCameraCharacteristics(id).get(CameraCharacteristics.LENS_FACING);
+            return f != null && f == CameraCharacteristics.LENS_FACING_EXTERNAL;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static String facingName(Integer f) {
+        if (f == null) return "back";
+        if (f == CameraCharacteristics.LENS_FACING_FRONT) return "front";
+        if (f == CameraCharacteristics.LENS_FACING_EXTERNAL) return "external";
+        return "back";
+    }
+
     public synchronized String statusJson() {
         try {
             JSONObject o = new JSONObject();
+            boolean ext = false;
+            try { for (String id : cm.getCameraIdList()) if (isExternal(id)) ext = true; } catch (Exception ignored) { }
+            o.put("external", ext);
             o.put("open", device != null);
             o.put("camera", openId == null ? "" : openId);
             o.put("size", openW + "x" + openH);
@@ -120,14 +154,15 @@ public final class CameraBridge {
 
     /* ---------------- Kamera ---------------- */
 
-    private String pickCamera(boolean front) throws CameraAccessException {
+    private String pickCamera(String cam) throws CameraAccessException {
         String any = null;
         for (String id : cm.getCameraIdList()) {
             Integer f = cm.getCameraCharacteristics(id).get(CameraCharacteristics.LENS_FACING);
             if (any == null) any = id;
-            if (f != null && f == (front ? CameraCharacteristics.LENS_FACING_FRONT : CameraCharacteristics.LENS_FACING_BACK)) return id;
+            if (facingName(f).equals(cam)) return id;
         }
-        return any;
+        // Webcam USB tidak boleh diganti diam-diam dengan kamera tablet
+        return "external".equals(cam) ? null : any;
     }
 
     private Size pickSize(String id, int w, int h) throws CameraAccessException {
@@ -146,14 +181,14 @@ public final class CameraBridge {
         return best;
     }
 
-    private synchronized void ensureCamera(boolean front, int w, int h) throws Exception {
+    private synchronized void ensureCamera(String cam, int w, int h) throws Exception {
         if (!hasPermission()) {
             Listener l = listener;
             if (l != null) l.needPermission();
             throw new IOException("Izin kamera belum diberikan. Izinkan di layar tablet lalu coba lagi.");
         }
-        String id = pickCamera(front);
-        if (id == null) throw new IOException("Tablet tidak punya kamera");
+        String id = pickCamera(cam);
+        if (id == null) throw new IOException("external".equals(cam) ? "Webcam USB tidak terdeteksi oleh Android" : "Tablet tidak punya kamera");
         Size s = pickSize(id, w, h);
         if (device != null && id.equals(openId) && s.getWidth() == openW && s.getHeight() == openH) return;
         closeCamera();
@@ -362,20 +397,21 @@ public final class CameraBridge {
                 JSONArray arr = new JSONArray();
                 for (String id : cm.getCameraIdList()) {
                     Integer f = cm.getCameraCharacteristics(id).get(CameraCharacteristics.LENS_FACING);
-                    arr.put(new JSONObject().put("id", id).put("facing", f != null && f == CameraCharacteristics.LENS_FACING_FRONT ? "front" : "back"));
+                    arr.put(new JSONObject().put("id", id).put("facing", facingName(f)));
                 }
                 byte[] b = new JSONObject().put("cameras", arr).put("status", new JSONObject(statusJson())).toString().getBytes("UTF-8");
                 out.write(("HTTP/1.0 200 OK\r\nContent-Type: application/json\r\nContent-Length: " + b.length + "\r\n\r\n").getBytes());
                 out.write(b);
                 return;
             }
-            boolean front = !"back".equals(param(query, "cam", "front"));
+            String camq = param(query, "cam", "front");
+            final String cam = camq.equals("back") || camq.equals("external") ? camq : "front";
             int w = Integer.parseInt(param(query, "w", "640"));
             int h = Integer.parseInt(param(query, "h", "480"));
             synchronized (this) { clients++; }
             counted = true;
             try {
-                ensureCamera(front, w, h);
+                ensureCamera(cam, w, h);
             } catch (Exception e) {
                 byte[] b = String.valueOf(e.getMessage()).getBytes("UTF-8");
                 out.write(("HTTP/1.0 503 Service Unavailable\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + b.length + "\r\n\r\n").getBytes());
@@ -402,7 +438,7 @@ public final class CameraBridge {
                     no = frameNo;
                 }
                 if (f == null || no == seen) {
-                    synchronized (this) { if (device == null) ensureCamera(front, w, h); }
+                    synchronized (this) { if (device == null) ensureCamera(cam, w, h); }
                     continue;
                 }
                 seen = no;

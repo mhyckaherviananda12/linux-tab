@@ -16,7 +16,15 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.content.BroadcastReceiver;
+import android.content.IntentFilter;
+import android.os.CancellationSignal;
+import android.os.ParcelFileDescriptor;
+import android.os.storage.StorageManager;
+import android.os.storage.StorageVolume;
+import android.print.PageRange;
 import android.print.PrintAttributes;
+import android.print.PrintDocumentInfo;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
 import android.provider.OpenableColumns;
@@ -39,6 +47,7 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -125,6 +134,18 @@ public class MainActivity extends Activity {
             @Override public void onCameraMessage(String m) { ui.post(() -> toast(m)); }
         });
         cam.start();
+
+        PrintBridge pr = PrintBridge.get(this);
+        pr.setListener((pdf, title) -> ui.post(() -> printPdf(pdf, title)));
+        pr.start();
+
+        // Flashdisk atau kartu SD dicolok, beri tahu dan tampilkan di MhyOs
+        IntentFilter mf = new IntentFilter();
+        mf.addAction(Intent.ACTION_MEDIA_MOUNTED);
+        mf.addAction(Intent.ACTION_MEDIA_REMOVED);
+        mf.addAction(Intent.ACTION_MEDIA_UNMOUNTED);
+        mf.addDataScheme("file");
+        registerReceiver(mediaReceiver, mf);
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -377,8 +398,81 @@ public class MainActivity extends Activity {
         callJs("window.onAndroidPause && window.onAndroidPause()");
     }
 
+    private final BroadcastReceiver mediaReceiver = new BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) {
+            if (Intent.ACTION_MEDIA_MOUNTED.equals(i.getAction())) toast("Penyimpanan USB tersambung. Buka dari File Explorer, bagian USB.");
+            else if (Intent.ACTION_MEDIA_REMOVED.equals(i.getAction())) toast("Penyimpanan USB dilepas");
+            callJs("window.onStorageChange && window.onStorageChange()");
+        }
+    };
+
+    /** Daftar penyimpanan lepas-pasang (flashdisk USB, kartu SD) yang bisa dibuka dari Linux di /storage. */
+    String storageJson() {
+        org.json.JSONArray arr = new org.json.JSONArray();
+        try {
+            StorageManager sm = (StorageManager) getSystemService(Context.STORAGE_SERVICE);
+            for (StorageVolume v : sm.getStorageVolumes()) {
+                if (v.isPrimary() || !v.isRemovable()) continue;
+                if (!Environment_MOUNTED.equals(v.getState()) && !"mounted_ro".equals(v.getState())) continue;
+                String path = null;
+                if (Build.VERSION.SDK_INT >= 30 && v.getDirectory() != null) path = v.getDirectory().getPath();
+                else if (v.getUuid() != null) path = "/storage/" + v.getUuid();
+                if (path == null) continue;
+                File f = new File(path);
+                JSONObject o = new JSONObject();
+                o.put("name", v.getDescription(this));
+                o.put("path", path);
+                o.put("readable", f.canRead());
+                o.put("writable", f.canWrite());
+                o.put("readonly", "mounted_ro".equals(v.getState()));
+                arr.put(o);
+            }
+        } catch (Exception ignored) { }
+        return arr.toString();
+    }
+    private static final String Environment_MOUNTED = "mounted";
+
+    /** Membuka dialog Cetak Android untuk PDF dari printer MhyOs di Linux. */
+    private void printPdf(final File pdf, final String title) {
+        try {
+            PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+            final String name = title == null || title.isEmpty() ? "Dokumen MhyOs" : title;
+            PrintDocumentAdapter ad = new PrintDocumentAdapter() {
+                @Override
+                public void onLayout(PrintAttributes oldA, PrintAttributes newA, CancellationSignal cancel, LayoutResultCallback cb, Bundle extras) {
+                    if (cancel.isCanceled()) { cb.onLayoutCancelled(); return; }
+                    cb.onLayoutFinished(new PrintDocumentInfo.Builder(name.replaceAll("[^A-Za-z0-9 ._-]", "_") + ".pdf")
+                            .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT).build(), true);
+                }
+
+                @Override
+                public void onWrite(PageRange[] pages, ParcelFileDescriptor dest, CancellationSignal cancel, WriteResultCallback cb) {
+                    try (java.io.InputStream in = new java.io.FileInputStream(pdf);
+                         java.io.OutputStream out = new java.io.FileOutputStream(dest.getFileDescriptor())) {
+                        byte[] b = new byte[65536];
+                        int n;
+                        while ((n = in.read(b)) > 0) {
+                            if (cancel.isCanceled()) { cb.onWriteCancelled(); return; }
+                            out.write(b, 0, n);
+                        }
+                        cb.onWriteFinished(new PageRange[]{PageRange.ALL_PAGES});
+                    } catch (Exception e) {
+                        cb.onWriteFailed(String.valueOf(e.getMessage()));
+                    }
+                }
+
+                @Override
+                public void onFinish() { pdf.delete(); }
+            };
+            pm.print(name, ad, new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build());
+        } catch (Exception e) {
+            toast("Gagal membuka dialog cetak");
+        }
+    }
+
     @Override
     protected void onDestroy() {
+        try { unregisterReceiver(mediaReceiver); } catch (Exception ignored) { }
         io.shutdown();
         if (web != null) web.destroy();
         super.onDestroy();
@@ -408,6 +502,10 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String camera() { return CameraBridge.get(MainActivity.this).statusJson(); }
 
         @JavascriptInterface public String usb() { return UsbBridge.get(MainActivity.this).statusJson(); }
+
+        @JavascriptInterface public String storage() { return storageJson(); }
+
+        @JavascriptInterface public String printer() { return PrintBridge.get(MainActivity.this).statusJson(); }
 
         @JavascriptInterface public String windows() { return LinuxRuntime.get(MainActivity.this).windowsJson(); }
 

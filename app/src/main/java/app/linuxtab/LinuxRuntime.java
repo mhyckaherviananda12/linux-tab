@@ -372,6 +372,8 @@ public final class LinuxRuntime {
         if (new File("/storage/emulated/0").canRead()) {
             c.add("-b"); c.add("/storage/emulated/0:/sdcard");
         }
+        // Flashdisk USB dan kartu SD dipasang Android di /storage/XXXX-XXXX, ikut terlihat walau dicolok belakangan
+        if (new File("/storage").exists()) { c.add("-b"); c.add("/storage"); }
         c.add("-w"); c.add("/root");
         c.add("/usr/bin/env"); c.add("-i");
         c.add("HOME=/root");

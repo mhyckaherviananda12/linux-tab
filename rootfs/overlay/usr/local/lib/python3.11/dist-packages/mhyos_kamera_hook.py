@@ -1,7 +1,9 @@
 """Membuat cv2.VideoCapture(0) dan (1) di MhyOs memakai kamera tablet.
 
 Android tidak memberi /dev/video0 ke Linux, jadi kamera dikirim aplikasi MhyOs sebagai aliran MJPEG di
-http://127.0.0.1:8090. Indeks 0 kamera depan (seperti webcam laptop), indeks 1 kamera belakang.
+http://127.0.0.1:8090. Indeks 0 kamera depan (seperti webcam laptop), indeks 1 kamera belakang, indeks 2 webcam USB.
+Aplikasi selain OpenCV (Chromium, ffmpeg, GStreamer) memakai /dev/video0 sampai /dev/video2 dari pustaka mhyos-v4l2.
+Atur MHYOS_CAM_V4L2=1 supaya OpenCV juga memakai /dev/video lewat pustaka itu.
 Ukuran bawaan 640x480, bisa diubah dengan variabel MHYOS_CAM_SIZE, misalnya 1280x720.
 """
 import importlib.abc
@@ -14,7 +16,7 @@ BASE = os.environ.get('MHYOS_CAM_URL', 'http://127.0.0.1:8090/video')
 
 def url_for(index):
     w, h = (os.environ.get('MHYOS_CAM_SIZE', '640x480').lower().split('x') + ['480'])[:2]
-    cam = 'back' if index == 1 else 'front'
+    cam = {1: 'back', 2: 'external'}.get(index, 'front')
     return '%s?cam=%s&w=%s&h=%s' % (BASE, cam, w, h)
 
 
@@ -25,8 +27,8 @@ def _patch(cv2):
 
     def _map(args):
         args = list(args)
-        if args and isinstance(args[0], int) and not os.path.exists('/dev/video%d' % args[0]) and args[0] in (0, 1, -1):
-            args[0] = url_for(1 if args[0] == 1 else 0)
+        if args and isinstance(args[0], int) and args[0] in (0, 1, 2, -1) and os.environ.get('MHYOS_CAM_V4L2') != '1':
+            args[0] = url_for(max(args[0], 0))
             if len(args) > 1 and isinstance(args[1], int):
                 args[1] = cv2.CAP_FFMPEG
         return args

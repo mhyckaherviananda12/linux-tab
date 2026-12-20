@@ -269,9 +269,13 @@ $('tShot').addEventListener('click', () => {
   L.run('mkdir -p /sdcard/Pictures/MhyOs 2>/dev/null; scrot -o "/sdcard/Pictures/MhyOs/Layar_$(date +%Y%m%d_%H%M%S).png" || scrot -o "$HOME/Layar_$(date +%Y%m%d_%H%M%S).png"');
   toast('Tangkapan layar disimpan ke Pictures/MhyOs');
 });
+let storInfo = [], printInfo = {};
+window.onStorageChange = () => { if (!$('settings').classList.contains('hidden') && curPage === 'perangkat') setTimeout(() => renderPage('perangkat'), 600); };
 function pollStatus() {
   try { usbInfo = JSON.parse(L.usb ? L.usb() : '{}'); } catch (e) { usbInfo = {}; }
   try { camInfo = JSON.parse(L.camera ? L.camera() : '{}'); } catch (e) { camInfo = {}; }
+  try { storInfo = JSON.parse(L.storage ? L.storage() : '[]'); } catch (e) { storInfo = []; }
+  try { printInfo = JSON.parse(L.printer ? L.printer() : '{}'); } catch (e) { printInfo = {}; }
   $('mUsb').classList.toggle('hidden', !usbInfo.attached);
   $('mCam').classList.toggle('hidden', !camInfo.open);
   $('icNet').style.opacity = navigator.onLine ? 1 : .35;
@@ -344,9 +348,15 @@ function renderPage(p) {
     h = '<h2>Perangkat</h2><h3>Papan USB</h3><div class="card">' +
       row(SI('<path d="M12 3v14M12 3l-2.5 3h5zM12 13l-5-3V7.5M12 11l5-3V6"/><circle cx="12" cy="19" r="2"/>'), usbInfo.attached ? esc(usbInfo.name || 'Papan USB') : 'Belum ada papan', 'Arduino, ESP32, CH340, CP2102 lewat kabel OTG. Port Linux ' + esc(usbInfo.port || '/run/linuxtab/ttyUSB0'), u) +
       row(SI('<path d="M8 4h8M9 4v5l-4 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-4-9V4"/>'), 'Arduino IDE', 'Port sudah diatur, tinggal tekan Upload', '<button class="btn" data-open="arduino-ide">Buka</button>') + '</div>' +
-      '<h3>Kamera</h3><div class="card">' +
-      row(SI('<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/>'), 'Kamera tablet', 'OpenCV cv2.VideoCapture(0) kamera depan, (1) kamera belakang', c) +
+      '<h3>Kamera dan webcam</h3><div class="card">' +
+      row(SI('<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/>'), 'Kamera tablet', 'Tampil sebagai webcam di Chromium, OpenCV, dan aplikasi Linux lain. /dev/video0 depan, /dev/video1 belakang', c) +
+      row(SI('<rect x="4" y="5" width="16" height="11" rx="2.5"/><circle cx="12" cy="10.5" r="2.6"/><path d="M9 20h6M12 16v4"/>'), 'Webcam USB', camInfo.external ? 'Terbaca sebagai /dev/video2 dan cv2.VideoCapture(2)' : 'Colok lewat kabel OTG. Hanya terbaca bila Android tablet mendukung kamera USB', camInfo.external ? '<span class="tag">Tersambung</span>' : '<span class="tag off">Tidak ada</span>') +
       row(SI('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'), 'Aplikasi Kamera', 'Memotret dan menyimpan ke DCIM/MhyOs', '<button class="btn" data-open="mhyos-kamera">Buka</button>') + '</div>' +
+      '<h3>Penyimpanan USB</h3><div class="card">' +
+      (storInfo.length ? storInfo.map((v) => row(SI('<rect x="7" y="2.5" width="10" height="7" rx="1"/><rect x="5" y="9.5" width="14" height="12" rx="2.5"/><path d="M10 5.5h.01M14 5.5h.01"/>'), esc(v.name || 'Flashdisk'), esc(v.path) + (v.readonly ? ', hanya baca' : (v.writable ? '' : ', menulis mungkin dibatasi Android')), '<button class="btn" data-open="thunar &quot;' + esc(v.path) + '&quot;">Buka</button>')).join('')
+        : row(SI('<rect x="7" y="2.5" width="10" height="7" rx="1"/><rect x="5" y="9.5" width="14" height="12" rx="2.5"/>'), 'Belum ada flashdisk', 'Colok flashdisk atau kartu SD lewat kabel OTG, lalu buka dari sini atau File Explorer bagian USB', '<span class="tag off">Tidak ada</span>')) + '</div>' +
+      '<h3>Printer</h3><div class="card">' +
+      row(SI('<path d="M7 9V3.5h10V9M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/>'), 'Printer MhyOs', 'Pilih printer MhyOs saat mencetak dari aplikasi mana pun. Android lalu membuka dialog Cetak untuk printer USB, printer WiFi, atau simpan PDF' + (printInfo.jobs ? '. Terakhir ' + esc(printInfo.last) : ''), '<button class="btn" data-open="mhyos-uji-cetak">Cetak halaman uji</button>') + '</div>' +
       '<h3>Masukan</h3><div class="card">' +
       row(SI('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>'), 'Papan ketik layar', 'Tampilkan papan ketik Android untuk mengetik di Linux', '<button class="btn" id="sKbd">' + (kbdOn ? 'Sembunyikan' : 'Tampilkan') + '</button>') + '</div>';
   } else if (p === 'aplikasi') {
@@ -356,7 +366,7 @@ function renderPage(p) {
   } else if (p === 'tentang') {
     let ver = '';
     try { ver = A.version ? A.version() : ''; } catch (e) { }
-    h = '<h2>Tentang MhyOs</h2><div class="card hero"><div class="logo" style="width:72px;height:72px;animation:none">' + $('boot').querySelector('.logo').innerHTML + '</div><div><b>MhyOs</b><i>Versi ' + esc(ver || '1.0') + '</i></div></div>' +
+    h = '<h2>Tentang MhyOs</h2><div class="card hero"><img src="icons-mhyos/mhyos-logo.svg" alt="" style="width:76px;height:76px;border-radius:18px;box-shadow:var(--shadow-s)"><div><b>MhyOs</b><i>Versi ' + esc(ver || '1.0') + '</i></div></div>' +
       '<div class="card">' + row('', 'Sistem', 'Debian 12 ARM64 dengan desktop XFCE, berjalan di proot') +
       row('', 'Perangkat', 'Samsung Galaxy Tab S10 FE') + row('', 'Pemilik', 'Mhycka') +
       row('', 'Aplikasi bawaan', 'Chromium, VSCodium, Arduino IDE, LibreOffice, Thonny, dan lainnya') + '</div>';
@@ -447,6 +457,8 @@ function mockLinux() {
     windows() { return JSON.stringify(window.__mockWin || { w: [] }); },
     usb() { return JSON.stringify(window.__mockUsb || {}); },
     camera() { return JSON.stringify(window.__mockCam || {}); },
+    storage() { return JSON.stringify(window.__mockStor || []); },
+    printer() { return JSON.stringify(window.__mockPrint || {}); },
   };
 }
 

@@ -1,0 +1,45 @@
+#!/bin/bash
+# Menyalakan CUPS tanpa root lalu memasang printer "MhyOs" yang meneruskan cetakan ke dialog Cetak Android.
+D=/tmp/mhyos-cups
+mkdir -p $D/spool $D/tmp $D/cache $D/state $D/ppd
+chmod 700 $D/spool
+cat > $D/cups-files.conf <<CONF
+ServerRoot $D
+RequestRoot $D/spool
+TempDir $D/tmp
+CacheDir $D/cache
+StateDir $D/state
+ServerBin /usr/lib/cups
+DataDir /usr/share/cups
+ErrorLog /tmp/cups-error.log
+AccessLog /tmp/cups-access.log
+PageLog /tmp/cups-page.log
+FileDevice No
+CONF
+cat > $D/cupsd.conf <<CONF
+LogLevel warn
+Listen $D/cups.sock
+Browsing No
+WebInterface No
+DefaultAuthType None
+ErrorPolicy abort-job
+MaxJobs 50
+PreserveJobHistory No
+<Location />
+  Order allow,deny
+  Allow all
+</Location>
+<Policy default>
+  <Limit All>
+    Order deny,allow
+  </Limit>
+</Policy>
+CONF
+pkill -x cupsd 2>/dev/null; sleep 0.5
+rm -f $D/cups.sock
+( while true; do cupsd -f -c $D/cupsd.conf -s $D/cups-files.conf >> /tmp/cups-error.log 2>&1; sleep 2; done ) &
+for i in $(seq 1 40); do [ -S $D/cups.sock ] && lpstat -r >/dev/null 2>&1 && break; sleep 0.5; done
+export CUPS_SERVER=$D/cups.sock
+lpadmin -p MhyOs -E -v mhyos:/ -P /usr/local/share/mhyos/MhyOs.ppd -D "Printer lewat Android" -L "Tablet" -o printer-error-policy=abort-job 2>&1 | grep -v deprecated
+lpadmin -d MhyOs
+lpstat -p MhyOs

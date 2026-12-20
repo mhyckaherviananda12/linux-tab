@@ -24,6 +24,11 @@ FAKE=$!
 # Kamera tiruan, berperan sebagai sisi Android jembatan kamera
 python3 "$PWD/ci/fake-camera.py" 8090 "$SH/kamera.log" > "$SH/kamera.err" 2>&1 &
 FAKECAM=$!
+# Penerima cetak tiruan (sisi Android jembatan cetak) dan server halaman uji webcam
+python3 "$PWD/ci/fake-print.py" "$SH" > "$SH/cetak.err" 2>&1 &
+FAKEPRINT=$!
+python3 "$PWD/ci/web-uji.py" "$SH/webcam-chromium.log" > "$SH/web-uji.err" 2>&1 &
+WEBUJI=$!
 P0 /usr/bin/env -i HOME=/root GEOM=1600x1000 DPI=120 PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/start-x > "$SH/x.log" 2>&1 &
 sleep 3
 { echo "== root palsu"; P0 /usr/bin/env -i PATH=/usr/bin:/bin xset -display :1 q 2>&1 | head -3
@@ -120,6 +125,37 @@ for i in (0, 1):
     c.release()
 print('opencv', cv2.__version__)
 " > "$SH/opencv.log" 2>&1 </dev/null && lulus "OpenCV cv2.VideoCapture(0) dan (1) membaca kamera $(grep opencv "$SH/opencv.log")" || gagal "OpenCV gagal membaca kamera (lihat opencv.log)"
+# Kamera virtual V4L2: /dev/video0, /dev/video1, /dev/video2 (webcam USB) untuk Chromium dan aplikasi Linux lain
+PV() { PE env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so "$@"; }
+[ -f "$W/rootfs/usr/local/lib/mhyos-v4l2.so" ] && lulus "pustaka kamera virtual terpasang" || gagal "pustaka kamera virtual tidak ada"
+PV timeout 30 v4l2-ctl --list-devices > "$SH/v4l2.log" 2>&1 </dev/null
+PV timeout 30 v4l2-ctl -d /dev/video0 --list-formats-ext >> "$SH/v4l2.log" 2>&1 </dev/null
+grep -q "Kamera depan MhyOs" "$SH/v4l2.log" && grep -q "Kamera belakang MhyOs" "$SH/v4l2.log" && grep -q "Webcam USB MhyOs" "$SH/v4l2.log" \
+  && lulus "v4l2-ctl melihat /dev/video0, video1, dan webcam USB video2" || gagal "v4l2-ctl tidak melihat kamera virtual (lihat v4l2.log)"
+PV env MHYOS_CAM_V4L2=1 timeout 90 python3 -c "
+import cv2
+for i, nama in ((0, 'depan'), (2, 'webcam USB')):
+    c = cv2.VideoCapture(i, cv2.CAP_V4L2); ok, f = c.read()
+    print(nama, ok, None if f is None else f.shape, None if f is None else f[240, 600].tolist())
+    assert ok and f.shape[0] == 480
+    c.release()
+" > "$SH/opencv-v4l2.log" 2>&1 </dev/null && lulus "OpenCV lewat /dev/video (V4L2) membaca kamera depan dan webcam USB" || gagal "OpenCV V4L2 gagal (lihat opencv-v4l2.log)"
+PV timeout 70 chromium --headless=new --no-sandbox --disable-gpu --use-fake-ui-for-media-stream --user-data-dir=/tmp/chr-webcam http://127.0.0.1:8097/ > "$SH/chromium-webcam.err" 2>&1 </dev/null &
+CHW=$!
+for i in $(seq 1 60); do [ -s "$SH/webcam-chromium.log" ] && break; sleep 1; done
+kill $CHW 2>/dev/null; PE pkill -f '[c]hr-webcam' </dev/null
+grep -q "^OK 640x480" "$SH/webcam-chromium.log" && lulus "Chromium getUserMedia memakai kamera tablet ($(head -1 "$SH/webcam-chromium.log"))" || gagal "Chromium tidak mendapat webcam ($(head -1 "$SH/webcam-chromium.log" 2>/dev/null))"
+# Printer MhyOs: CUPS tanpa root meneruskan PDF ke sisi Android
+for i in $(seq 1 30); do PE env CUPS_SERVER=/tmp/mhyos-cups/cups.sock lpstat -p MhyOs > "$SH/lpstat.txt" 2>&1 </dev/null && break; sleep 2; done
+grep -q "MhyOs" "$SH/lpstat.txt" && lulus "printer MhyOs terpasang di CUPS ($(head -1 "$SH/lpstat.txt"))" || gagal "printer MhyOs tidak ada (lihat lpstat.txt, cups-error.log)"
+PE env CUPS_SERVER=/tmp/mhyos-cups/cups.sock mhyos-uji-cetak > "$SH/uji-cetak.log" 2>&1 </dev/null
+for i in $(seq 1 30); do [ -s "$SH/cetak-1.pdf" ] && break; sleep 1; done
+head -c 5 "$SH/cetak-1.pdf" 2>/dev/null | grep -q "%PDF" && lulus "Halaman uji tercetak sebagai PDF ke jembatan Android" || gagal "Halaman uji tidak sampai (lihat uji-cetak.log, cups-error.log)"
+printf 'Laporan praktikum MhyOs\nBaris kedua untuk uji cetak LibreOffice\n' > "$W/rootfs/tmp/cetak.txt"
+PE env CUPS_SERVER=/tmp/mhyos-cups/cups.sock timeout 120 soffice --headless --norestore -env:UserInstallation=file:///tmp/lo-cetak --pt MhyOs /tmp/cetak.txt > "$SH/lo-cetak.log" 2>&1 </dev/null
+for i in $(seq 1 40); do [ -s "$SH/cetak-2.pdf" ] && break; sleep 1; done
+head -c 5 "$SH/cetak-2.pdf" 2>/dev/null | grep -q "%PDF" && lulus "LibreOffice mencetak ke printer MhyOs dan sampai sebagai PDF" || gagal "Cetak dari LibreOffice tidak sampai (lihat lo-cetak.log)"
+cp "$W/rootfs/tmp/cups-error.log" "$W/rootfs/tmp/cups-mulai.log" "$SH/" 2>/dev/null
 # Mode gelap dan wallpaper dari Pengaturan MhyOs
 echo "mhyos-tema gelap malam" > "$W/run/cmd.fifo"; sleep 4
 echo "xfce4-terminal" > "$W/run/cmd.fifo"; echo "thunar" > "$W/run/cmd.fifo"; sleep 6
@@ -140,6 +176,6 @@ P /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons > "$S
 grep -qi fluent "$SH/tema.txt" && lulus "tema Fluent terpasang" || gagal "tema Fluent tidak ada"
 cp "$W/rootfs/etc/linuxtab-tema" "$SH/"; cp "$W/rootfs/tmp/dbus.log" "$SH/" 2>/dev/null 2>/dev/null
 echo "RINGKASAN selesai" >> "$HASIL"
-kill $FAKE $FAKECAM 2>/dev/null; kill $PID 2>/dev/null; pkill -f start-x 2>/dev/null; pkill -f Xtigervnc 2>/dev/null
+kill $FAKE $FAKECAM $FAKEPRINT $WEBUJI 2>/dev/null; kill $PID 2>/dev/null; pkill -f start-x 2>/dev/null; pkill -f Xtigervnc 2>/dev/null
 grep -q "^GAGAL port" "$HASIL" && exit 1
 exit 0

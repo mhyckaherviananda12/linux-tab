@@ -1,0 +1,29 @@
+#!/usr/bin/python3
+# Membuat satu halaman uji PDF lalu mengirimnya ke printer MhyOs.
+import datetime, os, subprocess, tempfile
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1240, 1754  # A4 150 dpi
+im = Image.new('RGB', (W, H), 'white')
+d = ImageDraw.Draw(im)
+def font(size):
+    for f in ('/usr/share/fonts/opentype/inter/InterVariable.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'):
+        if os.path.exists(f):
+            return ImageFont.truetype(f, size)
+    return ImageFont.load_default()
+d.rectangle((0, 0, W, 260), fill=(11, 16, 30))
+d.polygon([(110, 70), (180, 125), (180, 190), (110, 135)], fill=(0, 200, 255))
+d.polygon([(250, 70), (250, 135), (180, 190), (180, 125)], fill=(0, 130, 255))
+d.text((300, 95), 'Halaman uji MhyOs', font=font(64), fill='white')
+d.text((110, 340), 'Printer MhyOs berfungsi.', font=font(44), fill=(20, 20, 30))
+d.text((110, 420), 'Dicetak %s' % datetime.datetime.now().strftime('%d-%m-%Y %H.%M'), font=font(32), fill=(80, 80, 90))
+for i, (n, c) in enumerate([('Cyan', (0, 174, 239)), ('Magenta', (236, 0, 140)), ('Kuning', (255, 242, 0)), ('Hitam', (0, 0, 0))]):
+    d.rectangle((110 + i * 260, 540, 330 + i * 260, 760), fill=c)
+    d.text((110 + i * 260, 780), n, font=font(30), fill=(40, 40, 50))
+for i in range(12):
+    g = int(255 * i / 11)
+    d.rectangle((110 + i * 85, 900, 190 + i * 85, 980), fill=(g, g, g))
+out = os.path.join(tempfile.mkdtemp(), 'Halaman uji MhyOs.pdf')
+im.save(out, 'PDF', resolution=150)
+r = subprocess.run(['lp', '-d', 'MhyOs', '-t', 'Halaman uji MhyOs', out])
+raise SystemExit(r.returncode)

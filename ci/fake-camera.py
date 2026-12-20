@@ -9,7 +9,7 @@ port = int(sys.argv[1]) if len(sys.argv) > 1 else 8090
 log = open(sys.argv[2], 'a', buffering=1) if len(sys.argv) > 2 else sys.stderr
 
 def frame(w, h, n, cam):
-    im = Image.new('RGB', (w, h), (30, 90, 200) if cam == 'front' else (200, 90, 30))
+    im = Image.new('RGB', (w, h), {'front': (30, 90, 200), 'external': (40, 170, 80)}.get(cam, (200, 90, 30)))
     d = ImageDraw.Draw(im)
     x = (n * 12) % w
     d.ellipse((x, h // 3, x + h // 3, h // 3 * 2), fill=(255, 220, 60))
@@ -23,6 +23,9 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path); q = parse_qs(u.query)
         cam = q.get('cam', ['front'])[0]; w = int(q.get('w', ['640'])[0]); h = int(q.get('h', ['480'])[0])
         log.write('GET %s\n' % self.path)
+        if u.path == '/info':
+            b = b'{"cameras":[{"id":"0","facing":"back"},{"id":"1","facing":"front"},{"id":"9","facing":"external"}],"status":{}}'
+            self.send_response(200); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
         if u.path == '/snapshot':
             f = frame(w, h, 0, cam)
             self.send_response(200); self.send_header('Content-Type', 'image/jpeg'); self.send_header('Content-Length', str(len(f))); self.end_headers(); self.wfile.write(f); return

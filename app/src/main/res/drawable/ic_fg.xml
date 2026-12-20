@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ikon MhyOs, huruf M putih di atas biru. Isi tetap di lingkaran tengah 66 dp. -->
+<!-- Logo MhyOs, huruf M geometris biru muda ke biru, desain Mhycka. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="7.5"
-        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"
-        android:pathData="M37,70V39L54,58L71,39V70" />
-    <path android:fillColor="#FFBFE3FF"
-        android:pathData="M54,72m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path android:pathData="M31.00,31.99 L52.49,48.67 L52.49,61.98 L31.04,45.30ZM77.00,31.99 L77.00,45.25 L55.51,61.98 L55.51,48.67ZM31.04,49.08 L41.75,57.44 L41.75,67.69 L31.04,76.01ZM76.96,49.08 L77.00,76.01 L66.25,67.69 L66.25,57.44Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="31.00" android:startY="31.99"
+                android:endX="77.00" android:endY="76.01">
+                <item android:offset="0" android:color="#FF00F0FB" />
+                <item android:offset="0.55" android:color="#FF00A6FF" />
+                <item android:offset="1" android:color="#FF0060FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
 </vector>
