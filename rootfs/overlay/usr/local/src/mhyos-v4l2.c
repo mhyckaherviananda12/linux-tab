@@ -92,6 +92,7 @@ static ssize_t efd_read(int fd, uint64_t *v) { return syscall(SYS_read, fd, v, 8
 
 static int ndev = -1;
 static int http_get(const char *path, char *out, int max, int timeout_ms);
+static void dbg(const char *fmt, ...);
 
 static int devcount(void) {
     if (ndev >= 0) return ndev;
@@ -307,6 +308,8 @@ static void *grabber(void *arg) {
             }
             if (l < 0 || clen <= 0 || clen > (8 << 20)) break;
             if (rd_n(r, jpg, clen) < 0) break;
+            static int nfr;
+            if (nfr++ % 30 == 0) dbg("gambar ke-%d dari kamera %s, %ld byte", nfr, CAMQ[c->idx], clen);
             int sw, sh;
             unsigned char *rgb = decode(jpg, clen, &sw, &sh);
             if (!rgb) continue;
@@ -359,6 +362,7 @@ static int memfd_text(const char *t) {
 }
 
 static int open_cam(int idx, int flags) {
+    dbg("open video%d flags %x", idx, flags);
     int fd = eventfd(0, EFD_SEMAPHORE | ((flags & O_CLOEXEC) ? EFD_CLOEXEC : 0) | ((flags & O_NONBLOCK) ? EFD_NONBLOCK : 0));
     if (fd < 0 || fd >= MAXFD) { if (fd >= 0) { load_close(); real_close(fd); } errno = EMFILE; return -1; }
     struct cam *c = calloc(1, sizeof *c);
@@ -570,6 +574,7 @@ struct dirent64 *readdir64(DIR *d) {
 /* ---------------- mmap ---------------- */
 
 static void *cam_mmap(struct cam *c, size_t len, off_t off) {
+    dbg("mmap video%d len %zu off %lx", c->idx, len, (long)off);
     pthread_mutex_lock(&c->mu);
     void *r = MAP_FAILED;
     for (int i = 0; i < c->nbuf; i++) {
@@ -643,6 +648,21 @@ static void fill_buf(struct cam *c, int i, struct v4l2_buffer *b) {
     b->sequence = c->b[i].seq;
 }
 static int fail(int e) { errno = e; return -1; }
+
+// Catatan pemeriksaan bila MHYOS_V4L2_LOG berisi nama berkas
+static void dbg(const char *fmt, ...) {
+    static int on = -1;
+    static FILE *f;
+    if (on < 0) { const char *p = getenv("MHYOS_V4L2_LOG"); on = p && *p; if (on) f = fopen(p, "a"); if (!f) on = 0; }
+    if (!on) return;
+    va_list ap;
+    va_start(ap, fmt);
+    fprintf(f, "[%d] ", getpid());
+    vfprintf(f, fmt, ap);
+    fputc('\n', f);
+    fflush(f);
+    va_end(ap);
+}
 
 static int cam_ioctl(struct cam *c, unsigned long req, void *arg) {
     switch (req) {
@@ -824,7 +844,14 @@ int ioctl(int fd, unsigned long req, ...) {
     va_end(ap);
     struct cam *c = getcam(fd);
     // Kernel hanya membaca 32 bit nomor ioctl; sebagian program mengirimnya sebagai int bertanda
-    if (c) return cam_ioctl(c, (unsigned int)req, arg);
+    if (c) {
+        int r = cam_ioctl(c, (unsigned int)req, arg);
+        int e = errno;
+        if ((unsigned int)req != VIDIOC_DQBUF && (unsigned int)req != VIDIOC_QBUF) dbg("ioctl video%d %08x -> %d errno %d", c->idx, (unsigned int)req, r, r < 0 ? e : 0);
+        else if (r < 0) dbg("ioctl video%d %s -> %d errno %d", c->idx, (unsigned int)req == VIDIOC_DQBUF ? "DQBUF" : "QBUF", r, e);
+        errno = e;
+        return r;
+    }
     load_ioctl();
     return real_ioctl(fd, req, arg);
 }

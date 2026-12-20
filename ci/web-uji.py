@@ -8,7 +8,9 @@ log = sys.argv[1]
 PAGE = b'''<!doctype html><html><body><video id=v autoplay muted playsinline></video><canvas id=c width=160 height=120></canvas><script>
 function lapor(t){fetch('/hasil?'+encodeURIComponent(t));}
 (async()=>{try{
+lapor('mulai');
 const s=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480}});
+lapor('getUserMedia berhasil '+s.getVideoTracks()[0].label);
 const v=document.getElementById('v');v.srcObject=s;
 await new Promise(r=>{v.onplaying=r;setTimeout(r,15000);});
 await new Promise(r=>setTimeout(r,1500));

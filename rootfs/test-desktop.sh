@@ -153,11 +153,13 @@ for i, nama in ((0, 'depan'), (2, 'webcam USB')):
     assert ok and f.shape[0] == 480
     c.release()
 " > "$SH/opencv-v4l2.log" 2>&1 </dev/null && lulus "OpenCV lewat /dev/video (V4L2) membaca kamera depan dan webcam USB" || gagal "OpenCV V4L2 gagal (lihat opencv-v4l2.log)"
-PV timeout 70 chromium --headless=new --no-sandbox --disable-gpu --use-fake-ui-for-media-stream --user-data-dir=/tmp/chr-webcam http://127.0.0.1:8097/ > "$SH/chromium-webcam.err" 2>&1 </dev/null &
+PV env MHYOS_V4L2_LOG=/tmp/v4l2-chromium.log timeout 100 chromium --headless=new --no-sandbox --disable-gpu --use-fake-ui-for-media-stream \
+  --enable-logging=stderr --v=0 --vmodule='*video_capture*=1,*v4l2*=2,*media_stream*=1' --user-data-dir=/tmp/chr-webcam http://127.0.0.1:8097/ > "$SH/chromium-webcam.err" 2>&1 </dev/null &
 CHW=$!
-for i in $(seq 1 60); do [ -s "$SH/webcam-chromium.log" ] && break; sleep 1; done
+for i in $(seq 1 90); do grep -qE "^(OK|ERR)" "$SH/webcam-chromium.log" 2>/dev/null && break; sleep 1; done
+cp "$W/rootfs/tmp/v4l2-chromium.log" "$SH/" 2>/dev/null
 kill $CHW 2>/dev/null; PE pkill -f '[c]hr-webcam' </dev/null
-grep -q "^OK 640x480" "$SH/webcam-chromium.log" && lulus "Chromium getUserMedia memakai kamera tablet ($(head -1 "$SH/webcam-chromium.log"))" || gagal "Chromium tidak mendapat webcam ($(head -1 "$SH/webcam-chromium.log" 2>/dev/null))"
+grep -q "^OK 640x480" "$SH/webcam-chromium.log" && lulus "Chromium getUserMedia memakai kamera tablet ($(grep ^OK "$SH/webcam-chromium.log"))" || gagal "Chromium tidak mendapat webcam ($(tr '\n' ' ' < "$SH/webcam-chromium.log" 2>/dev/null))"
 # Printer MhyOs: CUPS tanpa root meneruskan PDF ke sisi Android
 for i in $(seq 1 30); do PE env CUPS_SERVER=/tmp/mhyos-cups/cups.sock lpstat -p MhyOs > "$SH/lpstat.txt" 2>&1 </dev/null && break; sleep 2; done
 grep -q "MhyOs" "$SH/lpstat.txt" && lulus "printer MhyOs terpasang di CUPS ($(head -1 "$SH/lpstat.txt"))" || gagal "printer MhyOs tidak ada (lihat lpstat.txt, cups-error.log)"
