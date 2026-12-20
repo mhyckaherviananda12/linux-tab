@@ -45,6 +45,7 @@ jobs:
       - name: Bangun rootfs Debian
         run: bash rootfs/build-rootfs.sh 2>&1 | tee rootfs-build.log
       - name: Uji desktop
+        timeout-minutes: 40
         run: bash rootfs/test-desktop.sh 2>&1 | tee rootfs-test.log
       - uses: actions/upload-artifact@v4
         with:

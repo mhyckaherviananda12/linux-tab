@@ -45,6 +45,7 @@ for a in json.load(open('$PWD/app/src/main/assets/apps.json'))['apps']:
 " > "$W/apps.txt"
 while IFS='|' read -r -u 3 id cmd cls; do
   before=$(semua)
+  PE wmctrl -l </dev/null 2>/dev/null | awk '{print $1}' > "$W/wm-before.txt"; echo none >> "$W/wm-before.txt"
   t0=$(date +%s); wid=""
   echo "$cmd" > "$W/run/cmd.fifo"
   for i in $(seq 1 90); do
@@ -72,12 +73,12 @@ PY
     gagal "aplikasi $id tidak memunculkan jendela dalam $dt detik"
   fi
   # Tutup semua jendela baru supaya uji berikutnya bersih
-  baru() { PE wmctrl -l </dev/null 2>/dev/null | awk '{print $1}' | while read -r x; do case ",$before," in *",$(printf '0x%x' $((x)))",*) ;; *) echo "$x";; esac; done; }
+  # Tutup hanya jendela yang muncul sesudah aplikasi ini dibuka (daftar dari wmctrl sendiri)
+  baru() { PE wmctrl -l </dev/null 2>/dev/null | awk '{print $1}' | grep -vxF -f "$W/wm-before.txt"; }
   for w in $(baru); do PE wmctrl -ic "$w" </dev/null 2>/dev/null; done
   sleep 4
-  for w in $(baru); do PE xdotool windowkill "$w" </dev/null 2>/dev/null; done
-  w1=$(echo "$cmd" | awk '{print $1}'); case "$w1" in libreoffice) w1=soffice;; arduino-ide) w1=java;; esac
-  PE pkill -f "[${w1:0:1}]${w1:1}" </dev/null 2>/dev/null
+  case "$id" in writer|calc|impress) pat='[s]office';; arduino) pat='[o]pt/arduino';; codium) pat='[s]hare/codium';; *) pat="[${cmd:0:1}]$(echo "${cmd:1}" | awk '{print $1}')";; esac
+  PE pkill -f "$pat" </dev/null 2>/dev/null
   sleep 2
 done 3< "$W/apps.txt"
 cp "$WJ" "$SH/windows.json" 2>/dev/null
