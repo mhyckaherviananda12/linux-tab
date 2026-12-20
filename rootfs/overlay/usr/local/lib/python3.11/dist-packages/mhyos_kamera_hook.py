@@ -4,10 +4,12 @@ Android tidak memberi /dev/video0 ke Linux, jadi kamera dikirim aplikasi MhyOs s
 http://127.0.0.1:8090. Indeks 0 kamera depan (seperti webcam laptop), indeks 1 kamera belakang.
 Ukuran bawaan 640x480, bisa diubah dengan variabel MHYOS_CAM_SIZE, misalnya 1280x720.
 """
+import atexit
 import importlib.abc
 import importlib.util
 import os
 import sys
+import weakref
 
 BASE = os.environ.get('MHYOS_CAM_URL', 'http://127.0.0.1:8090/video')
 
@@ -31,13 +33,28 @@ def _patch(cv2):
                 args[1] = cv2.CAP_FFMPEG
         return args
 
+    live = weakref.WeakSet()
+
     class VideoCapture(Orig):
         def __init__(self, *args, **kw):
             super().__init__(*_map(args), **kw)
+            try:
+                live.add(self)
+            except TypeError:
+                pass
 
         def open(self, *args, **kw):
             return super().open(*_map(args), **kw)
 
+    def _release_all():
+        # Aliran kamera yang belum ditutup membuat Python crash saat keluar, jadi ditutup otomatis
+        for c in list(live):
+            try:
+                c.release()
+            except Exception:
+                pass
+
+    atexit.register(_release_all)
     cv2.VideoCapture = VideoCapture
     cv2._mhyos_kamera = True
 
