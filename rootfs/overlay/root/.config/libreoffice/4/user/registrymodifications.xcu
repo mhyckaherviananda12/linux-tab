@@ -17,4 +17,6 @@
 <item oor:path="/org.openoffice.Office.UI.ToolbarMode"><prop oor:name="ActiveImpress" oor:op="fuse"><value>notebookbar.ui</value></prop></item>
 <item oor:path="/org.openoffice.Office.UI.Notebookbar"><prop oor:name="Active" oor:op="fuse"><value>notebookbar</value></prop></item>
 <item oor:path="/org.openoffice.Office.Impress/Misc/Start"><prop oor:name="StartWithTemplate" oor:op="fuse"><value>false</value></prop></item>
+<item oor:path="/org.openoffice.Office.Impress/Misc"><prop oor:name="StartWithTemplate" oor:op="fuse"><value>false</value></prop></item>
+<item oor:path="/org.openoffice.Office.Impress/Misc/Start"><prop oor:name="EnableWizard" oor:op="fuse"><value>false</value></prop></item>
 </oor:items>
