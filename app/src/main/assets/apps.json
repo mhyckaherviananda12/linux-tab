@@ -1,7 +1,7 @@
 {
   "apps": [
     { "id": "chromium", "name": "Chromium", "cmd": "chromium", "cls": "chromium", "icons": ["chromium", "chromium-browser", "web-browser"], "taskbar": true, "start": true, "test": "chromium" },
-    { "id": "codium", "name": "VSCodium", "cmd": "codium --new-window", "cls": "vscodium|codium", "icons": ["vscodium", "codium", "com.vscodium.codium", "visual-studio-code"], "taskbar": true, "start": true, "test": "codium" },
+    { "id": "codium", "name": "VSCodium", "cmd": "codium --new-window", "cls": "vscodium|codium|codeoss", "icons": ["vscodium", "codium", "com.vscodium.codium", "visual-studio-code"], "taskbar": true, "start": true, "test": "codium" },
     { "id": "arduino", "name": "Arduino IDE", "cmd": "arduino-ide", "cls": "arduino|processing-app", "icons": ["arduino-ide", "arduino", "cc.arduino.IDE2"], "taskbar": true, "start": true, "test": "arduino" },
     { "id": "writer", "name": "Writer", "cmd": "libreoffice --writer", "cls": "libreoffice-writer|soffice", "icons": ["libreoffice-writer", "libreoffice-main"], "taskbar": true, "start": true, "test": "writer" },
     { "id": "calc", "name": "Calc", "cmd": "libreoffice --calc", "cls": "libreoffice-calc", "icons": ["libreoffice-calc"], "start": true, "test": "calc" },
@@ -12,7 +12,7 @@
     { "id": "calculator", "name": "Kalkulator", "cmd": "galculator", "cls": "galculator", "icons": ["accessories-calculator", "galculator", "calc"], "start": true, "test": "calculator" },
     { "id": "paint", "name": "Gambar", "cmd": "drawing", "cls": "drawing", "icons": ["com.github.maoschanz.drawing", "drawing", "applications-graphics"], "start": true, "test": "paint" },
     { "id": "photos", "name": "Foto", "cmd": "ristretto", "cls": "ristretto", "icons": ["org.xfce.ristretto", "ristretto", "image-viewer", "multimedia-photo-viewer"], "start": true, "test": "photos" },
-    { "id": "vlc", "name": "VLC", "cmd": "vlc", "cls": "vlc", "icons": ["vlc"], "start": true, "test": "vlc" },
+    { "id": "video", "name": "Pemutar Video", "cmd": "celluloid", "cls": "celluloid", "icons": ["io.github.celluloid_player.Celluloid", "celluloid", "multimedia-video-player", "video-player"], "start": true, "test": "video" },
     { "id": "thonny", "name": "Thonny Python", "cmd": "thonny", "cls": "thonny|tk", "icons": ["org.thonny.Thonny", "thonny", "python"], "start": true, "test": "thonny" },
     { "id": "taskmgr", "name": "Pengelola Tugas", "cmd": "xfce4-taskmanager", "cls": "xfce4-taskmanager", "icons": ["org.xfce.taskmanager", "utilities-system-monitor", "system-monitor"], "start": true, "test": "taskmgr" },
     { "id": "settings", "name": "Pengaturan", "cmd": "xfce4-settings-manager", "cls": "xfce4-settings-manager", "icons": ["preferences-system", "org.xfce.settings.manager", "preferences-desktop", "systemsettings"], "start": true, "test": "settings" },

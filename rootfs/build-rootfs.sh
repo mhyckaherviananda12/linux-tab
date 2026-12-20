@@ -34,6 +34,10 @@ if [ -n "$aurl" ]; then
   esac
 fi
 ls "$DL" "$DL/arduino-ide" 2>/dev/null | head -20 || true
+if [ ! -d "$DL/arduino-ide" ]; then
+  curl -fsSL https://downloads.arduino.cc/arduino-1.8.19-linuxaarch64.tar.xz -o "$DL/ard.tar.xz" && mkdir -p "$DL/ard" && tar -xJf "$DL/ard.tar.xz" -C "$DL/ard" && mv "$DL"/ard/arduino-1.8.19 "$DL/arduino" || echo "GAGAL unduh Arduino 1.8.19"
+fi
+if [ -d "$DL/arduino" ]; then sudo mkdir -p "$R/opt"; sudo cp -a "$DL/arduino" "$R/opt/arduino"; fi
 [ -f "$DL/codium.deb" ] && sudo cp "$DL/codium.deb" "$R/tmp/codium.deb"
 if [ -d "$DL/arduino-ide" ]; then sudo mkdir -p "$R/opt"; sudo cp -a "$DL/arduino-ide" "$R/opt/arduino-ide"; fi
 
@@ -52,13 +56,13 @@ apt-get install -y --no-install-recommends \
   tar xz-utils unzip zip file sassc libglib2.0-dev-bin libxml2-utils \
   chromium libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-gtk3
 # Paket tambahan dipasang satu per satu supaya satu yang gagal tidak menggagalkan semuanya
-for p in chromium-l10n libreoffice-style-colibre libreoffice-l10n-id galculator ristretto tumbler drawing vlc thonny gvfs; do
+for p in chromium-l10n libreoffice-style-colibre libreoffice-l10n-id galculator ristretto tumbler drawing celluloid thonny gvfs; do
   apt-get install -y --no-install-recommends "$p" || echo "GAGAL paket $p"
 done
 # VSCodium (dari rilis resminya) dan Arduino IDE
 if [ -f /tmp/codium.deb ]; then apt-get install -y --no-install-recommends /tmp/codium.deb || echo "GAGAL pasang VSCodium"; rm -f /tmp/codium.deb; fi
-if [ ! -d /opt/arduino-ide ]; then
-  echo "Arduino IDE 2 ARM64 tidak tersedia, pakai Arduino IDE dari Debian"
+if [ ! -d /opt/arduino-ide ] && [ ! -x /opt/arduino/arduino ]; then
+  echo "Arduino resmi tidak tersedia, pakai Arduino IDE dari Debian"
   apt-get install -y --no-install-recommends arduino || echo "GAGAL pasang arduino"
 fi
 # Tema bergaya Windows 11 (Fluent, GPL) dipasang dari sumbernya
@@ -100,6 +104,10 @@ for f in "$R"/usr/share/applications/codium*.desktop; do [ -f "$f" ] && sudo sed
 if [ -d "$R/opt/arduino-ide" ]; then
   ic=$(sudo find "$R/opt/arduino-ide" -maxdepth 4 -name '*.png' | grep -i -E 'arduino|icon' | head -1 || true)
   if [ -n "$ic" ]; then sudo mkdir -p "$R/usr/share/icons/hicolor/512x512/apps"; sudo cp "$ic" "$R/usr/share/icons/hicolor/512x512/apps/arduino-ide.png"; fi
+elif [ -x "$R/opt/arduino/arduino" ]; then
+  sudo mkdir -p "$R/usr/share/icons/hicolor/128x128/apps"
+  sudo cp "$R/opt/arduino/lib/icons/128x128/apps/arduino.png" "$R/usr/share/icons/hicolor/128x128/apps/arduino-ide.png" 2>/dev/null || true
+  sudo chroot "$R" ln -sf /opt/arduino/arduino-builder /usr/local/bin/arduino-builder
 else
   sudo rm -f "$R/usr/local/share/applications/arduino-ide.desktop"
 fi

@@ -76,6 +76,8 @@ PY
   for w in $(baru); do PE wmctrl -ic "$w" </dev/null 2>/dev/null; done
   sleep 4
   for w in $(baru); do PE xdotool windowkill "$w" </dev/null 2>/dev/null; done
+  w1=$(echo "$cmd" | awk '{print $1}'); case "$w1" in libreoffice) w1=soffice;; arduino-ide) w1=java;; esac
+  PE pkill -f "[${w1:0:1}]${w1:1}" </dev/null 2>/dev/null
   sleep 2
 done 3< "$W/apps.txt"
 cp "$WJ" "$SH/windows.json" 2>/dev/null
@@ -89,9 +91,9 @@ PE timeout 60 codium --version > "$SH/codium.log" 2>&1 && lulus "VSCodium versi 
 PE bash -c 'CLI=$(ls /opt/arduino-ide/resources/app/lib/backend/resources/arduino-cli 2>/dev/null || command -v arduino-cli); echo "CLI=$CLI"; [ -n "$CLI" ] || exit 2
   "$CLI" version && "$CLI" core update-index && "$CLI" core install arduino:avr && "$CLI" sketch new /tmp/Kedip &&
   "$CLI" compile -b arduino:avr:uno /tmp/Kedip' > "$SH/arduino.log" 2>&1 \
-  || PE timeout 400 arduino-ide --board arduino:avr:uno --verify /usr/share/arduino/examples/01.Basics/Blink/Blink.ino >> "$SH/arduino.log" 2>&1 </dev/null
+  || PE bash -c 'mkdir -p /tmp/ab && timeout 400 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn arduino:avr:uno -build-path /tmp/ab /opt/arduino/examples/01.Basics/Blink/Blink.ino' >> "$SH/arduino.log" 2>&1 </dev/null
 grep -qiE "Sketch uses|bytes .* of program storage|Sketch menggunakan" "$SH/arduino.log" && lulus "Arduino mengompilasi Blink untuk Uno" || gagal "Arduino gagal mengompilasi (lihat arduino.log)"
-PE bash -c 'vlc --version | head -2; ls /usr/lib/aarch64-linux-gnu/vlc/plugins/gui; timeout 25 vlc -vv 2>&1 | tail -25' > "$SH/vlc.log" 2>&1 </dev/null
+
 PE python3 -c "import tkinter, sys; print('python', sys.version.split()[0])" >> "$HASIL" 2>&1 && lulus "Python dan tkinter tersedia" || gagal "Python atau tkinter bermasalah"
 cp "$W/rootfs/tmp/cmd.log" "$W/rootfs/tmp/winlist.log" "$W/rootfs/etc/linuxtab-aplikasi" "$SH/" 2>/dev/null
 cp -r "$PWD/out/icons" "$SH/icons" 2>/dev/null
