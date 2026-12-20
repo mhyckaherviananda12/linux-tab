@@ -3,5 +3,5 @@ if [ -x /opt/arduino-ide/arduino-ide ]; then
   exec /opt/arduino-ide/arduino-ide --no-sandbox --disable-gpu "$@"
 fi
 export _JAVA_OPTIONS="-Dawt.useSystemAAFontSettings=on -Dswing.aatext=true"
-if [ -x /opt/arduino/arduino ]; then exec /opt/arduino/arduino "$@"; fi
+if [ -f /opt/arduino/arduino ]; then cd /opt/arduino && exec bash /opt/arduino/arduino "$@"; fi
 exec /usr/bin/arduino "$@"

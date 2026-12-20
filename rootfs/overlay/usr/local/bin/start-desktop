@@ -26,9 +26,10 @@ export DBUS_SESSION_BUS_ADDRESS
 xfsettingsd --sm-client-disable &
 sleep 1
 xfconf-query -c xsettings -p /Xft/DPI -n -t int -s "$DPI" 2>/dev/null || xfconf-query -c xsettings -p /Xft/DPI -s "$DPI"
-xfwm4 --compositor=on &
+# Pengelola jendela dan desktop dinyalakan ulang otomatis bila berhenti
+( while true; do xfwm4 --compositor=on >>/tmp/xfwm4.log 2>&1; echo "xfwm4 berhenti $(date +%T)" >> /tmp/xfwm4.log; sleep 1; done ) &
 sleep 1
-xfdesktop &
+( while true; do xfdesktop >>/tmp/xfdesktop.log 2>&1; sleep 2; done ) &
 thunar --daemon &
 /usr/local/bin/winlist > /tmp/winlist.log 2>&1 &
 

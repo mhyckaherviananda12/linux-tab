@@ -108,6 +108,8 @@ elif [ -x "$R/opt/arduino/arduino" ]; then
   sudo mkdir -p "$R/usr/share/icons/hicolor/128x128/apps"
   sudo cp "$R/opt/arduino/lib/icons/128x128/apps/arduino.png" "$R/usr/share/icons/hicolor/128x128/apps/arduino-ide.png" 2>/dev/null || true
   sudo chroot "$R" ln -sf /opt/arduino/arduino-builder /usr/local/bin/arduino-builder
+  sudo chmod +x "$R/opt/arduino/arduino" "$R/opt/arduino/arduino-builder" "$R"/opt/arduino/java/bin/* 2>/dev/null || true
+  ls -la "$R/opt/arduino" | head -20
 else
   sudo rm -f "$R/usr/local/share/applications/arduino-ide.desktop"
 fi
