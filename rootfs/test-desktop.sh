@@ -10,8 +10,10 @@ chmod -R u+rwX "$W/rootfs" 2>/dev/null
 export PROOT_TMP_DIR="$W/ptmp" TMPDIR="$W/ptmp"
 P0() { "$PROOT" --link2symlink -0 --kill-on-exit -r "$W/rootfs" -b /dev -b /proc -b /sys \
         -b "$W/shm:/dev/shm" -b "$W/run:/run/linuxtab" -w /root "$@"; }
-P() { "$PROOT" --link2symlink --kill-on-exit -r "$W/rootfs" -b /dev -b /proc -b /sys \
+P1() { "$PROOT" --link2symlink --kill-on-exit -r "$W/rootfs" -b /dev -b /proc -b /sys \
         -b "$W/shm:/dev/shm" -b "$W/run:/run/linuxtab" -w /root "$@"; }
+# proot uji di server CI kadang gagal memuat libc saat baru dijalankan (kode 127). Ulangi sampai tiga kali.
+P() { local i rc; for i in 1 2 3; do P1 "$@"; rc=$?; [ $rc != 127 ] && return $rc; sleep 1; done; return $rc; }
 HASIL=$SH/hasil.txt; : > "$HASIL"
 lulus() { echo "LULUS $1" | tee -a "$HASIL"; }
 gagal() { echo "GAGAL $1" | tee -a "$HASIL"; }
