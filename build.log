@@ -1,0 +1,729 @@
+VSCODIUM https://github.com/VSCodium/vscodium/releases/download/1.143.17232/codium_1.143.17232_arm64.deb
++ '[' -n https://github.com/VSCodium/vscodium/releases/download/1.143.17232/codium_1.143.17232_arm64.deb ']'
++ curl -fsSL https://github.com/VSCodium/vscodium/releases/download/1.143.17232/codium_1.143.17232_arm64.deb -o /tmp/dl/codium.deb
++ gh api repos/arduino/arduino-ide/releases/latest --jq '.assets[].name'
+arduino-ide_2.3.11_Linux_64bit.AppImage
+arduino-ide_2.3.11_Linux_64bit.zip
+arduino-ide_2.3.11_macOS_64bit.dmg
+arduino-ide_2.3.11_macOS_64bit.zip
+arduino-ide_2.3.11_macOS_arm64.dmg
+arduino-ide_2.3.11_macOS_arm64.zip
+arduino-ide_2.3.11_Windows_64bit.exe
+arduino-ide_2.3.11_Windows_64bit.msi
+arduino-ide_2.3.11_Windows_64bit.zip
+stable-linux.yml
+stable-mac.yml
+stable.yml
+++ gh api repos/arduino/arduino-ide/releases/latest --jq '.assets[] | select(.name|test("(?i)linux.*(arm64|aarch64).*(appimage|zip)$")) | .browser_download_url'
+++ head -1
++ aurl=
++ echo 'ARDUINO '
+ARDUINO 
++ '[' -n '' ']'
++ ls /tmp/dl /tmp/dl/arduino-ide
++ head -20
+/tmp/dl:
+codium.deb
++ true
++ '[' '!' -d /tmp/dl/arduino-ide ']'
++ curl -fsSL https://downloads.arduino.cc/arduino-1.8.19-linuxaarch64.tar.xz -o /tmp/dl/ard.tar.xz
++ mkdir -p /tmp/dl/ard
++ tar -xJf /tmp/dl/ard.tar.xz -C /tmp/dl/ard
++ mv /tmp/dl/ard/arduino-1.8.19 /tmp/dl/arduino
++ '[' -d /tmp/dl/arduino ']'
++ sudo mkdir -p /home/runner/work/linux-tab/linux-tab/rootfs-build/opt
++ sudo cp -a /tmp/dl/arduino /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino
++ '[' -f /tmp/dl/codium.deb ']'
++ sudo cp /tmp/dl/codium.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/tmp/codium.deb
++ '[' -d /tmp/dl/arduino-ide ']'
++ cat
++ sudo tee /home/runner/work/linux-tab/linux-tab/rootfs-build/tmp/setup.sh
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build /bin/bash /tmp/setup.sh
++ tail -n 400
+Preparing to unpack .../06-python3-mypy_1.0.1-1_arm64.deb ...
+Unpacking python3-mypy (1.0.1-1) ...
+Selecting previously unselected package mypy.
+Preparing to unpack .../07-mypy_1.0.1-1_all.deb ...
+Unpacking mypy (1.0.1-1) ...
+Selecting previously unselected package python3-lazy-object-proxy.
+Preparing to unpack .../08-python3-lazy-object-proxy_1.9.0-1+b1_arm64.deb ...
+Unpacking python3-lazy-object-proxy (1.9.0-1+b1) ...
+Selecting previously unselected package python3-astroid.
+Preparing to unpack .../09-python3-astroid_2.14.2-1_all.deb ...
+Unpacking python3-astroid (2.14.2-1) ...
+Selecting previously unselected package python3-toml.
+Preparing to unpack .../10-python3-toml_0.10.2-1_all.deb ...
+Unpacking python3-toml (0.10.2-1) ...
+Selecting previously unselected package python3-isort.
+Preparing to unpack .../11-python3-isort_5.6.4-1_all.deb ...
+Unpacking python3-isort (5.6.4-1) ...
+Selecting previously unselected package python3-more-itertools.
+Preparing to unpack .../12-python3-more-itertools_8.10.0-2_all.deb ...
+Unpacking python3-more-itertools (8.10.0-2) ...
+Selecting previously unselected package python3-zipp.
+Preparing to unpack .../13-python3-zipp_1.0.0-6+deb12u1_all.deb ...
+Unpacking python3-zipp (1.0.0-6+deb12u1) ...
+Selecting previously unselected package python3-importlib-metadata.
+Preparing to unpack .../14-python3-importlib-metadata_4.12.0-1_all.deb ...
+Unpacking python3-importlib-metadata (4.12.0-1) ...
+Selecting previously unselected package python3-logilab-common.
+Preparing to unpack .../15-python3-logilab-common_1.9.8-1_all.deb ...
+Unpacking python3-logilab-common (1.9.8-1) ...
+Selecting previously unselected package python3-dill.
+Preparing to unpack .../16-python3-dill_0.3.6-1_all.deb ...
+Unpacking python3-dill (0.3.6-1) ...
+Selecting previously unselected package python3-mccabe.
+Preparing to unpack .../17-python3-mccabe_0.7.0-1_all.deb ...
+Unpacking python3-mccabe (0.7.0-1) ...
+Selecting previously unselected package python3-platformdirs.
+Preparing to unpack .../18-python3-platformdirs_2.6.0-1_all.deb ...
+Unpacking python3-platformdirs (2.6.0-1) ...
+Selecting previously unselected package python3-tomlkit.
+Preparing to unpack .../19-python3-tomlkit_0.11.7-1_all.deb ...
+Unpacking python3-tomlkit (0.11.7-1) ...
+Selecting previously unselected package pylint.
+Preparing to unpack .../20-pylint_2.16.2-2_all.deb ...
+Unpacking pylint (2.16.2-2) ...
+Selecting previously unselected package python3-asttokens.
+Preparing to unpack .../21-python3-asttokens_2.2.1-1_all.deb ...
+Unpacking python3-asttokens (2.2.1-1) ...
+Selecting previously unselected package python3-roman.
+Preparing to unpack .../22-python3-roman_3.3-3_all.deb ...
+Unpacking python3-roman (3.3-3) ...
+Selecting previously unselected package python3-docutils.
+Preparing to unpack .../23-python3-docutils_0.19+dfsg-6_all.deb ...
+Unpacking python3-docutils (0.19+dfsg-6) ...
+Selecting previously unselected package python3-parso.
+Preparing to unpack .../24-python3-parso_0.8.3-1_all.deb ...
+Unpacking python3-parso (0.8.3-1) ...
+Selecting previously unselected package python3-jedi.
+Preparing to unpack .../25-python3-jedi_0.18.2-1_all.deb ...
+Unpacking python3-jedi (0.18.2-1) ...
+Selecting previously unselected package python3-send2trash.
+Preparing to unpack .../26-python3-send2trash_1.8.1~b0-2_all.deb ...
+Unpacking python3-send2trash (1.8.1~b0-2) ...
+Selecting previously unselected package python3-serial.
+Preparing to unpack .../27-python3-serial_3.5-1.1_all.deb ...
+Unpacking python3-serial (3.5-1.1) ...
+Selecting previously unselected package thonny.
+Preparing to unpack .../28-thonny_4.0.1-1_all.deb ...
+Unpacking thonny (4.0.1-1) ...
+Setting up python3-more-itertools (8.10.0-2) ...
+Setting up python3-send2trash (1.8.1~b0-2) ...
+Setting up python3-parso (0.8.3-1) ...
+Setting up python3-asttokens (2.2.1-1) ...
+Setting up python3-mypy-extensions (0.4.3-4) ...
+Setting up python3-zipp (1.0.0-6+deb12u1) ...
+Setting up python3-platformdirs (2.6.0-1) ...
+Setting up python3-psutil (5.9.4-1+b1) ...
+Setting up python3-serial (3.5-1.1) ...
+Setting up python3-roman (3.3-3) ...
+Setting up python3-dill (0.3.6-1) ...
+Setting up python3-typing-extensions (4.4.0-1) ...
+Setting up python3-toml (0.10.2-1) ...
+Setting up python3-isort (5.6.4-1) ...
+Setting up python3-mccabe (0.7.0-1) ...
+Setting up sgml-base (1.31) ...
+Setting up python3-lazy-object-proxy (1.9.0-1+b1) ...
+Setting up python3-tomlkit (0.11.7-1) ...
+Setting up python3-importlib-metadata (4.12.0-1) ...
+Setting up python3-jedi (0.18.2-1) ...
+Setting up python3-logilab-common (1.9.8-1) ...
+Setting up python3-mypy (1.0.1-1) ...
+Setting up python3-astroid (2.14.2-1) ...
+Setting up xml-core (0.18+nmu1) ...
+Setting up mypy (1.0.1-1) ...
+Setting up pylint (2.16.2-2) ...
+Processing triggers for mailcap (3.70+nmu1) ...
+Processing triggers for desktop-file-utils (0.26-1) ...
+Processing triggers for hicolor-icon-theme (0.17-2) ...
+Processing triggers for sgml-base (1.31) ...
+Setting up docutils-common (0.19+dfsg-6) ...
+Processing triggers for sgml-base (1.31) ...
+Setting up python3-docutils (0.19+dfsg-6) ...
+Setting up thonny (4.0.1-1) ...
++ for p in cups-daemon cups-client ghostscript libjpeg62-turbo-dev v4l-utils python3-pil python3-pil.imagetk python3-numpy chromium-l10n libreoffice-style-colibre libreoffice-l10n-id galculator ristretto tumbler drawing celluloid thonny gvfs
++ apt-get install -y --no-install-recommends gvfs
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  dmsetup fdisk gdisk gsettings-desktop-schemas gvfs-common gvfs-daemons
+  gvfs-libs libatasmart4 libblockdev-fs2 libblockdev-loop2
+  libblockdev-part-err2 libblockdev-part2 libblockdev-swap2 libblockdev-utils2
+  libblockdev2 libdevmapper1.02.1 libfdisk1 libgck-1-0 libgcr-base-3-1
+  libkmod2 libparted-fs-resize0 libparted2 libpolkit-agent-1-0 libpopt0
+  libsecret-1-0 libsecret-common libudisks2-0 lsof parted udev udisks2
+Suggested packages:
+  gvfs-backends libparted-dev libparted-i18n parted-doc btrfs-progs f2fs-tools
+  libblockdev-mdraid2 mdadm nilfs-tools reiserfsprogs udftools udisks2-bcache
+  udisks2-btrfs udisks2-lvm2 udisks2-zram xfsprogs
+Recommended packages:
+  groff-base dosfstools eject libblockdev-crypto2 ntfs-3g polkitd
+  libpam-systemd exfatprogs
+The following NEW packages will be installed:
+  dmsetup fdisk gdisk gsettings-desktop-schemas gvfs gvfs-common gvfs-daemons
+  gvfs-libs libatasmart4 libblockdev-fs2 libblockdev-loop2
+  libblockdev-part-err2 libblockdev-part2 libblockdev-swap2 libblockdev-utils2
+  libblockdev2 libdevmapper1.02.1 libfdisk1 libgck-1-0 libgcr-base-3-1
+  libkmod2 libparted-fs-resize0 libparted2 libpolkit-agent-1-0 libpopt0
+  libsecret-1-0 libsecret-common libudisks2-0 lsof parted udev udisks2
+0 upgraded, 32 newly installed, 0 to remove and 0 not upgraded.
+Need to get 5663 kB of archives.
+After this operation, 33.2 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian bookworm/main arm64 libfdisk1 arm64 2.38.1-5+deb12u3 [182 kB]
+Get:2 http://deb.debian.org/debian bookworm/main arm64 fdisk arm64 2.38.1-5+deb12u3 [139 kB]
+Get:3 http://deb.debian.org/debian bookworm/main arm64 libkmod2 arm64 30+20221128-1 [54.4 kB]
+Get:4 http://deb.debian.org/debian bookworm/main arm64 udev arm64 252.39-1~deb12u2 [1656 kB]
+Get:5 http://deb.debian.org/debian bookworm/main arm64 lsof arm64 4.95.0-1 [313 kB]
+Get:6 http://deb.debian.org/debian bookworm/main arm64 libdevmapper1.02.1 arm64 2:1.02.185-2 [115 kB]
+Get:7 http://deb.debian.org/debian bookworm/main arm64 dmsetup arm64 2:1.02.185-2 [75.2 kB]
+Get:8 http://deb.debian.org/debian bookworm/main arm64 libpopt0 arm64 1.19+dfsg-1 [42.0 kB]
+Get:9 http://deb.debian.org/debian bookworm/main arm64 gdisk arm64 1.0.9-2.1 [209 kB]
+Get:10 http://deb.debian.org/debian bookworm/main arm64 gsettings-desktop-schemas all 43.0-1 [643 kB]
+Get:11 http://deb.debian.org/debian bookworm/main arm64 gvfs-common all 1.50.3-1+deb12u1 [480 kB]
+Get:12 http://deb.debian.org/debian bookworm/main arm64 libgck-1-0 arm64 3.41.1-1+b1 [70.8 kB]
+Get:13 http://deb.debian.org/debian bookworm/main arm64 libgcr-base-3-1 arm64 3.41.1-1+b1 [181 kB]
+Get:14 http://deb.debian.org/debian bookworm/main arm64 libsecret-common all 0.20.5-3 [28.5 kB]
+Get:15 http://deb.debian.org/debian bookworm/main arm64 libsecret-1-0 arm64 0.20.5-3 [107 kB]
+Get:16 http://deb.debian.org/debian bookworm/main arm64 gvfs-libs arm64 1.50.3-1+deb12u1 [96.6 kB]
+Get:17 http://deb.debian.org/debian bookworm/main arm64 libblockdev-part-err2 arm64 2.28-2+deb12u1 [5696 B]
+Get:18 http://deb.debian.org/debian bookworm/main arm64 libblockdev-utils2 arm64 2.28-2+deb12u1 [14.3 kB]
+Get:19 http://deb.debian.org/debian bookworm/main arm64 libparted2 arm64 3.5-3 [287 kB]
+Get:20 http://deb.debian.org/debian bookworm/main arm64 libparted-fs-resize0 arm64 3.5-3 [35.2 kB]
+Get:21 http://deb.debian.org/debian bookworm/main arm64 libblockdev-fs2 arm64 2.28-2+deb12u1 [21.7 kB]
+Get:22 http://deb.debian.org/debian bookworm/main arm64 libblockdev-loop2 arm64 2.28-2+deb12u1 [8392 B]
+Get:23 http://deb.debian.org/debian bookworm/main arm64 libblockdev-part2 arm64 2.28-2+deb12u1 [16.8 kB]
+Get:24 http://deb.debian.org/debian bookworm/main arm64 libblockdev-swap2 arm64 2.28-2+deb12u1 [10.2 kB]
+Get:25 http://deb.debian.org/debian bookworm/main arm64 parted arm64 3.5-3 [36.5 kB]
+Get:26 http://deb.debian.org/debian bookworm/main arm64 libatasmart4 arm64 0.19-5 [22.2 kB]
+Get:27 http://deb.debian.org/debian bookworm/main arm64 libblockdev2 arm64 2.28-2+deb12u1 [38.8 kB]
+Get:28 http://deb.debian.org/debian bookworm/main arm64 libpolkit-agent-1-0 arm64 122-3 [23.6 kB]
+Get:29 http://deb.debian.org/debian bookworm/main arm64 libudisks2-0 arm64 2.9.4-4+deb12u2 [138 kB]
+Get:30 http://deb.debian.org/debian bookworm/main arm64 udisks2 arm64 2.9.4-4+deb12u2 [386 kB]
+Get:31 http://deb.debian.org/debian bookworm/main arm64 gvfs-daemons arm64 1.50.3-1+deb12u1 [113 kB]
+Get:32 http://deb.debian.org/debian bookworm/main arm64 gvfs arm64 1.50.3-1+deb12u1 [115 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 5663 kB in 0s (31.2 MB/s)
+Selecting previously unselected package libfdisk1:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 47257 files and directories currently installed.)
+Preparing to unpack .../00-libfdisk1_2.38.1-5+deb12u3_arm64.deb ...
+Unpacking libfdisk1:arm64 (2.38.1-5+deb12u3) ...
+Selecting previously unselected package fdisk.
+Preparing to unpack .../01-fdisk_2.38.1-5+deb12u3_arm64.deb ...
+Unpacking fdisk (2.38.1-5+deb12u3) ...
+Selecting previously unselected package libkmod2:arm64.
+Preparing to unpack .../02-libkmod2_30+20221128-1_arm64.deb ...
+Unpacking libkmod2:arm64 (30+20221128-1) ...
+Selecting previously unselected package udev.
+Preparing to unpack .../03-udev_252.39-1~deb12u2_arm64.deb ...
+Unpacking udev (252.39-1~deb12u2) ...
+Selecting previously unselected package lsof.
+Preparing to unpack .../04-lsof_4.95.0-1_arm64.deb ...
+Unpacking lsof (4.95.0-1) ...
+Selecting previously unselected package libdevmapper1.02.1:arm64.
+Preparing to unpack .../05-libdevmapper1.02.1_2%3a1.02.185-2_arm64.deb ...
+Unpacking libdevmapper1.02.1:arm64 (2:1.02.185-2) ...
+Selecting previously unselected package dmsetup.
+Preparing to unpack .../06-dmsetup_2%3a1.02.185-2_arm64.deb ...
+Unpacking dmsetup (2:1.02.185-2) ...
+Selecting previously unselected package libpopt0:arm64.
+Preparing to unpack .../07-libpopt0_1.19+dfsg-1_arm64.deb ...
+Unpacking libpopt0:arm64 (1.19+dfsg-1) ...
+Selecting previously unselected package gdisk.
+Preparing to unpack .../08-gdisk_1.0.9-2.1_arm64.deb ...
+Unpacking gdisk (1.0.9-2.1) ...
+Selecting previously unselected package gsettings-desktop-schemas.
+Preparing to unpack .../09-gsettings-desktop-schemas_43.0-1_all.deb ...
+Unpacking gsettings-desktop-schemas (43.0-1) ...
+Selecting previously unselected package gvfs-common.
+Preparing to unpack .../10-gvfs-common_1.50.3-1+deb12u1_all.deb ...
+Unpacking gvfs-common (1.50.3-1+deb12u1) ...
+Selecting previously unselected package libgck-1-0:arm64.
+Preparing to unpack .../11-libgck-1-0_3.41.1-1+b1_arm64.deb ...
+Unpacking libgck-1-0:arm64 (3.41.1-1+b1) ...
+Selecting previously unselected package libgcr-base-3-1:arm64.
+Preparing to unpack .../12-libgcr-base-3-1_3.41.1-1+b1_arm64.deb ...
+Unpacking libgcr-base-3-1:arm64 (3.41.1-1+b1) ...
+Selecting previously unselected package libsecret-common.
+Preparing to unpack .../13-libsecret-common_0.20.5-3_all.deb ...
+Unpacking libsecret-common (0.20.5-3) ...
+Selecting previously unselected package libsecret-1-0:arm64.
+Preparing to unpack .../14-libsecret-1-0_0.20.5-3_arm64.deb ...
+Unpacking libsecret-1-0:arm64 (0.20.5-3) ...
+Selecting previously unselected package gvfs-libs:arm64.
+Preparing to unpack .../15-gvfs-libs_1.50.3-1+deb12u1_arm64.deb ...
+Unpacking gvfs-libs:arm64 (1.50.3-1+deb12u1) ...
+Selecting previously unselected package libblockdev-part-err2:arm64.
+Preparing to unpack .../16-libblockdev-part-err2_2.28-2+deb12u1_arm64.deb ...
+Unpacking libblockdev-part-err2:arm64 (2.28-2+deb12u1) ...
+Selecting previously unselected package libblockdev-utils2:arm64.
+Preparing to unpack .../17-libblockdev-utils2_2.28-2+deb12u1_arm64.deb ...
+Unpacking libblockdev-utils2:arm64 (2.28-2+deb12u1) ...
+Selecting previously unselected package libparted2:arm64.
+Preparing to unpack .../18-libparted2_3.5-3_arm64.deb ...
+Unpacking libparted2:arm64 (3.5-3) ...
+Selecting previously unselected package libparted-fs-resize0:arm64.
+Preparing to unpack .../19-libparted-fs-resize0_3.5-3_arm64.deb ...
+Unpacking libparted-fs-resize0:arm64 (3.5-3) ...
+Selecting previously unselected package libblockdev-fs2:arm64.
+Preparing to unpack .../20-libblockdev-fs2_2.28-2+deb12u1_arm64.deb ...
+Unpacking libblockdev-fs2:arm64 (2.28-2+deb12u1) ...
+Selecting previously unselected package libblockdev-loop2:arm64.
+Preparing to unpack .../21-libblockdev-loop2_2.28-2+deb12u1_arm64.deb ...
+Unpacking libblockdev-loop2:arm64 (2.28-2+deb12u1) ...
+Selecting previously unselected package libblockdev-part2:arm64.
+Preparing to unpack .../22-libblockdev-part2_2.28-2+deb12u1_arm64.deb ...
+Unpacking libblockdev-part2:arm64 (2.28-2+deb12u1) ...
+Selecting previously unselected package libblockdev-swap2:arm64.
+Preparing to unpack .../23-libblockdev-swap2_2.28-2+deb12u1_arm64.deb ...
+Unpacking libblockdev-swap2:arm64 (2.28-2+deb12u1) ...
+Selecting previously unselected package parted.
+Preparing to unpack .../24-parted_3.5-3_arm64.deb ...
+Unpacking parted (3.5-3) ...
+Selecting previously unselected package libatasmart4:arm64.
+Preparing to unpack .../25-libatasmart4_0.19-5_arm64.deb ...
+Unpacking libatasmart4:arm64 (0.19-5) ...
+Selecting previously unselected package libblockdev2:arm64.
+Preparing to unpack .../26-libblockdev2_2.28-2+deb12u1_arm64.deb ...
+Unpacking libblockdev2:arm64 (2.28-2+deb12u1) ...
+Selecting previously unselected package libpolkit-agent-1-0:arm64.
+Preparing to unpack .../27-libpolkit-agent-1-0_122-3_arm64.deb ...
+Unpacking libpolkit-agent-1-0:arm64 (122-3) ...
+Selecting previously unselected package libudisks2-0:arm64.
+Preparing to unpack .../28-libudisks2-0_2.9.4-4+deb12u2_arm64.deb ...
+Unpacking libudisks2-0:arm64 (2.9.4-4+deb12u2) ...
+Selecting previously unselected package udisks2.
+Preparing to unpack .../29-udisks2_2.9.4-4+deb12u2_arm64.deb ...
+Unpacking udisks2 (2.9.4-4+deb12u2) ...
+Selecting previously unselected package gvfs-daemons.
+Preparing to unpack .../30-gvfs-daemons_1.50.3-1+deb12u1_arm64.deb ...
+Unpacking gvfs-daemons (1.50.3-1+deb12u1) ...
+Selecting previously unselected package gvfs:arm64.
+Preparing to unpack .../31-gvfs_1.50.3-1+deb12u1_arm64.deb ...
+Unpacking gvfs:arm64 (1.50.3-1+deb12u1) ...
+Setting up gsettings-desktop-schemas (43.0-1) ...
+Setting up libatasmart4:arm64 (0.19-5) ...
+Setting up lsof (4.95.0-1) ...
+Setting up libfdisk1:arm64 (2.38.1-5+deb12u3) ...
+Setting up libblockdev-part-err2:arm64 (2.28-2+deb12u1) ...
+Setting up libpolkit-agent-1-0:arm64 (122-3) ...
+Setting up libgck-1-0:arm64 (3.41.1-1+b1) ...
+Setting up gvfs-common (1.50.3-1+deb12u1) ...
+Setting up libgcr-base-3-1:arm64 (3.41.1-1+b1) ...
+Setting up libsecret-common (0.20.5-3) ...
+Setting up libudisks2-0:arm64 (2.9.4-4+deb12u2) ...
+Setting up libkmod2:arm64 (30+20221128-1) ...
+Setting up libpopt0:arm64 (1.19+dfsg-1) ...
+Setting up fdisk (2.38.1-5+deb12u3) ...
+Setting up gdisk (1.0.9-2.1) ...
+Setting up libsecret-1-0:arm64 (0.20.5-3) ...
+Setting up libblockdev-utils2:arm64 (2.28-2+deb12u1) ...
+Setting up udev (252.39-1~deb12u2) ...
+A chroot environment has been detected, udev not started.
+Setting up libblockdev-swap2:arm64 (2.28-2+deb12u1) ...
+Setting up libblockdev-loop2:arm64 (2.28-2+deb12u1) ...
+Setting up libblockdev2:arm64 (2.28-2+deb12u1) ...
+Setting up libdevmapper1.02.1:arm64 (2:1.02.185-2) ...
+Setting up libparted2:arm64 (3.5-3) ...
+Setting up libparted-fs-resize0:arm64 (3.5-3) ...
+Setting up dmsetup (2:1.02.185-2) ...
+Setting up parted (3.5-3) ...
+Setting up libblockdev-part2:arm64 (2.28-2+deb12u1) ...
+Setting up libblockdev-fs2:arm64 (2.28-2+deb12u1) ...
+Setting up udisks2 (2.9.4-4+deb12u2) ...
+Running in chroot, ignoring request.
+Processing triggers for libglib2.0-0:arm64 (2.74.6-2+deb12u9) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+Processing triggers for dbus (1.14.10-1~deb12u1) ...
+Setting up gvfs-libs:arm64 (1.50.3-1+deb12u1) ...
+Setting up gvfs-daemons (1.50.3-1+deb12u1) ...
+Setting up gvfs:arm64 (1.50.3-1+deb12u1) ...
++ '[' -f /tmp/codium.deb ']'
++ apt-get install -y --no-install-recommends /tmp/codium.deb
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Recommended packages:
+  bubblewrap socat
+The following NEW packages will be installed:
+  codium
+0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+Need to get 0 B/143 MB of archives.
+After this operation, 622 MB of additional disk space will be used.
+Get:1 /tmp/codium.deb codium arm64 1.143.17232 [143 MB]
+debconf: delaying package configuration, since apt-utils is not installed
+Selecting previously unselected package codium.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 47999 files and directories currently installed.)
+Preparing to unpack /tmp/codium.deb ...
+Unpacking codium (1.143.17232) ...
+Setting up codium (1.143.17232) ...
+Processing triggers for desktop-file-utils (0.26-1) ...
+Processing triggers for shared-mime-info (2.2-1) ...
+Processing triggers for mailcap (3.70+nmu1) ...
++ rm -f /tmp/codium.deb
++ '[' '!' -d /opt/arduino-ide ']'
++ '[' '!' -x /opt/arduino/arduino ']'
++ cd /tmp
++ git clone --depth 1 https://github.com/vinceliuice/Fluent-gtk-theme.git ws-gtk
+Cloning into 'ws-gtk'...
++ cd ws-gtk
++ ./install.sh -d /usr/share/themes -t default --tweaks round
+'gnome-shell' not found, using styles for last gnome-shell version available.
+Install rounded windows version ...
+Installing '/usr/share/themes/Fluent-round'...
+Installing '/usr/share/themes/Fluent-round-compact'...
+Installing '/usr/share/themes/Fluent-round-Light'...
+Installing '/usr/share/themes/Fluent-round-Light-compact'...
+Installing '/usr/share/themes/Fluent-round-Dark'...
+Installing '/usr/share/themes/Fluent-round-Dark-compact'...
+
+Done.
++ git clone --depth 1 https://github.com/vinceliuice/Fluent-icon-theme.git ws-icon
+Cloning into 'ws-icon'...
++ cd ws-icon
++ ./install.sh -d /usr/share/icons
+Preparing shared base: /usr/share/icons/.Fluent-base
+Preparing shared light base: /usr/share/icons/.Fluent-light-base
+Preparing shared dark base: /usr/share/icons/.Fluent-dark-base
+Installing 'Fluent'...
+Installing 'Fluent-light'...
+Installing 'Fluent-dark'...
+Done.
++ '[' -d ws-icon/cursors/dist ']'
++ cp -r ws-icon/cursors/dist /usr/share/icons/Fluent-cursors
++ ls /usr/share/themes
++ grep -i fluent
+Fluent-round
+Fluent-round-Dark
+Fluent-round-Dark-compact
+Fluent-round-Light
+Fluent-round-Light-compact
+Fluent-round-compact
++ ls /usr/share/icons
++ grep -i fluent
+Fluent
+Fluent-cursors
+Fluent-dark
+Fluent-light
++ rm -rf /tmp/ws-gtk /tmp/ws-icon
++ apt-get purge -y sassc libglib2.0-dev-bin
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following package was automatically installed and is no longer required:
+  libsass1
+Use 'sudo apt autoremove' to remove it.
+The following packages will be REMOVED:
+  libglib2.0-dev-bin* sassc*
+0 upgraded, 0 newly installed, 2 to remove and 0 not upgraded.
+After this operation, 873 kB disk space will be freed.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 51004 files and directories currently installed.)
+Removing libglib2.0-dev-bin (2.74.6-2+deb12u9) ...
+Removing sassc (3.6.1+20201027-2+b1) ...
++ find /usr/lib/chromium/locales -name '*.pak' '!' -name en-US.pak '!' -name id.pak -delete
++ apt-get autoremove -y --purge
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages will be REMOVED:
+  libsass1*
+0 upgraded, 0 newly installed, 1 to remove and 0 not upgraded.
+After this operation, 3074 kB disk space will be freed.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 50962 files and directories currently installed.)
+Removing libsass1:arm64 (3.6.5+20220909-1) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
++ apt-get clean
++ rm -rf /var/lib/apt/lists/auxfiles /var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_InRelease /var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_binary-arm64_Packages /var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_i18n_Translation-en /var/lib/apt/lists/lock /var/lib/apt/lists/partial /usr/share/doc/adduser /usr/share/doc/adwaita-icon-theme /usr/share/doc/apt /usr/share/doc/at-spi2-common /usr/share/doc/base-files /usr/share/doc/base-passwd /usr/share/doc/bash /usr/share/doc/bc /usr/share/doc/binutils /usr/share/doc/binutils-aarch64-linux-gnu /usr/share/doc/binutils-common /usr/share/doc/blt /usr/share/doc/bsdutils /usr/share/doc/build-essential /usr/share/doc/bzip2 /usr/share/doc/ca-certificates /usr/share/doc/celluloid /usr/share/doc/chromium /usr/share/doc/chromium-common /usr/share/doc/chromium-l10n /usr/share/doc/coinor-libcbc3 /usr/share/doc/coinor-libcgl1 /usr/share/doc/coinor-libclp1 /usr/share/doc/coinor-libcoinmp1v5 /usr/share/doc/coinor-libcoinutils3v5 /usr/share/doc/coinor-libosi1v5 /usr/share/doc/coreutils /usr/share/doc/cpp /usr/share/doc/cpp-12 /usr/share/doc/cups-client /usr/share/doc/cups-common /usr/share/doc/cups-daemon /usr/share/doc/curl /usr/share/doc/dash /usr/share/doc/dbus /usr/share/doc/dbus-bin /usr/share/doc/dbus-daemon /usr/share/doc/dbus-session-bus-common /usr/share/doc/dbus-system-bus-common /usr/share/doc/dbus-x11 /usr/share/doc/dconf-gsettings-backend /usr/share/doc/dconf-service /usr/share/doc/debconf /usr/share/doc/debian-archive-keyring /usr/share/doc/debianutils /usr/share/doc/desktop-file-utils /usr/share/doc/dictionaries-common /usr/share/doc/diffutils /usr/share/doc/dirmngr /usr/share/doc/dmsetup /usr/share/doc/docutils-common /usr/share/doc/dpkg /usr/share/doc/dpkg-dev /usr/share/doc/drawing /usr/share/doc/e2fsprogs /usr/share/doc/emacsen-common /usr/share/doc/exo-utils /usr/share/doc/fdisk /usr/share/doc/file /usr/share/doc/findutils /usr/share/doc/fontconfig /usr/share/doc/fontconfig-config /usr/share/doc/fonts-crosextra-caladea /usr/share/doc/fonts-crosextra-carlito /usr/share/doc/fonts-dejavu-core /usr/share/doc/fonts-inter /usr/share/doc/fonts-liberation2 /usr/share/doc/fonts-noto-color-emoji /usr/share/doc/fonts-opensymbol /usr/share/doc/fonts-urw-base35 /usr/share/doc/g++ /usr/share/doc/g++-12 /usr/share/doc/galculator /usr/share/doc/gcc /usr/share/doc/gcc-12 /usr/share/doc/gcc-12-base /usr/share/doc/gdisk /usr/share/doc/ghostscript /usr/share/doc/gir1.2-atk-1.0 /usr/share/doc/gir1.2-freedesktop /usr/share/doc/gir1.2-gdkpixbuf-2.0 /usr/share/doc/gir1.2-glib-2.0 /usr/share/doc/gir1.2-gtk-3.0 /usr/share/doc/gir1.2-harfbuzz-0.0 /usr/share/doc/gir1.2-pango-1.0 /usr/share/doc/git /usr/share/doc/git-man /usr/share/doc/gnome-themes-extra /usr/share/doc/gnome-themes-extra-data /usr/share/doc/gnupg /usr/share/doc/gnupg-l10n /usr/share/doc/gnupg-utils /usr/share/doc/gpg /usr/share/doc/gpg-agent /usr/share/doc/gpg-wks-client /usr/share/doc/gpg-wks-server /usr/share/doc/gpgconf /usr/share/doc/gpgsm /usr/share/doc/gpgv /usr/share/doc/grep /usr/share/doc/gsettings-desktop-schemas /usr/share/doc/gtk-update-icon-cache /usr/share/doc/gtk2-engines-murrine /usr/share/doc/gtk2-engines-pixbuf /usr/share/doc/gvfs /usr/share/doc/gvfs-common /usr/share/doc/gvfs-daemons /usr/share/doc/gvfs-libs /usr/share/doc/gzip /usr/share/doc/hicolor-icon-theme /usr/share/doc/hostname /usr/share/doc/hunspell-en-us /usr/share/doc/init-system-helpers /usr/share/doc/iso-codes /usr/share/doc/jwcrypto /usr/share/doc/less /usr/share/doc/libabsl20220623 /usr/share/doc/libabw-0.1-1 /usr/share/doc/libacl1 /usr/share/doc/libaom3 /usr/share/doc/libapparmor1 /usr/share/doc/libapt-pkg6.0 /usr/share/doc/libarchive13 /usr/share/doc/libasan8 /usr/share/doc/libasound2 /usr/share/doc/libasound2-data /usr/share/doc/libaspell15 /usr/share/doc/libass9 /usr/share/doc/libassuan0 /usr/share/doc/libasyncns0 /usr/share/doc/libatasmart4 /usr/share/doc/libatk-bridge2.0-0 /usr/share/doc/libatk1.0-0 /usr/share/doc/libatomic1 /usr/share/doc/libatspi2.0-0 /usr/share/doc/libattr1 /usr/share/doc/libaudit-common /usr/share/doc/libaudit1 /usr/share/doc/libavahi-client3 /usr/share/doc/libavahi-common-data /usr/share/doc/libavahi-common3 /usr/share/doc/libavc1394-0 /usr/share/doc/libavcodec59 /usr/share/doc/libavdevice59 /usr/share/doc/libavfilter8 /usr/share/doc/libavformat59 /usr/share/doc/libavutil57 /usr/share/doc/libbinutils /usr/share/doc/libblas3 /usr/share/doc/libblkid1 /usr/share/doc/libblockdev-fs2 /usr/share/doc/libblockdev-loop2 /usr/share/doc/libblockdev-part-err2 /usr/share/doc/libblockdev-part2 /usr/share/doc/libblockdev-swap2 /usr/share/doc/libblockdev-utils2 /usr/share/doc/libblockdev2 /usr/share/doc/libbluray2 /usr/share/doc/libboost-filesystem1.74.0 /usr/share/doc/libboost-iostreams1.74.0 /usr/share/doc/libboost-locale1.74.0 /usr/share/doc/libboost-thread1.74.0 /usr/share/doc/libbox2d2 /usr/share/doc/libbrotli1 /usr/share/doc/libbs2b0 /usr/share/doc/libbsd0 /usr/share/doc/libbz2-1.0 /usr/share/doc/libc-bin /usr/share/doc/libc-dev-bin /usr/share/doc/libc-l10n /usr/share/doc/libc6 /usr/share/doc/libc6-dev /usr/share/doc/libcaca0 /usr/share/doc/libcairo-gobject2 /usr/share/doc/libcairo2 /usr/share/doc/libcap-ng0 /usr/share/doc/libcap2 /usr/share/doc/libcap2-bin /usr/share/doc/libcc1-0 /usr/share/doc/libcdio-cdda2 /usr/share/doc/libcdio-paranoia2 /usr/share/doc/libcdio19 /usr/share/doc/libcdr-0.1-1 /usr/share/doc/libchromaprint1 /usr/share/doc/libcjson1 /usr/share/doc/libclucene-contribs1v5 /usr/share/doc/libclucene-core1v5 /usr/share/doc/libcodec2-1.0 /usr/share/doc/libcolamd2 /usr/share/doc/libcolord2 /usr/share/doc/libcom-err2 /usr/share/doc/libcrypt-dev /usr/share/doc/libcrypt1 /usr/share/doc/libctf-nobfd0 /usr/share/doc/libctf0 /usr/share/doc/libcups2 /usr/share/doc/libcurl3-gnutls /usr/share/doc/libcurl4 /usr/share/doc/libdatrie1 /usr/share/doc/libdav1d6 /usr/share/doc/libdb5.3 /usr/share/doc/libdbus-1-3 /usr/share/doc/libdc1394-25 /usr/share/doc/libdconf1 /usr/share/doc/libde265-0 /usr/share/doc/libdebconfclient0 /usr/share/doc/libdecor-0-0 /usr/share/doc/libdeflate0 /usr/share/doc/libdevmapper1.02.1 /usr/share/doc/libdouble-conversion3 /usr/share/doc/libdpkg-perl /usr/share/doc/libdrm-amdgpu1 /usr/share/doc/libdrm-common /usr/share/doc/libdrm-nouveau2 /usr/share/doc/libdrm-radeon1 /usr/share/doc/libdrm2 /usr/share/doc/libdvdnav4 /usr/share/doc/libdvdread8 /usr/share/doc/libdw1 /usr/share/doc/libe-book-0.1-1 /usr/share/doc/libedit2 /usr/share/doc/libegl-mesa0 /usr/share/doc/libegl1 /usr/share/doc/libelf1 /usr/share/doc/libenchant-2-2 /usr/share/doc/libeot0 /usr/share/doc/libepoxy0 /usr/share/doc/libepubgen-0.1-1 /usr/share/doc/liberror-perl /usr/share/doc/libetonyek-0.1-1 /usr/share/doc/libexif12 /usr/share/doc/libexo-2-0 /usr/share/doc/libexo-common /usr/share/doc/libexpat1 /usr/share/doc/libext2fs2 /usr/share/doc/libexttextcat-2.0-0 /usr/share/doc/libexttextcat-data /usr/share/doc/libfdisk1 /usr/share/doc/libffi8 /usr/share/doc/libfile-readbackwards-perl /usr/share/doc/libflac12 /usr/share/doc/libflite1 /usr/share/doc/libfontconfig1 /usr/share/doc/libfontenc1 /usr/share/doc/libfreehand-0.1-1 /usr/share/doc/libfreetype6 /usr/share/doc/libfribidi0 /usr/share/doc/libgarcon-1-0 /usr/share/doc/libgarcon-common /usr/share/doc/libgarcon-gtk3-1-0 /usr/share/doc/libgbm1 /usr/share/doc/libgcc-12-dev /usr/share/doc/libgcc-s1 /usr/share/doc/libgck-1-0 /usr/share/doc/libgcr-base-3-1 /usr/share/doc/libgcrypt20 /usr/share/doc/libgdbm-compat4 /usr/share/doc/libgdbm6 /usr/share/doc/libgdk-pixbuf-2.0-0 /usr/share/doc/libgdk-pixbuf2.0-common /usr/share/doc/libgfortran5 /usr/share/doc/libgif7 /usr/share/doc/libgirepository-1.0-1 /usr/share/doc/libgl1 /usr/share/doc/libgl1-mesa-dri /usr/share/doc/libglapi-mesa /usr/share/doc/libglib2.0-0 /usr/share/doc/libglib2.0-bin /usr/share/doc/libglib2.0-data /usr/share/doc/libglvnd0 /usr/share/doc/libglx-mesa0 /usr/share/doc/libglx0 /usr/share/doc/libgme0 /usr/share/doc/libgmp10 /usr/share/doc/libgnutls30 /usr/share/doc/libgomp1 /usr/share/doc/libgpg-error0 /usr/share/doc/libgpgme11 /usr/share/doc/libgpgmepp6 /usr/share/doc/libgprofng0 /usr/share/doc/libgraphite2-3 /usr/share/doc/libgs-common /usr/share/doc/libgs10 /usr/share/doc/libgs10-common /usr/share/doc/libgsm1 /usr/share/doc/libgspell-1-2 /usr/share/doc/libgspell-1-common /usr/share/doc/libgssapi-krb5-2 /usr/share/doc/libgstreamer-plugins-base1.0-0 /usr/share/doc/libgstreamer1.0-0 /usr/share/doc/libgtk-3-0 /usr/share/doc/libgtk-3-common /usr/share/doc/libgtksourceview-4-0 /usr/share/doc/libgtksourceview-4-common /usr/share/doc/libgtop-2.0-11 /usr/share/doc/libgtop2-common /usr/share/doc/libgudev-1.0-0 /usr/share/doc/libharfbuzz-icu0 /usr/share/doc/libharfbuzz-subset0 /usr/share/doc/libharfbuzz0b /usr/share/doc/libheif1 /usr/share/doc/libhogweed6 /usr/share/doc/libhunspell-1.7-0 /usr/share/doc/libhwasan0 /usr/share/doc/libhwy1 /usr/share/doc/libhyphen0 /usr/share/doc/libice6 /usr/share/doc/libicu72 /usr/share/doc/libid3tag0 /usr/share/doc/libidn12 /usr/share/doc/libidn2-0 /usr/share/doc/libiec61883-0 /usr/share/doc/libijs-0.35 /usr/share/doc/libimagequant0 /usr/share/doc/libimlib2 /usr/share/doc/libisl23 /usr/share/doc/libitm1 /usr/share/doc/libjack-jackd2-0 /usr/share/doc/libjansson4 /usr/share/doc/libjbig0 /usr/share/doc/libjbig2dec0 /usr/share/doc/libjpeg62-turbo /usr/share/doc/libjpeg62-turbo-dev /usr/share/doc/libjxl0.7 /usr/share/doc/libk5crypto3 /usr/share/doc/libkeyutils1 /usr/share/doc/libkmod2 /usr/share/doc/libkrb5-3 /usr/share/doc/libkrb5support0 /usr/share/doc/libksba8 /usr/share/doc/liblangtag-common /usr/share/doc/liblangtag1 /usr/share/doc/liblapack3 /usr/share/doc/liblcms2-2 /usr/share/doc/libldap-2.5-0 /usr/share/doc/liblerc4 /usr/share/doc/liblilv-0-0 /usr/share/doc/libllvm15 /usr/share/doc/liblsan0 /usr/share/doc/libltdl7 /usr/share/doc/liblua5.2-0 /usr/share/doc/liblz4-1 /usr/share/doc/liblzma5 /usr/share/doc/libmagic-mgc /usr/share/doc/libmagic1 /usr/share/doc/libmbedcrypto7 /usr/share/doc/libmd0 /usr/share/doc/libmhash2 /usr/share/doc/libminizip1 /usr/share/doc/libmount1 /usr/share/doc/libmousepad0 /usr/share/doc/libmp3lame0 /usr/share/doc/libmpc3 /usr/share/doc/libmpfr6 /usr/share/doc/libmpg123-0 /usr/share/doc/libmpv2 /usr/share/doc/libmspub-0.1-1 /usr/share/doc/libmujs2 /usr/share/doc/libmwaw-0.3-3 /usr/share/doc/libmysofa1 /usr/share/doc/libmythes-1.2-0 /usr/share/doc/libncursesw6 /usr/share/doc/libnettle8 /usr/share/doc/libnghttp2-14 /usr/share/doc/libnorm1 /usr/share/doc/libnotify4 /usr/share/doc/libnpth0 /usr/share/doc/libnsl-dev /usr/share/doc/libnsl2 /usr/share/doc/libnspr4 /usr/share/doc/libnss3 /usr/share/doc/libnuma1 /usr/share/doc/libnumbertext-1.0-0 /usr/share/doc/libnumbertext-data /usr/share/doc/libodfgen-0.1-1 /usr/share/doc/libogg0 /usr/share/doc/libopenal-data /usr/share/doc/libopenal1 /usr/share/doc/libopenh264-7 /usr/share/doc/libopenjp2-7 /usr/share/doc/libopenmpt0 /usr/share/doc/libopus0 /usr/share/doc/liborc-0.4-0 /usr/share/doc/liborcus-0.17-0 /usr/share/doc/liborcus-parser-0.17-0 /usr/share/doc/libp11-kit0 /usr/share/doc/libpagemaker-0.0-0 /usr/share/doc/libpam-modules /usr/share/doc/libpam-modules-bin /usr/share/doc/libpam-runtime /usr/share/doc/libpam0g /usr/share/doc/libpango-1.0-0 /usr/share/doc/libpangocairo-1.0-0 /usr/share/doc/libpangoft2-1.0-0 /usr/share/doc/libpangoxft-1.0-0 /usr/share/doc/libpaper1 /usr/share/doc/libparted-fs-resize0 /usr/share/doc/libparted2 /usr/share/doc/libpcre2-8-0 /usr/share/doc/libperl5.36 /usr/share/doc/libpgm-5.3-0 /usr/share/doc/libpipewire-0.3-0 /usr/share/doc/libpixman-1-0 /usr/share/doc/libplacebo208 /usr/share/doc/libpng16-16 /usr/share/doc/libpocketsphinx3 /usr/share/doc/libpolkit-agent-1-0 /usr/share/doc/libpolkit-gobject-1-0 /usr/share/doc/libpoppler-glib8 /usr/share/doc/libpoppler126 /usr/share/doc/libpopt0 /usr/share/doc/libpostproc56 /usr/share/doc/libproc2-0 /usr/share/doc/libpsl5 /usr/share/doc/libpulse0 /usr/share/doc/libpython3-stdlib /usr/share/doc/libpython3.11-minimal /usr/share/doc/libpython3.11-stdlib /usr/share/doc/libqxp-0.0-0 /usr/share/doc/librabbitmq4 /usr/share/doc/libraptor2-0 /usr/share/doc/libraqm0 /usr/share/doc/librasqal3 /usr/share/doc/librav1e0 /usr/share/doc/libraw1394-11 /usr/share/doc/librdf0 /usr/share/doc/libreadline8 /usr/share/doc/libreoffice-base-core /usr/share/doc/libreoffice-calc /usr/share/doc/libreoffice-common /usr/share/doc/libreoffice-core /usr/share/doc/libreoffice-draw /usr/share/doc/libreoffice-gtk3 /usr/share/doc/libreoffice-impress /usr/share/doc/libreoffice-l10n-id /usr/share/doc/libreoffice-style-colibre /usr/share/doc/libreoffice-writer /usr/share/doc/librevenge-0.0-0 /usr/share/doc/librist4 /usr/share/doc/librsvg2-2 /usr/share/doc/librsvg2-common /usr/share/doc/librtmp1 /usr/share/doc/librubberband2 /usr/share/doc/libsamplerate0 /usr/share/doc/libsasl2-2 /usr/share/doc/libsasl2-modules-db /usr/share/doc/libsdl2-2.0-0 /usr/share/doc/libseccomp2 /usr/share/doc/libsecret-1-0 /usr/share/doc/libsecret-common /usr/share/doc/libselinux1 /usr/share/doc/libsemanage-common /usr/share/doc/libsemanage2 /usr/share/doc/libsensors-config /usr/share/doc/libsensors5 /usr/share/doc/libsepol2 /usr/share/doc/libserd-0-0 /usr/share/doc/libshine3 /usr/share/doc/libsixel1 /usr/share/doc/libslang2 /usr/share/doc/libsm6 /usr/share/doc/libsmartcols1 /usr/share/doc/libsnappy1v5 /usr/share/doc/libsndfile1 /usr/share/doc/libsndio7.0 /usr/share/doc/libsodium23 /usr/share/doc/libsord-0-0 /usr/share/doc/libsoxr0 /usr/share/doc/libspa-0.2-modules /usr/share/doc/libspectre1 /usr/share/doc/libspeex1 /usr/share/doc/libsphinxbase3 /usr/share/doc/libsqlite3-0 /usr/share/doc/libsratom-0-0 /usr/share/doc/libsrt1.5-gnutls /usr/share/doc/libss2 /usr/share/doc/libssh-gcrypt-4 /usr/share/doc/libssh2-1 /usr/share/doc/libssl3 /usr/share/doc/libstaroffice-0.0-0 /usr/share/doc/libstartup-notification0 /usr/share/doc/libstdc++-12-dev /usr/share/doc/libstdc++6 /usr/share/doc/libsuitesparseconfig5 /usr/share/doc/libsvtav1enc1 /usr/share/doc/libswresample4 /usr/share/doc/libswscale6 /usr/share/doc/libsystemd0 /usr/share/doc/libtasn1-6 /usr/share/doc/libtcl8.6 /usr/share/doc/libtext-iconv-perl /usr/share/doc/libthai-data /usr/share/doc/libthai0 /usr/share/doc/libtheora0 /usr/share/doc/libthunarx-3-0 /usr/share/doc/libtiff6 /usr/share/doc/libtinfo6 /usr/share/doc/libtirpc-common /usr/share/doc/libtirpc-dev /usr/share/doc/libtirpc3 /usr/share/doc/libtk8.6 /usr/share/doc/libtsan2 /usr/share/doc/libtumbler-1-0 /usr/share/doc/libtwolame0 /usr/share/doc/libubsan1 /usr/share/doc/libuchardet0 /usr/share/doc/libudev1 /usr/share/doc/libudfread0 /usr/share/doc/libudisks2-0 /usr/share/doc/libunistring2 /usr/share/doc/libuno-cppu3 /usr/share/doc/libuno-cppuhelpergcc3-3 /usr/share/doc/libuno-purpenvhelpergcc3-3 /usr/share/doc/libuno-sal3 /usr/share/doc/libuno-salhelpergcc3-3 /usr/share/doc/libunwind8 /usr/share/doc/libupower-glib3 /usr/share/doc/libusb-1.0-0 /usr/share/doc/libutempter0 /usr/share/doc/libuuid1 /usr/share/doc/libv4l-0 /usr/share/doc/libv4l2rds0 /usr/share/doc/libv4lconvert0 /usr/share/doc/libva-drm2 /usr/share/doc/libva-wayland2 /usr/share/doc/libva-x11-2 /usr/share/doc/libva2 /usr/share/doc/libvdpau1 /usr/share/doc/libvidstab1.1 /usr/share/doc/libvisio-0.1-1 /usr/share/doc/libvorbis0a /usr/share/doc/libvorbisenc2 /usr/share/doc/libvorbisfile3 /usr/share/doc/libvpx7 /usr/share/doc/libvte-2.91-0 /usr/share/doc/libvte-2.91-common /usr/share/doc/libvulkan1 /usr/share/doc/libwayland-client0 /usr/share/doc/libwayland-cursor0 /usr/share/doc/libwayland-egl1 /usr/share/doc/libwayland-server0 /usr/share/doc/libwebp7 /usr/share/doc/libwebpdemux2 /usr/share/doc/libwebpmux3 /usr/share/doc/libwebrtc-audio-processing1 /usr/share/doc/libwnck-3-0 /usr/share/doc/libwnck-3-common /usr/share/doc/libwpd-0.10-10 /usr/share/doc/libwpg-0.3-3 /usr/share/doc/libwps-0.4-4 /usr/share/doc/libx11-6 /usr/share/doc/libx11-data /usr/share/doc/libx11-xcb1 /usr/share/doc/libx264-164 /usr/share/doc/libx265-199 /usr/share/doc/libxau6 /usr/share/doc/libxaw7 /usr/share/doc/libxcb-dri2-0 /usr/share/doc/libxcb-dri3-0 /usr/share/doc/libxcb-glx0 /usr/share/doc/libxcb-present0 /usr/share/doc/libxcb-randr0 /usr/share/doc/libxcb-render0 /usr/share/doc/libxcb-shape0 /usr/share/doc/libxcb-shm0 /usr/share/doc/libxcb-sync1 /usr/share/doc/libxcb-util1 /usr/share/doc/libxcb-xfixes0 /usr/share/doc/libxcb1 /usr/share/doc/libxcomposite1 /usr/share/doc/libxcursor1 /usr/share/doc/libxdamage1 /usr/share/doc/libxdmcp6 /usr/share/doc/libxdo3 /usr/share/doc/libxext6 /usr/share/doc/libxfce4panel-2.0-4 /usr/share/doc/libxfce4ui-2-0 /usr/share/doc/libxfce4ui-common /usr/share/doc/libxfce4ui-utils /usr/share/doc/libxfce4util-common /usr/share/doc/libxfce4util7 /usr/share/doc/libxfconf-0-3 /usr/share/doc/libxfixes3 /usr/share/doc/libxfont2 /usr/share/doc/libxft2 /usr/share/doc/libxi6 /usr/share/doc/libxinerama1 /usr/share/doc/libxkbcommon0 /usr/share/doc/libxkbfile1 /usr/share/doc/libxklavier16 /usr/share/doc/libxml2 /usr/share/doc/libxml2-utils /usr/share/doc/libxmlsec1 /usr/share/doc/libxmlsec1-nss /usr/share/doc/libxmu6 /usr/share/doc/libxmuu1 /usr/share/doc/libxnvctrl0 /usr/share/doc/libxpm4 /usr/share/doc/libxpresent1 /usr/share/doc/libxrandr2 /usr/share/doc/libxrender1 /usr/share/doc/libxres1 /usr/share/doc/libxshmfence1 /usr/share/doc/libxslt1.1 /usr/share/doc/libxss1 /usr/share/doc/libxt6 /usr/share/doc/libxtst6 /usr/share/doc/libxv1 /usr/share/doc/libxvidcore4 /usr/share/doc/libxxf86dga1 /usr/share/doc/libxxf86vm1 /usr/share/doc/libxxhash0 /usr/share/doc/libyajl2 /usr/share/doc/libz3-4 /usr/share/doc/libzimg2 /usr/share/doc/libzmf-0.0-0 /usr/share/doc/libzmq5 /usr/share/doc/libzstd1 /usr/share/doc/libzvbi-common /usr/share/doc/libzvbi0 /usr/share/doc/libzxing2 /usr/share/doc/linux-libc-dev /usr/share/doc/locales /usr/share/doc/login /usr/share/doc/logsave /usr/share/doc/lp-solve /usr/share/doc/lsof /usr/share/doc/mailcap /usr/share/doc/make /usr/share/doc/mawk /usr/share/doc/media-types /usr/share/doc/mime-support /usr/share/doc/mount /usr/share/doc/mousepad /usr/share/doc/mypy /usr/share/doc/nano /usr/share/doc/ncurses-base /usr/share/doc/ncurses-bin /usr/share/doc/ocl-icd-libopencl1 /usr/share/doc/openssl /usr/share/doc/parted /usr/share/doc/passwd /usr/share/doc/patch /usr/share/doc/perl /usr/share/doc/perl-base /usr/share/doc/perl-modules-5.36 /usr/share/doc/pinentry-curses /usr/share/doc/poppler-data /usr/share/doc/procps /usr/share/doc/psmisc /usr/share/doc/pylint /usr/share/doc/python3 /usr/share/doc/python3-astroid /usr/share/doc/python3-asttokens /usr/share/doc/python3-cairo /usr/share/doc/python3-cffi-backend /usr/share/doc/python3-cryptography /usr/share/doc/python3-deprecated /usr/share/doc/python3-dill /usr/share/doc/python3-distutils /usr/share/doc/python3-docutils /usr/share/doc/python3-gi /usr/share/doc/python3-gi-cairo /usr/share/doc/python3-importlib-metadata /usr/share/doc/python3-isort /usr/share/doc/python3-jedi /usr/share/doc/python3-jwcrypto /usr/share/doc/python3-lazy-object-proxy /usr/share/doc/python3-lib2to3 /usr/share/doc/python3-logilab-common /usr/share/doc/python3-mccabe /usr/share/doc/python3-minimal /usr/share/doc/python3-more-itertools /usr/share/doc/python3-mypy /usr/share/doc/python3-mypy-extensions /usr/share/doc/python3-numpy /usr/share/doc/python3-parso /usr/share/doc/python3-pil /usr/share/doc/python3-pil.imagetk /usr/share/doc/python3-pip /usr/share/doc/python3-pip-whl /usr/share/doc/python3-pkg-resources /usr/share/doc/python3-platformdirs /usr/share/doc/python3-psutil /usr/share/doc/python3-roman /usr/share/doc/python3-send2trash /usr/share/doc/python3-serial /usr/share/doc/python3-setuptools /usr/share/doc/python3-setuptools-whl /usr/share/doc/python3-six /usr/share/doc/python3-tk /usr/share/doc/python3-toml /usr/share/doc/python3-tomlkit /usr/share/doc/python3-typing-extensions /usr/share/doc/python3-urllib3 /usr/share/doc/python3-venv /usr/share/doc/python3-websockify /usr/share/doc/python3-wheel /usr/share/doc/python3-wrapt /usr/share/doc/python3-xlib /usr/share/doc/python3-zipp /usr/share/doc/python3.11 /usr/share/doc/python3.11-minimal /usr/share/doc/python3.11-venv /usr/share/doc/readline-common /usr/share/doc/ristretto /usr/share/doc/rpcsvc-proto /usr/share/doc/scrot /usr/share/doc/sed /usr/share/doc/sensible-utils /usr/share/doc/sgml-base /usr/share/doc/shared-mime-info /usr/share/doc/ssl-cert /usr/share/doc/sudo /usr/share/doc/sysvinit-utils /usr/share/doc/tar /usr/share/doc/thonny /usr/share/doc/thunar /usr/share/doc/thunar-data /usr/share/doc/thunar-volman /usr/share/doc/tigervnc-common /usr/share/doc/tigervnc-standalone-server /usr/share/doc/tk8.6-blt2.5 /usr/share/doc/tumbler /usr/share/doc/tumbler-common /usr/share/doc/tzdata /usr/share/doc/ucf /usr/share/doc/udev /usr/share/doc/udisks2 /usr/share/doc/uno-libs-private /usr/share/doc/unzip /usr/share/doc/ure /usr/share/doc/usr-is-merged /usr/share/doc/util-linux /usr/share/doc/util-linux-extra /usr/share/doc/v4l-utils /usr/share/doc/websockify /usr/share/doc/wget /usr/share/doc/wmctrl /usr/share/doc/x11-common /usr/share/doc/x11-utils /usr/share/doc/x11-xkb-utils /usr/share/doc/x11-xserver-utils /usr/share/doc/xauth /usr/share/doc/xdg-utils /usr/share/doc/xdotool /usr/share/doc/xfce4-appfinder /usr/share/doc/xfce4-helpers /usr/share/doc/xfce4-notifyd /usr/share/doc/xfce4-session /usr/share/doc/xfce4-settings /usr/share/doc/xfce4-taskmanager /usr/share/doc/xfce4-terminal /usr/share/doc/xfconf /usr/share/doc/xfdesktop4 /usr/share/doc/xfdesktop4-data /usr/share/doc/xfonts-encodings /usr/share/doc/xfonts-utils /usr/share/doc/xfwm4 /usr/share/doc/xkb-data /usr/share/doc/xml-core /usr/share/doc/xz-utils /usr/share/doc/zip /usr/share/doc/zlib1g /usr/share/man/cs /usr/share/man/da /usr/share/man/de /usr/share/man/es /usr/share/man/fi /usr/share/man/fr /usr/share/man/hr /usr/share/man/hu /usr/share/man/id /usr/share/man/it /usr/share/man/ja /usr/share/man/ko /usr/share/man/man1 /usr/share/man/man3 /usr/share/man/man5 /usr/share/man/man7 /usr/share/man/man8 /usr/share/man/nl /usr/share/man/pl /usr/share/man/pt /usr/share/man/pt_BR /usr/share/man/ro /usr/share/man/ru /usr/share/man/sl /usr/share/man/sr /usr/share/man/sv /usr/share/man/tr /usr/share/man/uk /usr/share/man/zh_CN /usr/share/man/zh_TW /usr/share/info/bc.info.gz /usr/share/info/coreutils.info.gz /usr/share/info/diffutils.info.gz /usr/share/info/dir /usr/share/info/find-maint.info.gz /usr/share/info/find.info-1.gz /usr/share/info/find.info-2.gz /usr/share/info/find.info.gz /usr/share/info/gnupg-card-architecture.png /usr/share/info/gnupg-module-overview.png /usr/share/info/gnupg.info-1.gz /usr/share/info/gnupg.info-2.gz /usr/share/info/gnupg.info.gz /usr/share/info/grep.info.gz /usr/share/info/gzip.info.gz /usr/share/info/nano.info.gz /usr/share/info/rluserman.info.gz /usr/share/info/sed.info.gz /usr/share/info/wget.info.gz /var/cache/adduser /var/cache/apt /var/cache/cups /var/cache/debconf /var/cache/dictionaries-common /var/cache/fontconfig /var/cache/ldconfig /var/log/alternatives.log /var/log/apt /var/log/bootstrap.log /var/log/btmp /var/log/cups /var/log/dpkg.log /var/log/faillog /var/log/fontconfig.log /var/log/lastlog /var/log/wtmp
++ find /usr/share/locale -mindepth 1 -maxdepth 1 '!' -name 'en*' '!' -name 'id*' '!' -name locale.alias -exec rm -rf '{}' +
++ rm -f /usr/sbin/policy-rc.d /etc/resolv.conf
++ printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n'
++ echo mhyos
++ printf '127.0.0.1 localhost mhyos\n'
++ sudo rm -f /home/runner/work/linux-tab/linux-tab/rootfs-build/tmp/setup.sh
++ sudo cp -a /home/runner/work/linux-tab/linux-tab/rootfs/overlay/. /home/runner/work/linux-tab/linux-tab/rootfs-build/
++ sudo mkdir -p /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/backgrounds
++ python3 -m pip install --break-system-packages -q numpy pillow
++ python3 /home/runner/work/linux-tab/linux-tab/rootfs/make-wallpaper.py /tmp/wallpapers 2560 1600
+wallpaper aurora
+wallpaper senja
+wallpaper laut
+wallpaper malam
++ sudo cp /tmp/wallpapers/mhyos-aurora-kecil.jpg /tmp/wallpapers/mhyos-aurora.jpg /tmp/wallpapers/mhyos-laut-kecil.jpg /tmp/wallpapers/mhyos-laut.jpg /tmp/wallpapers/mhyos-malam-kecil.jpg /tmp/wallpapers/mhyos-malam.jpg /tmp/wallpapers/mhyos-senja-kecil.jpg /tmp/wallpapers/mhyos-senja.jpg /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/backgrounds/
++ sudo ln -sf mhyos-aurora.jpg /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/backgrounds/linuxtab.png
++ sudo chmod +x /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/bin/arduino-ide /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/bin/codium /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/bin/groups /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/bin/mhyos-cetak /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/bin/mhyos-kamera /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/bin/mhyos-tema /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/bin/mhyos-uji-cetak /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/bin/serialbridge /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/bin/start-desktop /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/bin/start-x /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/bin/winlist
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build glib-compile-schemas /usr/share/glib-2.0/schemas
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build gcc -O2 -shared -fPIC -o /usr/local/lib/libserialshim.so /usr/local/src/serialshim.c -ldl
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build gcc -O2 -shared -fPIC -o /usr/local/lib/mhyos-v4l2.so /usr/local/src/mhyos-v4l2.c -ldl -ljpeg -lpthread
++ sudo chmod 755 /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/lib/cups/backend/mhyos
++ sudo rm -f /home/runner/work/linux-tab/linux-tab/rootfs-build/etc/systemd/system/multi-user.target.wants/cups.path /home/runner/work/linux-tab/linux-tab/rootfs-build/etc/systemd/system/multi-user.target.wants/cups.service /home/runner/work/linux-tab/linux-tab/rootfs-build/etc/systemd/system/printer.target.wants/cups.service /home/runner/work/linux-tab/linux-tab/rootfs-build/etc/systemd/system/sockets.target.wants/cups.socket
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build python3 -m pip install --break-system-packages -q pyserial esptool
+WARNING: The directory '/root/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build python3 -m pip install --break-system-packages -q opencv-python
+WARNING: The directory '/root/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build rm -rf /root/.cache/pip
++ for f in "$R"/usr/share/applications/arduino*.desktop
++ '[' -f '/home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/applications/arduino*.desktop' ']'
++ for f in "$R"/usr/share/applications/codium*.desktop
++ '[' -f '/home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/applications/codium*.desktop' ']'
++ '[' -d /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino-ide ']'
++ '[' -x /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/arduino ']'
++ sudo mkdir -p /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/icons/hicolor/128x128/apps
++ sudo cp /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/lib/icons/128x128/apps/arduino.png /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/icons/hicolor/128x128/apps/arduino-ide.png
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build ln -sf /opt/arduino/arduino-builder /usr/local/bin/arduino-builder
++ sudo chmod +x /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/arduino /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/arduino-builder /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/java/bin/java /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/java/bin/jjs /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/java/bin/keytool /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/java/bin/orbd /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/java/bin/pack200 /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/java/bin/policytool /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/java/bin/rmid /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/java/bin/rmiregistry /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/java/bin/servertool /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/java/bin/tnameserv /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino/java/bin/unpack200
++ ls -la /home/runner/work/linux-tab/linux-tab/rootfs-build/opt/arduino
++ head -20
+total 24944
+drwxr-xr-x  9 runner runner     4096 Dec 20  2021 .
+drwxr-xr-x  3 root   root       4096 Dec 20 12:59 ..
+-rwxr-xr-x  1 runner runner      882 Dec 20  2021 arduino
+-rwxr-xr-x  1 runner runner 25375543 Dec 20  2021 arduino-builder
+-rwxr-xr-x  1 runner runner     5865 Dec 20  2021 arduino-linux-setup.sh
+drwxr-xr-x 13 runner runner     4096 Dec 20  2021 examples
+drwxr-xr-x  4 runner runner     4096 Dec 20  2021 hardware
+-rwxr-xr-x  1 runner runner    11070 Dec 20  2021 install.sh
+drwxr-xr-x  4 runner runner     4096 Feb 11  2020 java
+drwxr-xr-x  4 runner runner     4096 Dec 20  2021 lib
+drwxr-xr-x 21 runner runner     4096 Dec 20  2021 libraries
+-rw-r--r--  1 runner runner    96244 Dec 20  2021 revisions.txt
+drwxr-xr-x  4 runner runner     4096 Dec 20  2021 tools
+drwxr-xr-x  4 runner runner     4096 May 14  2021 tools-builder
+-rwxr-xr-x  1 runner runner       86 Dec 20  2021 uninstall.sh
+++ ls /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/themes
+++ grep -i '^Fluent'
+++ grep -vi dark
+++ grep -i light
+++ head -1
++ GTK=Fluent-round-Light
++ GTK=Fluent-round-Light
+++ ls /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/icons
+++ grep -i '^Fluent$'
+++ head -1
++ ICON=Fluent
++ ICON=Fluent
++ ICON=Fluent
+++ ls /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/icons
+++ grep -i 'Fluent.*cursor'
+++ head -1
++ CUR=Fluent-cursors
++ CUR=Fluent-cursors
+++ ls /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/themes
+++ grep -i '^Fluent'
+++ head -1
+++ grep -i 'dark$'
+++ grep -vi compact
++ GTK_DARK=Fluent-round-Dark
++ GTK_DARK=Fluent-round-Dark
+++ ls /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/icons
+++ grep -i '^Fluent-dark$'
+++ head -1
++ ICON_DARK=Fluent-dark
++ ICON_DARK=Fluent-dark
++ ls /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/themes /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/icons
+/home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/icons:
+Adwaita
+Fluent
+Fluent-cursors
+Fluent-dark
+Fluent-light
+default
+hicolor
+
+/home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/themes:
+Adwaita
+Adwaita-dark
+Bright
+Daloa
+Default
+Default-hdpi
+Default-xhdpi
+Emacs
+Fluent-round
+Fluent-round-Dark
+Fluent-round-Dark-compact
+Fluent-round-Light
+Fluent-round-Light-compact
+Fluent-round-compact
+Kokodi
+Moheli
+Retro
+Smoke
+ZOMG-PONIES!
++ echo 'TEMA gtk=Fluent-round-Light gelap=Fluent-round-Dark ikon=Fluent ikon-gelap=Fluent-dark kursor=Fluent-cursors'
+TEMA gtk=Fluent-round-Light gelap=Fluent-round-Dark ikon=Fluent ikon-gelap=Fluent-dark kursor=Fluent-cursors
+++ sudo grep -rl '@GTK@\|@ICON@\|@CURSOR@' /home/runner/work/linux-tab/linux-tab/rootfs-build/root
++ for f in $(sudo grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$R/root")
++ sudo sed -i 's/@GTK@/Fluent-round-Light/g; s/@ICON@/Fluent/g; s/@CURSOR@/Fluent-cursors/g' /home/runner/work/linux-tab/linux-tab/rootfs-build/root/.icons/default/index.theme
++ for f in $(sudo grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$R/root")
++ sudo sed -i 's/@GTK@/Fluent-round-Light/g; s/@ICON@/Fluent/g; s/@CURSOR@/Fluent-cursors/g' /home/runner/work/linux-tab/linux-tab/rootfs-build/root/.config/gtk-3.0/settings.ini
++ for f in $(sudo grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$R/root")
++ sudo sed -i 's/@GTK@/Fluent-round-Light/g; s/@ICON@/Fluent/g; s/@CURSOR@/Fluent-cursors/g' /home/runner/work/linux-tab/linux-tab/rootfs-build/root/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml
++ for f in $(sudo grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$R/root")
++ sudo sed -i 's/@GTK@/Fluent-round-Light/g; s/@ICON@/Fluent/g; s/@CURSOR@/Fluent-cursors/g' /home/runner/work/linux-tab/linux-tab/rootfs-build/root/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
++ printf 'GTK=%s\nGTK_DARK=%s\nICON=%s\nICON_DARK=%s\nCURSOR=%s\n' Fluent-round-Light Fluent-round-Dark Fluent Fluent-dark Fluent-cursors
++ sudo tee /home/runner/work/linux-tab/linux-tab/rootfs-build/etc/linuxtab-tema
++ sudo python3 /home/runner/work/linux-tab/linux-tab/rootfs/export-icons.py /home/runner/work/linux-tab/linux-tab/rootfs-build /home/runner/work/linux-tab/linux-tab/rootfs/../app/src/main/assets/apps.json /home/runner/work/linux-tab/linux-tab/out/icons Fluent
+IKON chromium <- /usr/share/icons/hicolor/256x256/apps/chromium.png
+IKON codium <- /usr/share/pixmaps/vscodium.png
+IKON arduino <- /opt/arduino/lib/icons/256x256/apps/arduino.png
+IKON writer <- /usr/share/icons/hicolor/scalable/apps/libreoffice-writer.svg
+IKON calc <- /usr/share/icons/hicolor/scalable/apps/libreoffice-calc.svg
+IKON impress <- /usr/share/icons/hicolor/scalable/apps/libreoffice-impress.svg
+++ id -u
+++ id -g
++ sudo chown -R 1001:1001 /home/runner/work/linux-tab/linux-tab/out/icons
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build /bin/bash -c 'dpkg-query -W -f "\${Package} \${Version}\n" chromium codium libreoffice-writer arduino thonny vlc galculator drawing ristretto 2>/dev/null; ls /opt 2>/dev/null'
++ sudo tee /home/runner/work/linux-tab/linux-tab/rootfs-build/etc/linuxtab-aplikasi
+chromium 150.0.7871.100-1~deb12u1
+codium 1.143.17232
+drawing 1.0.2-1
+galculator 2.1.4-1.2
+libreoffice-writer 4:7.4.7-1+deb12u14
+ristretto 0.12.4-1
+thonny 4.0.1-1
+arduino
++ sudo umount /home/runner/work/linux-tab/linux-tab/rootfs-build/sys /home/runner/work/linux-tab/linux-tab/rootfs-build/dev/pts /home/runner/work/linux-tab/linux-tab/rootfs-build/dev /home/runner/work/linux-tab/linux-tab/rootfs-build/proc
++ sudo rm -rf '/home/runner/work/linux-tab/linux-tab/rootfs-build/tmp/*' /home/runner/work/linux-tab/linux-tab/rootfs-build/run/adduser /home/runner/work/linux-tab/linux-tab/rootfs-build/run/lock '/home/runner/work/linux-tab/linux-tab/rootfs-build/var/tmp/*'
++ sudo du -sh /home/runner/work/linux-tab/linux-tab/rootfs-build
+3.5G	/home/runner/work/linux-tab/linux-tab/rootfs-build
++ sudo tar --numeric-owner '--exclude=./dev/*' -C /home/runner/work/linux-tab/linux-tab/rootfs-build -cf - .
++ xz -T0 -6
++ ls -la /home/runner/work/linux-tab/linux-tab/out
+total 789064
+drwxr-xr-x 3 runner runner      4096 Dec 20 13:01 .
+drwxr-xr-x 9 runner runner      4096 Dec 20 12:58 ..
+drwxr-xr-x 2 runner runner      4096 Dec 20 13:01 icons
+-rw-r--r-- 1 runner runner    938848 Dec 20 12:58 proot
+-rw-r--r-- 1 runner runner 807042240 Dec 20 13:05 rootfs.tar.xz
++ W=/home/runner/work/linux-tab/linux-tab/work
++ SH=/home/runner/work/linux-tab/linux-tab/shots
++ rm -rf /home/runner/work/linux-tab/linux-tab/work /home/runner/work/linux-tab/linux-tab/shots
++ mkdir -p /home/runner/work/linux-tab/linux-tab/work/rootfs /home/runner/work/linux-tab/linux-tab/work/run /home/runner/work/linux-tab/linux-tab/work/shm /home/runner/work/linux-tab/linux-tab/work/ptmp /home/runner/work/linux-tab/linux-tab/shots
++ PROOT=/home/runner/work/linux-tab/linux-tab/out/proot
++ chmod +x /home/runner/work/linux-tab/linux-tab/out/proot
++ tar --no-same-owner '--exclude=./dev/*' -xJf out/rootfs.tar.xz -C /home/runner/work/linux-tab/linux-tab/work/rootfs
++ chmod -R u+rwX /home/runner/work/linux-tab/linux-tab/work/rootfs
++ export PROOT_TMP_DIR=/home/runner/work/linux-tab/linux-tab/work/ptmp TMPDIR=/home/runner/work/linux-tab/linux-tab/work/ptmp
++ PROOT_TMP_DIR=/home/runner/work/linux-tab/linux-tab/work/ptmp
++ TMPDIR=/home/runner/work/linux-tab/linux-tab/work/ptmp
++ HASIL=/home/runner/work/linux-tab/linux-tab/shots/hasil.txt
++ :
++ FAKE=23575
++ python3 /home/runner/work/linux-tab/linux-tab/ci/fake-usb.py /home/runner/work/linux-tab/linux-tab/shots/usb-papan.log 7010 stk
++ FAKECAM=23577
++ FAKEPRINT=23578
++ WEBUJI=23579
++ python3 /home/runner/work/linux-tab/linux-tab/ci/web-uji.py /home/runner/work/linux-tab/linux-tab/shots/webcam-chromium.log
++ sleep 3
++ python3 /home/runner/work/linux-tab/linux-tab/ci/fake-camera.py 8090 /home/runner/work/linux-tab/linux-tab/shots/kamera.log
++ python3 /home/runner/work/linux-tab/linux-tab/ci/fake-print.py /home/runner/work/linux-tab/linux-tab/shots
++ P0 /usr/bin/env -i HOME=/root GEOM=1600x1000 DPI=120 PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/start-x
++ PID=23597
++ UP=0
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin GEOM=1600x1000 DPI=120 /usr/local/bin/start-desktop
+++ seq 1 120
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ sleep 2
++ for i in $(seq 1 120)
++ kill -0 23597
++ break
++ '[' 0 = 1 ']'
++ gagal 'port WebSocket 6080 tidak terbuka'
++ echo 'GAGAL port WebSocket 6080 tidak terbuka'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+GAGAL port WebSocket 6080 tidak terbuka
++ sleep 8
++ snap 1-desktop
++ P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/1-desktop.png
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/1-desktop.png
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/1-desktop.png
+scrot: Can't open X display. It *is* running, yeah? [:1]
++ rc=1
++ '[' 1 '!=' 127 ']'
++ return 1
++ cp /home/runner/work/linux-tab/linux-tab/work/run/1-desktop.png /home/runner/work/linux-tab/linux-tab/shots/
++ gagal 'tangkapan 1-desktop'
++ echo 'GAGAL tangkapan 1-desktop'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+GAGAL tangkapan 1-desktop
++ WJ=/home/runner/work/linux-tab/linux-tab/work/run/windows.json
++ '[' -f /home/runner/work/linux-tab/linux-tab/work/run/windows.json ']'
++ python3 -c 'import json;json.load(open('\''/home/runner/work/linux-tab/linux-tab/work/run/windows.json'\''))'
++ lulus 'daftar jendela (winlist) berjalan'
++ echo 'LULUS daftar jendela (winlist) berjalan'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS daftar jendela (winlist) berjalan
++ python3 -c '
+import json
+for a in json.load(open('\''/home/runner/work/linux-tab/linux-tab/app/src/main/assets/apps.json'\''))['\''apps'\'']:
+    if a.get('\''test'\''): print(a['\''id'\'']+'\''|'\''+a['\''cmd'\'']+'\''|'\''+a['\''cls'\''])
+'
++ IFS='|'
++ read -r -u 3 id cmd cls
+++ semua
+++ python3 -c 'import json;print('\'','\''.join(w['\''id'\''] for w in json.load(open('\''/home/runner/work/linux-tab/linux-tab/work/run/windows.json'\'')).get('\''w'\'',[])))'
++ before=
++ PE wmctrl -l
++ awk '{print $1}'
++ echo none
+++ date +%s
++ t0=1797772040
++ wid=
++ echo chromium
