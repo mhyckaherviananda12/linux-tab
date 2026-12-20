@@ -27,7 +27,7 @@ FAKECAM=$!
 # Penerima cetak tiruan (sisi Android jembatan cetak) dan server halaman uji webcam
 python3 "$PWD/ci/fake-print.py" "$SH" > "$SH/cetak.err" 2>&1 &
 FAKEPRINT=$!
-python3 "$PWD/ci/web-uji.py" "$SH/webcam-chromium.log" > "$SH/web-uji.err" 2>&1 &
+python3 "$PWD/ci/web-uji.py" "$SH/hasil-webcam.log" > "$SH/web-uji.err" 2>&1 &
 WEBUJI=$!
 # proot uji di server CI kadang gagal memuat pustaka ("cannot stat shared object"). Server X dan desktop
 # dicoba ulang sampai tiga kali bila belum menyala, karena kegagalan itu bukan dari MhyOs.
@@ -157,11 +157,11 @@ for i, nama in ((0, 'depan'), (2, 'webcam USB')):
 PV env MHYOS_V4L2_LOG=/tmp/v4l2-chromium.log timeout 120 chromium --use-fake-ui-for-media-stream --autoplay-policy=no-user-gesture-required \
   --enable-logging=stderr --v=0 --user-data-dir=/tmp/chr-webcam --window-size=900,700 http://127.0.0.1:8097/ > "$SH/chromium-webcam.err" 2>&1 </dev/null &
 CHW=$!
-for i in $(seq 1 100); do grep -qE "^(OK|ERR)" "$SH/webcam-chromium.log" 2>/dev/null && break; sleep 1; done
+for i in $(seq 1 100); do grep -qE "^(OK|ERR)" "$SH/hasil-webcam.log" 2>/dev/null && break; sleep 1; done
 sleep 2; snap webcam-chromium
 cp "$W/rootfs/tmp/v4l2-chromium.log" "$SH/" 2>/dev/null
 kill $CHW 2>/dev/null; PE pkill -f '[c]hr-webcam' </dev/null
-grep -q "^OK 640x480" "$SH/webcam-chromium.log" && lulus "Chromium getUserMedia memakai kamera tablet ($(grep ^OK "$SH/webcam-chromium.log"))" || gagal "Chromium tidak mendapat webcam ($(tr '\n' ' ' < "$SH/webcam-chromium.log" 2>/dev/null))"
+grep -q "^OK 640x480" "$SH/hasil-webcam.log" && lulus "Chromium getUserMedia memakai kamera tablet ($(grep ^OK "$SH/hasil-webcam.log"))" || gagal "Chromium tidak mendapat webcam ($(tr '\n' ' ' < "$SH/hasil-webcam.log" 2>/dev/null))"
 # Printer MhyOs: CUPS tanpa root meneruskan PDF ke sisi Android
 for i in $(seq 1 30); do PE env CUPS_SERVER=/tmp/mhyos-cups/cups.sock lpstat -p MhyOs > "$SH/lpstat.txt" 2>&1 </dev/null && break; sleep 2; done
 grep -q "MhyOs" "$SH/lpstat.txt" && lulus "printer MhyOs terpasang di CUPS ($(head -1 "$SH/lpstat.txt"))" || gagal "printer MhyOs tidak ada (lihat lpstat.txt, cups-error.log)"
