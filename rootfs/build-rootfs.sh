@@ -1,5 +1,5 @@
 #!/bin/bash
-# Membangun rootfs Debian ARM64 berisi XFCE bertema macOS. Dijalankan di runner ARM64 GitHub.
+# Membangun rootfs Debian ARM64 berisi XFCE bergaya Windows 11 beserta aplikasinya. Dijalankan di runner ARM64 GitHub.
 set -euxo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$PWD/out}
@@ -19,19 +19,48 @@ sudo cp /etc/resolv.conf "$R/etc/resolv.conf"
 printf '#!/bin/sh\nexit 101\n' | sudo tee "$R/usr/sbin/policy-rc.d" >/dev/null
 sudo chmod +x "$R/usr/sbin/policy-rc.d"
 
+# Unduh VSCodium dan Arduino IDE 2 (ARM64) dari rilis GitHub resminya, di luar chroot supaya bisa memakai token runner
+DL=/tmp/dl; rm -rf "$DL"; mkdir -p "$DL"
+url=$(gh api repos/VSCodium/vscodium/releases/latest --jq '.assets[] | select(.name|test("_arm64\\.deb$")) | .browser_download_url' | head -1 || true)
+echo "VSCODIUM $url"
+[ -n "$url" ] && curl -fsSL "$url" -o "$DL/codium.deb" || echo "GAGAL unduh VSCodium"
+gh api repos/arduino/arduino-ide/releases/latest --jq '.assets[].name' || true
+aurl=$(gh api repos/arduino/arduino-ide/releases/latest --jq '.assets[] | select(.name|test("(?i)linux.*(arm64|aarch64).*(appimage|zip)$")) | .browser_download_url' | head -1 || true)
+echo "ARDUINO $aurl"
+if [ -n "$aurl" ]; then
+  case "$aurl" in
+    *.zip|*.ZIP) curl -fsSL "$aurl" -o "$DL/a.zip" && (cd "$DL" && unzip -q a.zip -d ard && mv ard/* arduino-ide 2>/dev/null || mv ard arduino-ide) ;;
+    *) curl -fsSL "$aurl" -o "$DL/a.AppImage" && chmod +x "$DL/a.AppImage" && (cd "$DL" && ./a.AppImage --appimage-extract >/dev/null && mv squashfs-root arduino-ide) ;;
+  esac
+fi
+ls "$DL" "$DL/arduino-ide" 2>/dev/null | head -20 || true
+[ -f "$DL/codium.deb" ] && sudo cp "$DL/codium.deb" "$R/tmp/codium.deb"
+if [ -d "$DL/arduino-ide" ]; then sudo mkdir -p "$R/opt"; sudo cp -a "$DL/arduino-ide" "$R/opt/arduino-ide"; fi
+
 cat <<'SETUP' | sudo tee "$R/tmp/setup.sh" >/dev/null
 #!/bin/bash
 set -ex
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends \
-  xfwm4 xfdesktop4 xfce4-session xfce4-settings xfconf libxfce4ui-utils thunar xfce4-terminal \
-  mousepad xfce4-appfinder xfce4-notifyd firefox-esr tigervnc-standalone-server \
-  websockify python3 dbus-x11 x11-xserver-utils x11-utils scrot xdg-utils \
-  fonts-inter fonts-dejavu-core fonts-noto-color-emoji librsvg2-common gtk2-engines-murrine \
-  gnome-themes-extra adwaita-icon-theme libgl1-mesa-dri libglib2.0-bin \
-  git curl wget nano less procps psmisc build-essential python3-pip python3-venv \
-  tar xz-utils unzip file sassc libglib2.0-dev-bin libxml2-utils
+  xfwm4 xfdesktop4 xfce4-session xfce4-settings xfconf libxfce4ui-utils thunar thunar-volman xfce4-terminal \
+  mousepad xfce4-appfinder xfce4-notifyd xfce4-taskmanager tigervnc-standalone-server \
+  websockify python3 python3-xlib dbus-x11 x11-xserver-utils x11-utils wmctrl xdotool scrot xdg-utils \
+  fonts-inter fonts-dejavu-core fonts-noto-color-emoji fonts-liberation2 fonts-crosextra-carlito fonts-crosextra-caladea \
+  librsvg2-common gtk2-engines-murrine gnome-themes-extra adwaita-icon-theme hicolor-icon-theme libgl1-mesa-dri libglib2.0-bin \
+  git curl wget nano less procps psmisc build-essential python3-pip python3-venv python3-tk \
+  tar xz-utils unzip zip file sassc libglib2.0-dev-bin libxml2-utils \
+  chromium libreoffice-writer libreoffice-calc libreoffice-impress libreoffice-gtk3
+# Paket tambahan dipasang satu per satu supaya satu yang gagal tidak menggagalkan semuanya
+for p in chromium-l10n libreoffice-style-colibre libreoffice-l10n-id galculator ristretto tumbler drawing vlc thonny gvfs; do
+  apt-get install -y --no-install-recommends "$p" || echo "GAGAL paket $p"
+done
+# VSCodium (dari rilis resminya) dan Arduino IDE
+if [ -f /tmp/codium.deb ]; then apt-get install -y --no-install-recommends /tmp/codium.deb || echo "GAGAL pasang VSCodium"; rm -f /tmp/codium.deb; fi
+if [ ! -d /opt/arduino-ide ]; then
+  echo "Arduino IDE 2 ARM64 tidak tersedia, pakai Arduino IDE dari Debian"
+  apt-get install -y --no-install-recommends arduino || echo "GAGAL pasang arduino"
+fi
 # Tema bergaya Windows 11 (Fluent, GPL) dipasang dari sumbernya
 cd /tmp
 git clone --depth 1 https://github.com/vinceliuice/Fluent-gtk-theme.git ws-gtk
@@ -44,6 +73,7 @@ ls /usr/share/icons | grep -i fluent || true
 rm -rf /tmp/ws-gtk /tmp/ws-icon
 # Bersih-bersih supaya kecil
 apt-get purge -y sassc libglib2.0-dev-bin || true
+find /usr/lib/chromium/locales -name "*.pak" ! -name "en-US.pak" ! -name "id.pak" -delete 2>/dev/null || true
 apt-get autoremove -y --purge || true
 apt-get clean
 rm -rf /var/lib/apt/lists/* /usr/share/doc/* /usr/share/man/* /usr/share/info/* /var/cache/* /var/log/*
@@ -61,7 +91,16 @@ sudo cp -a "$HERE/overlay/." "$R/"
 sudo mkdir -p "$R/usr/share/backgrounds"
 python3 "$HERE/make-wallpaper.py" /tmp/linuxtab.png
 sudo cp /tmp/linuxtab.png "$R/usr/share/backgrounds/linuxtab.png"
-sudo chmod +x "$R/usr/local/bin/start-desktop" "$R/usr/local/bin/start-x"
+sudo chmod +x "$R"/usr/local/bin/*
+# Jalankan VSCodium lewat pembungkus tanpa sandbox, juga dari menu aplikasi
+for f in "$R"/usr/share/applications/codium*.desktop; do [ -f "$f" ] && sudo sed -i 's#/usr/share/codium/codium#/usr/local/bin/codium#g' "$f"; done
+# Ikon Arduino IDE 2 ke tema hicolor; bila memakai Arduino dari Debian, sembunyikan peluncur buatan kita yang ganda
+if [ -d "$R/opt/arduino-ide" ]; then
+  ic=$(sudo find "$R/opt/arduino-ide" -maxdepth 4 -name '*.png' | grep -i -E 'arduino|icon' | head -1 || true)
+  if [ -n "$ic" ]; then sudo mkdir -p "$R/usr/share/icons/hicolor/512x512/apps"; sudo cp "$ic" "$R/usr/share/icons/hicolor/512x512/apps/arduino-ide.png"; fi
+else
+  sudo rm -f "$R/usr/local/share/applications/arduino-ide.desktop"
+fi
 # Pilih nama tema yang benar-benar terpasang
 GTK=$(ls "$R/usr/share/themes" | grep -i '^Fluent' | grep -i light | grep -vi dark | head -1); GTK=${GTK:-Adwaita}
 ICON=$(ls "$R/usr/share/icons" | grep -i '^Fluent$' | head -1); ICON=${ICON:-$(ls "$R/usr/share/icons" | grep -i '^Fluent' | grep -vi 'cursor\|dark' | head -1)}; ICON=${ICON:-Adwaita}
@@ -71,6 +110,11 @@ for f in $(sudo grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$R/root"); do
   sudo sed -i "s/@GTK@/$GTK/g; s/@ICON@/$ICON/g; s/@CURSOR@/$CUR/g" "$f"
 done
 echo "gtk=$GTK ikon=$ICON kursor=$CUR" | sudo tee "$R/etc/linuxtab-tema" >/dev/null
+# Ikon aplikasi untuk taskbar Android
+sudo python3 "$HERE/export-icons.py" "$R" "$HERE/../app/src/main/assets/apps.json" "$OUT/icons" "$ICON"
+sudo chown -R "$(id -u):$(id -g)" "$OUT/icons"
+# Catat versi aplikasi yang terpasang
+sudo chroot "$R" /bin/bash -c 'dpkg-query -W -f "\${Package} \${Version}\n" chromium codium libreoffice-writer arduino thonny vlc galculator drawing ristretto 2>/dev/null; ls /opt 2>/dev/null' | sudo tee "$R/etc/linuxtab-aplikasi" || true
 
 sudo umount "$R/sys" "$R/dev/pts" "$R/dev" "$R/proc"
 sudo rm -rf "$R"/tmp/* "$R"/run/* "$R/var/tmp"/* || true

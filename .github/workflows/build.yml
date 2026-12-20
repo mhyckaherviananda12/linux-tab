@@ -52,6 +52,11 @@ jobs:
           path: out/rootfs.tar.xz
           compression-level: 0
           retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: icons
+          path: out/icons
+          retention-days: 3
       - name: Simpan hasil uji
         if: always()
         run: |
@@ -79,6 +84,10 @@ jobs:
         with:
           name: rootfs
           path: app/src/main/assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: icons
+          path: app/src/main/assets/icons
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -91,6 +100,8 @@ jobs:
           gradle-version: 8.10.2
       - name: Ambil noVNC
         run: bash ci/fetch-novnc.sh
+      - name: Ambil proot Termux untuk Android
+        run: bash ci/fetch-termux-proot.sh
       - name: Build APK
         run: |
           ls -la app/src/main/assets
@@ -102,7 +113,7 @@ jobs:
           ls -la LinuxTab.apk
           gh release create "v1.0.${{ github.run_number }}" LinuxTab.apk \
             --title "Linux Tab 1.0.${{ github.run_number }}" \
-            --notes "APK Linux desktop bergaya macOS untuk tablet ARM64. Pasang lalu buka Linux Tab." --latest
+            --notes "Linux desktop bergaya Windows 11 untuk tablet ARM64, berisi Chromium, VSCodium, Arduino IDE, LibreOffice, dan lainnya. Pasang lalu buka Linux Tab." --latest
       - name: Simpan log bila gagal
         if: failure()
         run: |

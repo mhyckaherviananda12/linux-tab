@@ -4,3 +4,4 @@ app/src/main/assets/novnc/
 build/
 .gradle/
 *.log
+app/src/main/assets/icons/

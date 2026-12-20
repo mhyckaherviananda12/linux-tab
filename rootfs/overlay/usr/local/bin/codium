@@ -1,0 +1,3 @@
+#!/bin/bash
+# VSCodium di proot perlu sandbox Electron dimatikan
+exec /usr/share/codium/bin/codium --no-sandbox --disable-gpu --password-store=basic "$@"

@@ -385,6 +385,8 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public String log() { return LinuxRuntime.get(MainActivity.this).logTail(); }
 
+        @JavascriptInterface public String windows() { return LinuxRuntime.get(MainActivity.this).windowsJson(); }
+
         @JavascriptInterface public void start(int w, int h, int dpi) {
             ui.post(() -> {
                 askStorage();

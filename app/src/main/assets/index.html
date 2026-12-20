@@ -12,20 +12,20 @@
 <div id="desk"></div>
 
 <div id="start" class="mica hidden">
-  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Cari aplikasi, pengaturan, dan dokumen</span></div>
-  <div class="sec"><b>Disematkan</b><button class="all" data-cmd="xfce4-appfinder">Semua aplikasi ›</button></div>
-  <div class="grid">
-    <button class="tile" data-cmd="thunar"><span class="ic ic-folder"></span>Berkas</button>
-    <button class="tile" data-cmd="xfce4-terminal"><span class="ic ic-term"></span>Terminal</button>
-    <button class="tile" data-cmd="firefox-esr"><span class="ic ic-web"></span>Peramban</button>
-    <button class="tile" data-cmd="mousepad"><span class="ic ic-note"></span>Catatan</button>
-    <button class="tile" data-cmd="xfce4-settings-manager"><span class="ic ic-set"></span>Pengaturan</button>
-    <button class="tile" data-cmd="xfce4-appfinder"><span class="ic ic-apps"></span>Aplikasi</button>
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="sq" type="search" placeholder="Cari aplikasi, atau ketik perintah Linux" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <div id="vPinned" class="view">
+    <div class="sec"><b>Disematkan</b><button class="all" id="bAll">Semua aplikasi<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+    <div class="grid" id="grid"></div>
+    <div class="sec"><b>Rekomendasi</b></div>
+    <div class="rec" id="rec"></div>
   </div>
-  <div class="sec"><b>Rekomendasi</b></div>
-  <div class="rec">
-    <button data-cmd="thunar /root"><span class="ic ic-folder sm"></span><div><u>Folder pribadi</u><i>Beranda</i></div></button>
-    <button data-cmd="thunar /sdcard"><span class="ic ic-folder sm"></span><div><u>Penyimpanan tablet</u><i>Berkas Android</i></div></button>
+  <div id="vAll" class="view hidden">
+    <div class="sec"><b>Semua aplikasi</b><button class="all" id="bBack"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Kembali</button></div>
+    <div class="list" id="alist"></div>
+  </div>
+  <div id="vSearch" class="view hidden">
+    <div class="sec"><b id="sTitle">Hasil terbaik</b></div>
+    <div class="list" id="slist"></div>
   </div>
   <div class="foot">
     <div class="user"><span class="av">M</span>Mhycka</div>
@@ -40,15 +40,13 @@
   <button data-a="reset" class="danger">Hapus dan pasang ulang Linux</button>
 </div>
 
+<div id="jump" class="mica hidden"></div>
+
 <div id="taskbar" class="mica">
   <div class="mid">
     <button id="bStart" class="tb" aria-label="Mulai"><span class="ic ic-start"></span></button>
-    <button id="bSearch" class="tb wide" data-cmd="xfce4-appfinder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Cari</span></button>
-    <button class="tb" data-cmd="thunar" aria-label="Berkas"><span class="ic ic-folder"></span></button>
-    <button class="tb" data-cmd="xfce4-terminal" aria-label="Terminal"><span class="ic ic-term"></span></button>
-    <button class="tb" data-cmd="firefox-esr" aria-label="Peramban"><span class="ic ic-web"></span></button>
-    <button class="tb" data-cmd="mousepad" aria-label="Catatan"><span class="ic ic-note"></span></button>
-    <button class="tb" data-cmd="xfce4-settings-manager" aria-label="Pengaturan"><span class="ic ic-set"></span></button>
+    <button id="bSearch" class="tb wide"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Cari</span></button>
+    <div id="tbApps"></div>
   </div>
   <div class="tray">
     <button id="mKbd" class="tt" aria-label="Papan ketik"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></button>

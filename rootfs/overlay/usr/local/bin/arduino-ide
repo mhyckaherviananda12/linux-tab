@@ -1,0 +1,5 @@
+#!/bin/bash
+if [ -x /opt/arduino-ide/arduino-ide ]; then
+  exec /opt/arduino-ide/arduino-ide --no-sandbox --disable-gpu "$@"
+fi
+exec /usr/bin/arduino "$@"

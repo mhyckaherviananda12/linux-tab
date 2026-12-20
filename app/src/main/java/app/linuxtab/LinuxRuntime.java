@@ -40,7 +40,7 @@ public final class LinuxRuntime {
     private static final int WS_PORT = 6080;
 
     private final Context ctx;
-    private final File base, rootfs, proot, runDir, shmDir, ptmp, logFile;
+    private final File base, rootfs, proot, loader, libDir, runDir, shmDir, ptmp, logFile;
 
     private volatile String state = "idle"; // idle, extracting, starting, running, error
     private volatile int progress = 0;
@@ -54,14 +54,30 @@ public final class LinuxRuntime {
         base = c.getFilesDir();
         rootfs = new File(base, "rootfs");
         proot = new File(base, "proot");
+        loader = new File(base, "proot-loader");
+        libDir = new File(base, "lib");
         runDir = new File(base, "run");
         shmDir = new File(base, "shm");
         ptmp = new File(base, "ptmp");
         logFile = new File(base, "desktop.log");
     }
 
+    /** Rootfs dianggap terpasang bila penandanya cocok dengan ukuran rootfs di APK, jadi APK baru memasang Linux versi barunya. */
     public boolean installed() {
-        return new File(rootfs, ".installed").exists();
+        try {
+            String have = new String(Files.readAllBytes(new File(rootfs, ".installed").toPath()), "UTF-8").trim();
+            return have.equals(rootfsStamp());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private String rootfsStamp() {
+        try (AssetFileDescriptor a = ctx.getAssets().openFd("rootfs.tar.xz")) {
+            return String.valueOf(a.getLength());
+        } catch (Exception e) {
+            return "?";
+        }
     }
 
     public String statusJson() {
@@ -74,6 +90,15 @@ public final class LinuxRuntime {
             return o.toString();
         } catch (Exception e) {
             return "{}";
+        }
+    }
+
+    public String windowsJson() {
+        if (!"running".equals(state)) return "{\"w\":[]}";
+        try {
+            return new String(Files.readAllBytes(new File(runDir, "windows.json").toPath()), "UTF-8");
+        } catch (Exception e) {
+            return "{\"w\":[]}";
         }
     }
 
@@ -92,9 +117,11 @@ public final class LinuxRuntime {
         if ("running".equals(state) && proc != null && proc.isAlive()) return;
         worker = new Thread(() -> {
             try {
+                installRuntime();
                 if (!installed()) install();
                 boot(w, h, dpi);
             } catch (Throwable t) {
+                logLine("== gagal: " + t);
                 state = "error";
                 message = String.valueOf(t.getMessage() != null ? t.getMessage() : t);
             }
@@ -144,18 +171,41 @@ public final class LinuxRuntime {
         @Override public int read(byte[] b, int o, int l) throws IOException { int r = super.read(b, o, l); if (r > 0) count += r; return r; }
     }
 
-    private void install() throws Exception {
-        state = "extracting";
-        progress = 0;
-        message = "Menyiapkan Linux (hanya sekali)";
+    /** Menyalin proot (versi Termux untuk Android) beserta loader dan pustakanya. Dilakukan setiap mulai supaya ikut diperbarui. */
+    private void installRuntime() throws IOException {
+        libDir.mkdirs();
+        copyAsset("proot", proot);
+        if (hasAsset("proot-loader")) copyAsset("proot-loader", loader);
+        for (String lib : new String[]{"libtalloc.so.2"}) {
+            if (hasAsset(lib)) copyAsset(lib, new File(libDir, lib));
+        }
+    }
 
-        try (InputStream in = ctx.getAssets().open("proot"); FileOutputStream out = new FileOutputStream(proot)) {
+    private boolean hasAsset(String name) {
+        try (InputStream in = ctx.getAssets().open(name)) { return true; } catch (IOException e) { return false; }
+    }
+
+    private void copyAsset(String name, File dst) throws IOException {
+        File tmp = new File(dst.getPath() + ".new");
+        try (InputStream in = ctx.getAssets().open(name); FileOutputStream out = new FileOutputStream(tmp)) {
             byte[] buf = new byte[1 << 16];
             int n;
             while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
         }
-        proot.setExecutable(true, false);
-        proot.setReadable(true, false);
+        if (!tmp.renameTo(dst)) { dst.delete(); if (!tmp.renameTo(dst)) throw new IOException("Gagal menyalin " + name); }
+        try { Os.chmod(dst.getPath(), 0755); } catch (Exception e) { dst.setExecutable(true, false); dst.setReadable(true, false); }
+    }
+
+    private void logLine(String line) {
+        try (FileOutputStream o = new FileOutputStream(logFile, true)) {
+            o.write((line + "\n").getBytes("UTF-8"));
+        } catch (IOException ignored) { }
+    }
+
+    private void install() throws Exception {
+        state = "extracting";
+        progress = 0;
+        message = "Menyiapkan Linux (hanya sekali)";
 
         File tmpRoot = new File(base, "rootfs.tmp");
         deleteRecursive(tmpRoot);
@@ -213,7 +263,9 @@ public final class LinuxRuntime {
         for (String d : new String[]{"tmp", "run", "dev/shm", "proc", "sys", "sdcard", "root"}) new File(tmpRoot, d).mkdirs();
         Os.chmod(new File(tmpRoot, "tmp").getPath(), 01777);
         if (!tmpRoot.renameTo(rootfs)) throw new IOException("Gagal memindahkan rootfs");
-        new FileOutputStream(new File(rootfs, ".installed")).close();
+        try (FileOutputStream o = new FileOutputStream(new File(rootfs, ".installed"))) {
+            o.write(rootfsStamp().getBytes("UTF-8"));
+        }
         progress = 100;
     }
 
@@ -246,10 +298,28 @@ public final class LinuxRuntime {
         shmDir.mkdirs();
         ptmp.mkdirs();
         new File(runDir, "cmd.fifo").delete();
+        new File(runDir, "windows.json").delete();
         logFile.delete();
+        logLine("Linux Tab, Android " + android.os.Build.VERSION.RELEASE + " (SDK " + android.os.Build.VERSION.SDK_INT + "), " + android.os.Build.MODEL + ", ABI " + android.os.Build.SUPPORTED_ABIS[0]);
+        logLine("proot " + proot.length() + " byte, loader " + (loader.exists() ? loader.length() + " byte" : "tidak ada") + ", talloc " + new File(libDir, "libtalloc.so.2").exists());
+        try {
+            List<String> v = new ArrayList<>();
+            v.add(proot.getPath()); v.add("--version");
+            ProcessBuilder vb = new ProcessBuilder(v);
+            env(vb, false);
+            vb.redirectErrorStream(true);
+            vb.redirectOutput(ProcessBuilder.Redirect.appendTo(logFile));
+            Process vp = vb.start();
+            boolean done = vp.waitFor(15, java.util.concurrent.TimeUnit.SECONDS);
+            logLine("== proot --version selesai=" + done + " kode=" + (done ? vp.exitValue() : -1));
+            if (!done) vp.destroyForcibly();
+        } catch (Exception e) {
+            logLine("== proot --version gagal: " + e);
+        }
 
         for (int attempt = 1; attempt <= 2; attempt++) {
             long t0 = System.currentTimeMillis();
+            logLine("== percobaan " + attempt + (attempt == 2 ? " tanpa seccomp" : ""));
             Process xp = launch(w, h, dpi, attempt == 2, "/usr/local/bin/start-x", true);
             xproc = xp;
             Thread.sleep(1500);
@@ -273,6 +343,8 @@ public final class LinuxRuntime {
                 }, "linux-watch").start();
                 return;
             }
+            logLine("== desktop " + (p.isAlive() ? "masih jalan tapi port 6080 tidak terbuka" : "berhenti, kode " + p.exitValue())
+                    + "; server X " + (xp.isAlive() ? "jalan" : "berhenti, kode " + xp.exitValue()));
             p.destroy();
             xp.destroy();
             if (attempt == 1 && System.currentTimeMillis() - t0 < 60000) {
@@ -310,12 +382,20 @@ public final class LinuxRuntime {
         c.add(script);
 
         ProcessBuilder pb = new ProcessBuilder(c);
-        pb.environment().put("PROOT_TMP_DIR", ptmp.getPath());
-        pb.environment().put("TMPDIR", ptmp.getPath());
-        if (noSeccomp) pb.environment().put("PROOT_NO_SECCOMP", "1");
+        env(pb, noSeccomp);
         pb.redirectErrorStream(true);
         pb.redirectOutput(ProcessBuilder.Redirect.appendTo(logFile));
         return pb.start();
+    }
+
+    private void env(ProcessBuilder pb, boolean noSeccomp) {
+        java.util.Map<String, String> e = pb.environment();
+        e.put("PROOT_TMP_DIR", ptmp.getPath());
+        e.put("TMPDIR", ptmp.getPath());
+        if (loader.exists()) e.put("PROOT_LOADER", loader.getPath());
+        if (libDir.exists()) e.put("LD_LIBRARY_PATH", libDir.getPath());
+        e.remove("LD_PRELOAD");
+        if (noSeccomp) e.put("PROOT_NO_SECCOMP", "1");
     }
 
     private boolean portOpen() {

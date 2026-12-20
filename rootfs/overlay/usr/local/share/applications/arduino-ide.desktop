@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Arduino IDE
+Comment=Tulis dan kompilasi program Arduino
+Exec=/usr/local/bin/arduino-ide %F
+Icon=arduino-ide
+Categories=Development;IDE;Electronics;
+Terminal=false

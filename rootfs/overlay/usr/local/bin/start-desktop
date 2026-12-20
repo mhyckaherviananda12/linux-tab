@@ -4,7 +4,8 @@ export HOME=/root LANG=C.UTF-8
 export DISPLAY=:1
 export XDG_RUNTIME_DIR=/tmp/runtime-root
 export XDG_SESSION_TYPE=x11 XDG_CURRENT_DESKTOP=XFCE
-export GDK_BACKEND=x11 NO_AT_BRIDGE=1 LIBGL_ALWAYS_SOFTWARE=1
+export GDK_BACKEND=x11 NO_AT_BRIDGE=1 LIBGL_ALWAYS_SOFTWARE=1 SAL_USE_VCLPLUGIN=gtk3
+export ELECTRON_DISABLE_SANDBOX=1 ELECTRON_DISABLE_GPU=1
 export MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_SANDBOX=1 MOZ_DISABLE_SOCKET_PROCESS_SANDBOX=1 MOZ_FAKE_NO_SANDBOX=1
 GEOM=${GEOM:-1600x1000}
 DPI=${DPI:-120}
@@ -29,6 +30,7 @@ xfwm4 --compositor=on &
 sleep 1
 xfdesktop &
 thunar --daemon &
+/usr/local/bin/winlist > /tmp/winlist.log 2>&1 &
 
 # Perintah dari aplikasi Android masuk lewat FIFO ini
 FIFO=/run/linuxtab/cmd.fifo
@@ -36,7 +38,7 @@ rm -f "$FIFO"; mkfifo "$FIFO"; chmod 666 "$FIFO"
 (
   while true; do
     if read -r line < "$FIFO"; then
-      [ -n "$line" ] && ( setsid bash -c "$line" >/tmp/cmd.log 2>&1 & )
+      [ -n "$line" ] && { echo "== $(date +%T) $line" >> /tmp/cmd.log; ( setsid bash -c "$line" >>/tmp/cmd.log 2>&1 & ) ; }
     fi
   done
 ) &

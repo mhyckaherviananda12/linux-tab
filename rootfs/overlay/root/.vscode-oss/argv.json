@@ -1,0 +1,5 @@
+{
+  "disable-hardware-acceleration": true,
+  "password-store": "basic",
+  "enable-crash-reporter": false
+}

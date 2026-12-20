@@ -1,0 +1,2 @@
+# Linux Tab berjalan di proot tanpa namespace kernel, jadi sandbox Chromium dimatikan
+export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --no-sandbox --test-type --disable-gpu --disable-dev-shm-usage --password-store=basic --no-first-run --no-default-browser-check"

@@ -12,7 +12,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 /* Ikon berwarna gaya Fluent, gambar sendiri */
 .ic { display: inline-block; width: 26px; height: 26px; background-repeat: no-repeat; background-position: center; background-size: contain; flex: none; }
 .ic.sm { width: 28px; height: 28px; }
-.ic-start { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='8.2' height='8.2' rx='1.6' fill='%230078d4'/%3E%3Crect x='12.8' y='3' width='8.2' height='8.2' rx='1.6' fill='%2350a0ec'/%3E%3Crect x='3' y='12.8' width='8.2' height='8.2' rx='1.6' fill='%2350a0ec'/%3E%3Crect x='12.8' y='12.8' width='8.2' height='8.2' rx='1.6' fill='%230078d4'/%3E%3C/svg%3E"); }
+.ic-start { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2340a6ff'/%3E%3Cstop offset='1' stop-color='%230058c8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5' fill='url(%23g)'/%3E%3Cpath d='M8.6 7.4v7.4a1.8 1.8 0 0 0 1.8 1.8h5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='15.6' cy='8.6' r='1.6' fill='%23bfe3ff'/%3E%3C/svg%3E"); }
 .ic-folder { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 6.5a2 2 0 0 1 2-2h4.6l2 2.2h8.4a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z' fill='%23f0b429'/%3E%3Cpath d='M2.5 10h19v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z' fill='%23ffd666'/%3E%3C/svg%3E"); }
 .ic-term { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='3.5' width='19' height='17' rx='3' fill='%232b2b30'/%3E%3Cpath d='m7 9.5 3 2.5-3 2.5' stroke='%2360cdff' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 15h4.5' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .ic-web { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='%230a84d6'/%3E%3Cpath d='M12 2.5c3.2 2.6 3.2 16.4 0 19M12 2.5c-3.2 2.6-3.2 16.4 0 19M2.5 12h19' stroke='%23c8f0e4' stroke-width='1.4' fill='none'/%3E%3Cpath d='M4.5 7.5c4 1.6 11 1.6 15 0M4.5 16.5c4-1.6 11-1.6 15 0' stroke='%2347d7a8' stroke-width='1.4' fill='none'/%3E%3C/svg%3E"); }
@@ -32,14 +32,19 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .tt svg { width: 17px; height: 17px; }
 .clk { flex-direction: column; justify-content: center; gap: 0; text-align: right; font-size: 12px; line-height: 1.25; }
 
-#start { position: fixed; z-index: 45; left: 50%; bottom: 60px; transform: translateX(-50%); width: min(640px, 94vw); height: min(600px, calc(100vh - 80px)); background: rgba(243,243,243,.995); border-radius: 8px; border: 1px solid rgba(0,0,0,.1); box-shadow: 0 8px 32px rgba(0,0,0,.28); display: flex; flex-direction: column; padding: 26px 30px 0; }
-#start .search { height: 40px; border-radius: 20px; background: rgba(255,255,255,.85); border: 1px solid rgba(0,0,0,.08); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #5a5a5a; margin-bottom: 26px; }
+#start { position: fixed; z-index: 45; left: 50%; bottom: 58px; transform: translateX(-50%); width: min(660px, 94vw); height: min(690px, calc(100vh - 72px)); background: rgba(243,243,243,.995); border-radius: 8px; border: 1px solid rgba(0,0,0,.1); box-shadow: 0 8px 32px rgba(0,0,0,.28); display: flex; flex-direction: column; padding: 26px 30px 0; }
+#start .search { height: 40px; border-radius: 20px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-bottom: 2px solid var(--acc); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #5a5a5a; margin-bottom: 24px; flex: none; }
+#sq { all: unset; flex: 1; font-size: 13.5px; color: #1a1a1a; user-select: text; -webkit-user-select: text; }
+#sq::placeholder { color: #6b6b6b; }
+#start .view { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0 -14px; padding: 0 14px; touch-action: pan-y; }
 #start .sec { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 14px; }
 #start .sec b { font-weight: 600; font-size: 14px; }
-#start .all { all: unset; background: rgba(255,255,255,.75); border: 1px solid rgba(0,0,0,.06); border-radius: 5px; padding: 4px 10px; font-size: 12px; }
-#start .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 26px; }
-.tile { all: unset; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 4px 10px; border-radius: 6px; font-size: 12px; text-align: center; }
-.tile .ic { width: 34px; height: 34px; }
+#start .all { all: unset; background: #fbfbfb; border: 1px solid rgba(0,0,0,.07); border-radius: 5px; padding: 3px 8px 3px 10px; font-size: 12px; display: flex; align-items: center; gap: 4px; }
+#start .all svg { width: 14px; height: 14px; }
+#start .all:active { background: #f0f0f0; }
+#start .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px 6px; margin-bottom: 22px; }
+.tile { all: unset; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 2px 10px; border-radius: 6px; font-size: 12px; text-align: center; line-height: 1.25; overflow: hidden; }
+.tile .ic, .tile .ai { width: 34px; height: 34px; }
 .tile:active, .rec button:active { background: rgba(255,255,255,.7); }
 #start .rec { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .rec button { all: unset; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 6px; }
@@ -75,3 +80,34 @@ h1 { margin: 12px 0 4px; font-size: 20px; font-weight: 600; }
 .row button:active { opacity: .8; }
 
 #kbd { position: fixed; z-index: -1; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; }
+
+/* Ikon aplikasi asli dari Linux (tema Fluent dan paket aplikasinya) */
+.ai { width: 24px; height: 24px; object-fit: contain; flex: none; pointer-events: none; -webkit-user-drag: none; }
+.rec .ai, .rec .ic, .list .ai, .list .ic { width: 28px; height: 28px; }
+
+/* Tombol aplikasi di taskbar dengan penanda jendela terbuka gaya Windows 11 */
+#tbApps { display: flex; align-items: center; gap: 4px; }
+.tb.app { position: relative; width: 44px; padding: 0; }
+.tb.app .ai, .tb.app .ic { width: 24px; height: 24px; }
+.tb.app::after { content: ""; position: absolute; bottom: 2px; left: 50%; width: 0; height: 3px; border-radius: 2px; background: #8a8a8a; transform: translateX(-50%); transition: width .18s, background .18s; }
+.tb.app.run::after { width: 6px; }
+.tb.app.act { background: rgba(255,255,255,.62); box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
+.tb.app.act::after { width: 16px; background: var(--acc); }
+.tb.app.pop { animation: pop .35s ease; }
+@keyframes pop { 0% { transform: translateY(0); } 40% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
+
+/* Daftar di Start (semua aplikasi, hasil pencarian) */
+.list { display: flex; flex-direction: column; gap: 2px; padding-bottom: 14px; }
+.list button { all: unset; display: flex; align-items: center; gap: 14px; padding: 8px 12px; border-radius: 6px; font-size: 13.5px; }
+.list button i { font-style: normal; font-size: 12px; color: #666; display: block; }
+.list button.first { background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+.list button:active { background: rgba(255,255,255,.9); }
+.list .letter { font-size: 13px; font-weight: 600; color: var(--acc); padding: 10px 12px 4px; }
+.list .cmdic { width: 28px; height: 28px; border-radius: 6px; background: #2b2b30; color: #60cdff; display: flex; align-items: center; justify-content: center; font: 600 14px ui-monospace, monospace; }
+
+/* Daftar jendela saat ikon taskbar ditekan lama */
+#jump { position: fixed; z-index: 50; bottom: 58px; min-width: 260px; max-width: 360px; border-radius: 8px; border: 1px solid rgba(0,0,0,.1); box-shadow: 0 8px 28px rgba(0,0,0,.28); padding: 4px; display: flex; flex-direction: column; background: rgba(243,243,243,.98); }
+#jump .h { display: flex; align-items: center; gap: 10px; padding: 10px 12px 6px; font-weight: 600; }
+#jump button { all: unset; padding: 10px 12px; border-radius: 5px; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 10px; }
+#jump button:active { background: rgba(0,0,0,.07); }
+#jump hr { border: 0; border-top: 1px solid rgba(0,0,0,.08); margin: 4px 6px; }

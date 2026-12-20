@@ -1,0 +1,23 @@
+{
+  "apps": [
+    { "id": "chromium", "name": "Chromium", "cmd": "chromium", "cls": "chromium", "icons": ["chromium", "chromium-browser", "web-browser"], "taskbar": true, "start": true, "test": "chromium" },
+    { "id": "codium", "name": "VSCodium", "cmd": "codium --new-window", "cls": "vscodium|codium", "icons": ["vscodium", "codium", "com.vscodium.codium", "visual-studio-code"], "taskbar": true, "start": true, "test": "codium" },
+    { "id": "arduino", "name": "Arduino IDE", "cmd": "arduino-ide", "cls": "arduino|processing-app", "icons": ["arduino-ide", "arduino", "cc.arduino.IDE2"], "taskbar": true, "start": true, "test": "arduino" },
+    { "id": "writer", "name": "Writer", "cmd": "libreoffice --writer", "cls": "libreoffice-writer|soffice", "icons": ["libreoffice-writer", "libreoffice-main"], "taskbar": true, "start": true, "test": "writer" },
+    { "id": "calc", "name": "Calc", "cmd": "libreoffice --calc", "cls": "libreoffice-calc", "icons": ["libreoffice-calc"], "start": true, "test": "calc" },
+    { "id": "impress", "name": "Impress", "cmd": "libreoffice --impress", "cls": "libreoffice-impress", "icons": ["libreoffice-impress"], "start": true, "test": "impress" },
+    { "id": "files", "name": "Berkas", "cmd": "thunar", "cls": "thunar", "icons": ["system-file-manager", "org.xfce.thunar", "thunar", "folder"], "taskbar": true, "start": true, "test": "files" },
+    { "id": "terminal", "name": "Terminal", "cmd": "xfce4-terminal", "cls": "xfce4-terminal", "icons": ["utilities-terminal", "org.xfce.terminal", "terminal"], "taskbar": true, "start": true, "test": "terminal" },
+    { "id": "notepad", "name": "Catatan", "cmd": "mousepad", "cls": "mousepad", "icons": ["accessories-text-editor", "org.xfce.mousepad", "mousepad", "text-editor"], "start": true, "test": "notepad" },
+    { "id": "calculator", "name": "Kalkulator", "cmd": "galculator", "cls": "galculator", "icons": ["accessories-calculator", "galculator", "calc"], "start": true, "test": "calculator" },
+    { "id": "paint", "name": "Gambar", "cmd": "drawing", "cls": "drawing", "icons": ["com.github.maoschanz.drawing", "drawing", "applications-graphics"], "start": true, "test": "paint" },
+    { "id": "photos", "name": "Foto", "cmd": "ristretto", "cls": "ristretto", "icons": ["org.xfce.ristretto", "ristretto", "image-viewer", "multimedia-photo-viewer"], "start": true, "test": "photos" },
+    { "id": "vlc", "name": "VLC", "cmd": "vlc", "cls": "vlc", "icons": ["vlc"], "start": true, "test": "vlc" },
+    { "id": "thonny", "name": "Thonny Python", "cmd": "thonny", "cls": "thonny|tk", "icons": ["org.thonny.Thonny", "thonny", "python"], "start": true, "test": "thonny" },
+    { "id": "taskmgr", "name": "Pengelola Tugas", "cmd": "xfce4-taskmanager", "cls": "xfce4-taskmanager", "icons": ["org.xfce.taskmanager", "utilities-system-monitor", "system-monitor"], "start": true, "test": "taskmgr" },
+    { "id": "settings", "name": "Pengaturan", "cmd": "xfce4-settings-manager", "cls": "xfce4-settings-manager", "icons": ["preferences-system", "org.xfce.settings.manager", "preferences-desktop", "systemsettings"], "start": true, "test": "settings" },
+    { "id": "allapps", "name": "Program Linux lain", "cmd": "xfce4-appfinder", "cls": "xfce4-appfinder", "icons": ["applications-other", "org.xfce.appfinder", "system-search"] },
+    { "id": "sdcard", "name": "Penyimpanan tablet", "cmd": "thunar /sdcard", "cls": "thunar", "icons": ["drive-removable-media", "drive-harddisk", "folder"] },
+    { "id": "home", "name": "Folder pribadi", "cmd": "thunar /root", "cls": "thunar", "icons": ["user-home", "folder-home", "folder"] }
+  ]
+}

@@ -34,14 +34,62 @@ done
 sleep 8
 snap() { P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o "/run/linuxtab/$1.png"; cp "$W/run/$1.png" "$SH/" 2>/dev/null && lulus "tangkapan $1" || gagal "tangkapan $1"; }
 snap 1-desktop
-for app in "xfce4-terminal" "thunar" ; do
-  echo "$app" > "$W/run/cmd.fifo"; sleep 10
-done
-snap 2-aplikasi
-P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_FAKE_NO_SANDBOX=1 \
-  timeout 90 firefox-esr --headless --screenshot /run/linuxtab/ff.png about:blank > "$SH/firefox.log" 2>&1
-[ -f "$W/run/ff.png" ] && lulus "Firefox jalan" || gagal "Firefox tidak jalan"
-P /usr/bin/env -i PATH=/usr/bin:/bin python3 --version >> "$HASIL" 2>&1
+PE() { P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin "$@"; }
+WJ="$W/run/windows.json"
+[ -f "$WJ" ] && python3 -c "import json;json.load(open('$WJ'))" && lulus "daftar jendela (winlist) berjalan" || gagal "daftar jendela (winlist) tidak ada"
+semua() { python3 -c "import json;print(','.join(w['id'] for w in json.load(open('$WJ')).get('w',[])))" 2>/dev/null; }
+python3 -c "
+import json
+for a in json.load(open('$PWD/app/src/main/assets/apps.json'))['apps']:
+    if a.get('test'): print(a['id']+'|'+a['cmd']+'|'+a['cls'])
+" > "$W/apps.txt"
+while IFS='|' read -r -u 3 id cmd cls; do
+  before=$(semua)
+  t0=$(date +%s); wid=""
+  echo "$cmd" > "$W/run/cmd.fifo"
+  for i in $(seq 1 90); do
+    wid=$(python3 - "$WJ" "$cls" "$before" <<'PY'
+import json, re, sys
+try: d = json.load(open(sys.argv[1]))
+except Exception: sys.exit(1)
+old = set(sys.argv[3].split(','))
+for w in d.get('w', []):
+    if re.search(sys.argv[2], w['cls'], re.I) and w['id'] not in old:
+        print(w['id']); break
+PY
+)
+    [ -n "$wid" ] && break
+    sleep 1
+  done
+  dt=$(( $(date +%s) - t0 ))
+  if [ -n "$wid" ]; then
+    sleep 6
+    snap "app-$id"
+    lulus "aplikasi $id terbuka dalam $dt detik"
+  else
+    snap "app-$id-gagal"
+    gagal "aplikasi $id tidak memunculkan jendela dalam $dt detik"
+  fi
+  # Tutup semua jendela baru supaya uji berikutnya bersih
+  for w in $(python3 -c "import json;o=set('$before'.split(','));print(' '.join(w['id'] for w in json.load(open('$WJ')).get('w',[]) if w['id'] not in o))" 2>/dev/null); do
+    PE wmctrl -ic "$w" 2>/dev/null
+  done
+  sleep 4
+done 3< "$W/apps.txt"
+cp "$WJ" "$SH/windows.json" 2>/dev/null
+
+# Uji fungsi
+PE bash -c 'pkill -f soffice; cd /tmp && printf "Halo dari Linux Tab\n" > uji.txt && timeout 120 soffice --headless --convert-to docx uji.txt && timeout 120 soffice --headless --convert-to pdf uji.docx && ls -la uji.docx uji.pdf' > "$SH/office.log" 2>&1
+[ -f "$W/rootfs/tmp/uji.pdf" ] && lulus "LibreOffice membuat docx dan pdf" || gagal "LibreOffice gagal mengonversi"
+PE bash -c 'printf "<h1 style=\"font-family:Inter\">Chromium jalan</h1>" > /tmp/uji.html; timeout 90 chromium --headless --no-sandbox --disable-gpu --screenshot=/run/linuxtab/chromium-headless.png --window-size=1000,600 file:///tmp/uji.html' > "$SH/chromium.log" 2>&1
+[ -f "$W/run/chromium-headless.png" ] && lulus "Chromium merender halaman" || gagal "Chromium gagal merender"
+PE timeout 60 codium --version > "$SH/codium.log" 2>&1 && lulus "VSCodium $(head -1 "$SH/codium.log")" || gagal "VSCodium --version gagal"
+PE bash -c 'CLI=$(ls /opt/arduino-ide/resources/app/lib/backend/resources/arduino-cli 2>/dev/null || command -v arduino-cli); echo "CLI=$CLI"; [ -n "$CLI" ] || exit 2
+  "$CLI" version && "$CLI" core update-index && "$CLI" core install arduino:avr && "$CLI" sketch new /tmp/Kedip &&
+  "$CLI" compile -b arduino:avr:uno /tmp/Kedip' > "$SH/arduino.log" 2>&1 && lulus "Arduino mengompilasi sketsa untuk Uno" || gagal "Arduino gagal mengompilasi (lihat arduino.log)"
+PE python3 -c "import tkinter, sys; print('python', sys.version.split()[0])" >> "$HASIL" 2>&1 && lulus "Python dan tkinter tersedia" || gagal "Python atau tkinter bermasalah"
+cp "$W/rootfs/tmp/cmd.log" "$W/rootfs/tmp/winlist.log" "$W/rootfs/etc/linuxtab-aplikasi" "$SH/" 2>/dev/null
+cp -r "$PWD/out/icons" "$SH/icons" 2>/dev/null
 P /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons > "$SH/tema.txt" 2>&1
 grep -qi fluent "$SH/tema.txt" && lulus "tema Fluent terpasang" || gagal "tema Fluent tidak ada"
 cp "$W/rootfs/etc/linuxtab-tema" "$SH/"; cp "$W/rootfs/tmp/dbus.log" "$SH/" 2>/dev/null 2>/dev/null

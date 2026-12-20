@@ -1,0 +1,9 @@
+{
+  "window.titleBarStyle": "custom",
+  "workbench.startupEditor": "none",
+  "telemetry.telemetryLevel": "off",
+  "update.mode": "none",
+  "workbench.colorTheme": "Default Light Modern",
+  "editor.fontSize": 14,
+  "security.workspace.trust.enabled": false
+}
