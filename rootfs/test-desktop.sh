@@ -29,19 +29,32 @@ python3 "$PWD/ci/fake-print.py" "$SH" > "$SH/cetak.err" 2>&1 &
 FAKEPRINT=$!
 python3 "$PWD/ci/web-uji.py" "$SH/webcam-chromium.log" > "$SH/web-uji.err" 2>&1 &
 WEBUJI=$!
-P0 /usr/bin/env -i HOME=/root GEOM=1600x1000 DPI=120 PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/start-x > "$SH/x.log" 2>&1 &
-sleep 3
+# proot uji di server CI kadang gagal memuat pustaka ("cannot stat shared object"). Server X dan desktop
+# dicoba ulang sampai tiga kali bila belum menyala, karena kegagalan itu bukan dari MhyOs.
+for coba in 1 2 3; do
+  P0 /usr/bin/env -i HOME=/root GEOM=1600x1000 DPI=120 PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/start-x >> "$SH/x.log" 2>&1 &
+  XPID=$!
+  XUP=0
+  for i in $(seq 1 20); do [ -S "$W/rootfs/tmp/.X11-unix/X1" ] && { XUP=1; break; }; sleep 1; done
+  [ $XUP = 1 ] && break
+  echo "== server X belum menyala, coba lagi ($coba)" >> "$SH/x.log"; kill $XPID 2>/dev/null; sleep 2
+done
+sleep 2
 { echo "== root palsu"; P0 /usr/bin/env -i PATH=/usr/bin:/bin xset -display :1 q 2>&1 | head -3
   echo "== uid asli"; P /usr/bin/env -i PATH=/usr/bin:/bin bash -c 'id; ls -la /tmp/.X11-unix; xset -display :1 q 2>&1 | head -3'
   ps aux | grep -i -E "xtigervnc|start-x" | grep -v grep; } > "$SH/xdebug.txt" 2>&1
-P /usr/bin/env -i HOME=/root LANG=C.UTF-8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
-  GEOM=1600x1000 DPI=120 /usr/local/bin/start-desktop > "$SH/desktop.log" 2>&1 &
-PID=$!
 UP=0
-for i in $(seq 1 120); do
-  if (exec 3<>/dev/tcp/127.0.0.1/6080) 2>/dev/null; then UP=1; break; fi
-  kill -0 $PID 2>/dev/null || break
-  sleep 2
+for coba in 1 2 3; do
+  P /usr/bin/env -i HOME=/root LANG=C.UTF-8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    GEOM=1600x1000 DPI=120 /usr/local/bin/start-desktop >> "$SH/desktop.log" 2>&1 &
+  PID=$!
+  for i in $(seq 1 60); do
+    if (exec 3<>/dev/tcp/127.0.0.1/6080) 2>/dev/null; then UP=1; break; fi
+    kill -0 $PID 2>/dev/null || break
+    sleep 2
+  done
+  [ $UP = 1 ] && break
+  echo "== desktop belum menyala, coba lagi ($coba)" >> "$SH/desktop.log"; kill $PID 2>/dev/null; sleep 3
 done
 [ $UP = 1 ] && lulus "port WebSocket 6080 terbuka" || gagal "port WebSocket 6080 tidak terbuka"
 sleep 8

@@ -52,6 +52,7 @@ struct cam {
     pthread_t th; pthread_mutex_t mu; pthread_cond_t cv;
 };
 static struct cam *cams[MAXFD];
+static volatile int ncams;  // jumlah kamera terbuka, supaya munmap biasa tidak perlu memeriksa daftar
 static pthread_mutex_t gmu = PTHREAD_MUTEX_INITIALIZER;
 
 #define REAL(name, ret, ...) static ret (*real_##name)(__VA_ARGS__); \
@@ -367,6 +368,7 @@ static int open_cam(int idx, int flags) {
     pthread_cond_init(&c->cv, NULL);
     pthread_mutex_lock(&gmu);
     cams[fd] = c;
+    ncams++;
     pthread_mutex_unlock(&gmu);
     return fd;
 }
@@ -422,6 +424,7 @@ int close(int fd) {
         free_bufs(c);
         pthread_mutex_lock(&gmu);
         cams[fd] = NULL;
+        ncams--;
         pthread_mutex_unlock(&gmu);
         free(c);
     }
@@ -590,6 +593,7 @@ void *mmap64(void *a, size_t len, int prot, int fl, int fd, off64_t off) {
     return real_mmap64(a, len, prot, fl, fd, off);
 }
 static int is_cambuf(void *a) {
+    if (!ncams) return 0;
     for (int f = 0; f < MAXFD; f++) {
         struct cam *c = cams[f];
         if (!c) continue;
