@@ -5,5 +5,7 @@
   "update.mode": "none",
   "workbench.colorTheme": "Default Light Modern",
   "editor.fontSize": 14,
-  "security.workspace.trust.enabled": false
+  "security.workspace.trust.enabled": false,
+  "window.newWindowDimensions": "maximized",
+  "window.restoreWindows": "none"
 }
