@@ -27,6 +27,7 @@ class H(BaseHTTPRequestHandler):
             open(log, 'a').write(unquote(self.path[7:]) + '\n')
             b = b'ok'
         else:
+            open(log, 'a').write('halaman dimuat ' + self.path + '\n')
             b = PAGE
         self.send_response(200); self.send_header('Content-Type', 'text/html'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
 
