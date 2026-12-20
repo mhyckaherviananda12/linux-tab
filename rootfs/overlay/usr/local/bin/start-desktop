@@ -6,6 +6,8 @@ export XDG_RUNTIME_DIR=/tmp/runtime-root
 export XDG_SESSION_TYPE=x11 XDG_CURRENT_DESKTOP=XFCE
 export GDK_BACKEND=x11 NO_AT_BRIDGE=1 LIBGL_ALWAYS_SOFTWARE=1 SAL_USE_VCLPLUGIN=gtk3
 export ELECTRON_DISABLE_SANDBOX=1 ELECTRON_DISABLE_GPU=1
+# Sinyal DTR/RTS untuk port serial virtual (reset otomatis Arduino, mode unggah ESP32)
+[ -f /usr/local/lib/libserialshim.so ] && export LD_PRELOAD=/usr/local/lib/libserialshim.so
 export MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_SANDBOX=1 MOZ_DISABLE_SOCKET_PROCESS_SANDBOX=1 MOZ_FAKE_NO_SANDBOX=1
 GEOM=${GEOM:-1600x1000}
 DPI=${DPI:-120}
@@ -13,7 +15,7 @@ DPI=${DPI:-120}
 # Dijalankan di proot TANPA root palsu, sebagai uid asli aplikasi, supaya dbus menerima kredensialnya.
 # Server X dinyalakan terpisah oleh start-x.
 U=$(id -u); G=$(id -g)
-grep -q "^[^:]*:[^:]*:$U:" /etc/passwd || echo "user:x:$U:$G:Linux Tab:/root:/bin/bash" >> /etc/passwd
+grep -q "^[^:]*:[^:]*:$U:" /etc/passwd || echo "user:x:$U:$G:MhyOs:/root:/bin/bash" >> /etc/passwd
 grep -q "^[^:]*:[^:]*:$G:" /etc/group || echo "user:x:$G:" >> /etc/group
 export USER=user LOGNAME=user
 mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
@@ -32,6 +34,8 @@ sleep 1
 ( while true; do xfdesktop >>/tmp/xfdesktop.log 2>&1; sleep 2; done ) &
 thunar --daemon &
 /usr/local/bin/winlist > /tmp/winlist.log 2>&1 &
+# Port serial virtual untuk papan USB dari Android (Arduino, ESP32)
+( while true; do /usr/local/bin/serialbridge >> /tmp/serialbridge.log 2>&1; sleep 1; done ) &
 
 # Perintah dari aplikasi Android masuk lewat FIFO ini
 FIFO=/run/linuxtab/cmd.fifo

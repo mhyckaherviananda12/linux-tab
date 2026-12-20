@@ -16,7 +16,7 @@
     { "id": "thonny", "name": "Thonny Python", "cmd": "thonny", "cls": "thonny|tk", "icons": ["org.thonny.Thonny", "thonny", "python"], "start": true, "test": "thonny" },
     { "id": "taskmgr", "name": "Pengelola Tugas", "cmd": "xfce4-taskmanager", "cls": "xfce4-taskmanager", "icons": ["org.xfce.taskmanager", "utilities-system-monitor", "system-monitor"], "start": true, "test": "taskmgr" },
     { "id": "settings", "name": "Pengaturan", "cmd": "xfce4-settings-manager", "cls": "xfce4-settings-manager", "icons": ["preferences-system", "org.xfce.settings.manager", "preferences-desktop", "systemsettings"], "start": true, "test": "settings" },
-    { "id": "allapps", "name": "Program Linux lain", "cmd": "xfce4-appfinder", "cls": "xfce4-appfinder", "icons": ["applications-other", "org.xfce.appfinder", "system-search"] },
+    { "id": "allapps", "name": "Program lain", "cmd": "xfce4-appfinder", "cls": "xfce4-appfinder", "icons": ["applications-other", "org.xfce.appfinder", "system-search"] },
     { "id": "sdcard", "name": "Penyimpanan tablet", "cmd": "thunar /sdcard", "cls": "thunar", "icons": ["drive-removable-media", "drive-harddisk", "folder"] },
     { "id": "home", "name": "Folder pribadi", "cmd": "thunar /root", "cls": "thunar", "icons": ["user-home", "folder-home", "folder"] }
   ]

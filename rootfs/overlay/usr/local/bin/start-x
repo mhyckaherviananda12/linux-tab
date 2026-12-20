@@ -6,4 +6,4 @@ DPI=${DPI:-120}
 mkdir -p /tmp/.X11-unix; chmod 1777 /tmp/.X11-unix
 rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
 exec Xtigervnc :1 -nolock -geometry "$GEOM" -depth 24 -SecurityTypes None -localhost -rfbport 5901 \
-  -AlwaysShared -noreset -ac -dpi "$DPI" -desktop "Linux Tab" +extension RANDR
+  -AlwaysShared -noreset -ac -dpi "$DPI" -desktop "MhyOs" +extension RANDR

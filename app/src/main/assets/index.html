@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="light">
-<title>Linux Tab</title>
+<title>MhyOs</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/app.css">
 </head>
@@ -12,7 +12,7 @@
 <div id="desk"></div>
 
 <div id="start" class="mica hidden">
-  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="sq" type="search" placeholder="Cari aplikasi, atau ketik perintah Linux" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="sq" type="search" placeholder="Cari aplikasi, atau ketik perintah" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
   <div id="vPinned" class="view">
     <div class="sec"><b>Disematkan</b><button class="all" id="bAll">Semua aplikasi<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
     <div class="grid" id="grid"></div>
@@ -37,7 +37,7 @@
   <button data-a="restart">Mulai ulang desktop</button>
   <button data-a="stop">Hentikan desktop</button>
   <button data-a="log">Lihat catatan</button>
-  <button data-a="reset" class="danger">Hapus dan pasang ulang Linux</button>
+  <button data-a="reset" class="danger">Hapus dan pasang ulang MhyOs</button>
 </div>
 
 <div id="jump" class="mica hidden"></div>
@@ -49,6 +49,7 @@
     <div id="tbApps"></div>
   </div>
   <div class="tray">
+    <button id="mUsb" class="tt hidden" aria-label="Papan USB"><svg viewBox="0 0 24 24"><path d="M12 3v14M12 3l-2.5 3h5zM12 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 13l-5-3V7.5M12 11l5-3V6"/><rect x="5.6" y="5.6" width="2.8" height="2.2" rx=".4"/><circle cx="17" cy="5.2" r="1.3"/></svg></button>
     <button id="mKbd" class="tt" aria-label="Papan ketik"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></button>
     <button id="mFull" class="tt" aria-label="Layar penuh"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg></button>
     <div class="tt sys"><svg viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3"/></svg></div>
@@ -60,7 +61,7 @@
   <div class="bloom"></div>
   <div class="card">
     <div class="spin"><i></i><i></i><i></i><i></i><i></i></div>
-    <h1 id="bt">Linux Tab</h1>
+    <h1 id="bt">MhyOs</h1>
     <p id="bm">Menyiapkan</p>
     <div class="bar"><div id="bp"></div></div>
     <pre id="bl" class="hidden"></pre>

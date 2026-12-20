@@ -12,7 +12,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 /* Ikon berwarna gaya Fluent, gambar sendiri */
 .ic { display: inline-block; width: 26px; height: 26px; background-repeat: no-repeat; background-position: center; background-size: contain; flex: none; }
 .ic.sm { width: 28px; height: 28px; }
-.ic-start { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2340a6ff'/%3E%3Cstop offset='1' stop-color='%230058c8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5' fill='url(%23g)'/%3E%3Cpath d='M8.6 7.4v7.4a1.8 1.8 0 0 0 1.8 1.8h5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='15.6' cy='8.6' r='1.6' fill='%23bfe3ff'/%3E%3C/svg%3E"); }
+.ic-start { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2340a6ff'/%3E%3Cstop offset='1' stop-color='%230058c8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5' fill='url(%23g)'/%3E%3Cpath d='M7.6 16V8.4l4.4 4.9 4.4-4.9V16' fill='none' stroke='%23fff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .ic-folder { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 6.5a2 2 0 0 1 2-2h4.6l2 2.2h8.4a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z' fill='%23f0b429'/%3E%3Cpath d='M2.5 10h19v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z' fill='%23ffd666'/%3E%3C/svg%3E"); }
 .ic-term { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='3.5' width='19' height='17' rx='3' fill='%232b2b30'/%3E%3Cpath d='m7 9.5 3 2.5-3 2.5' stroke='%2360cdff' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 15h4.5' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .ic-web { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='%230a84d6'/%3E%3Cpath d='M12 2.5c3.2 2.6 3.2 16.4 0 19M12 2.5c-3.2 2.6-3.2 16.4 0 19M2.5 12h19' stroke='%23c8f0e4' stroke-width='1.4' fill='none'/%3E%3Cpath d='M4.5 7.5c4 1.6 11 1.6 15 0M4.5 16.5c4-1.6 11-1.6 15 0' stroke='%2347d7a8' stroke-width='1.4' fill='none'/%3E%3C/svg%3E"); }
@@ -111,3 +111,6 @@ h1 { margin: 12px 0 4px; font-size: 20px; font-weight: 600; }
 #jump button { all: unset; padding: 10px 12px; border-radius: 5px; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 10px; }
 #jump button:active { background: rgba(0,0,0,.07); }
 #jump hr { border: 0; border-top: 1px solid rgba(0,0,0,.08); margin: 4px 6px; }
+
+#mUsb { color: #1a1a1a; }
+#mUsb.busy { color: var(--acc); }

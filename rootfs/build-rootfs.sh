@@ -84,8 +84,8 @@ rm -rf /var/lib/apt/lists/* /usr/share/doc/* /usr/share/man/* /usr/share/info/* 
 find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name 'id*' ! -name 'locale.alias' -exec rm -rf {} + || true
 rm -f /usr/sbin/policy-rc.d /etc/resolv.conf
 printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' > /etc/resolv.conf
-echo linuxtab > /etc/hostname
-printf '127.0.0.1 localhost linuxtab\n' > /etc/hosts
+echo mhyos > /etc/hostname
+printf '127.0.0.1 localhost mhyos\n' > /etc/hosts
 SETUP
 sudo chroot "$R" /bin/bash /tmp/setup.sh 2>&1 | tail -n 400
 sudo rm -f "$R/tmp/setup.sh"
@@ -98,6 +98,8 @@ sudo cp /tmp/linuxtab.png "$R/usr/share/backgrounds/linuxtab.png"
 sudo chmod +x "$R"/usr/local/bin/*
 # Jalankan VSCodium lewat pembungkus tanpa sandbox, juga dari menu aplikasi
 sudo chroot "$R" glib-compile-schemas /usr/share/glib-2.0/schemas || true
+sudo chroot "$R" gcc -O2 -shared -fPIC -o /usr/local/lib/libserialshim.so /usr/local/src/serialshim.c -ldl
+sudo chroot "$R" python3 -m pip install --break-system-packages -q pyserial esptool || sudo chroot "$R" apt-get install -y --no-install-recommends python3-serial || true
 for f in "$R"/usr/share/applications/arduino*.desktop; do [ -f "$f" ] && sudo sed -i 's#^Exec=arduino#Exec=/usr/local/bin/arduino-ide#' "$f"; done
 for f in "$R"/usr/share/applications/codium*.desktop; do [ -f "$f" ] && sudo sed -i 's#/usr/share/codium/codium#/usr/local/bin/codium#g' "$f"; done
 # Ikon Arduino IDE 2 ke tema hicolor; bila memakai Arduino dari Debian, sembunyikan peluncur buatan kita yang ganda

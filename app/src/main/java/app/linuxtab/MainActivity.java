@@ -110,6 +110,10 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         applyImmersive(true);
 
+        UsbBridge usb = UsbBridge.get(this);
+        usb.setListener((m) -> ui.post(() -> toast(m)));
+        usb.start();
+
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
@@ -236,6 +240,10 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        if (intent != null && "android.hardware.usb.action.USB_DEVICE_ATTACHED".equals(intent.getAction())) {
+            UsbBridge.get(this).scan();
+            return;
+        }
         handleIntent(intent);
     }
 
@@ -384,6 +392,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String status() { return LinuxRuntime.get(MainActivity.this).statusJson(); }
 
         @JavascriptInterface public String log() { return LinuxRuntime.get(MainActivity.this).logTail(); }
+
+        @JavascriptInterface public String usb() { return UsbBridge.get(MainActivity.this).statusJson(); }
 
         @JavascriptInterface public String windows() { return LinuxRuntime.get(MainActivity.this).windowsJson(); }
 

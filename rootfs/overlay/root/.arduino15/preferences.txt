@@ -1,0 +1,8 @@
+serial.port=/run/linuxtab/ttyUSB0
+serial.port.file=ttyUSB0
+board=uno
+target_package=arduino
+target_platform=avr
+upload.verify=true
+update.check=false
+editor.linenumbers=true

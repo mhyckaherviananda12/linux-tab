@@ -17,11 +17,11 @@ public class DesktopService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        nm.createNotificationChannel(new NotificationChannel(CH, "Desktop Linux", NotificationManager.IMPORTANCE_LOW));
+        nm.createNotificationChannel(new NotificationChannel(CH, "Desktop MhyOs", NotificationManager.IMPORTANCE_LOW));
         Intent open = new Intent(this, MainActivity.class);
         PendingIntent pi = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_UPDATE_CURRENT);
         Notification n = new Notification.Builder(this, CH)
-                .setContentTitle("Linux Tab berjalan")
+                .setContentTitle("MhyOs berjalan")
                 .setContentText("Ketuk untuk kembali ke desktop")
                 .setSmallIcon(android.R.drawable.ic_menu_manage)
                 .setContentIntent(pi)

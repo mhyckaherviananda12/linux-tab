@@ -16,6 +16,9 @@ HASIL=$SH/hasil.txt; : > "$HASIL"
 lulus() { echo "LULUS $1" | tee -a "$HASIL"; }
 gagal() { echo "GAGAL $1" | tee -a "$HASIL"; }
 
+# Papan Arduino tiruan, berperan sebagai sisi Android jembatan USB
+python3 "$PWD/ci/fake-usb.py" "$SH/usb-papan.log" 7010 stk > "$SH/usb-papan.err" 2>&1 &
+FAKE=$!
 P0 /usr/bin/env -i HOME=/root GEOM=1600x1000 DPI=120 PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/start-x > "$SH/x.log" 2>&1 &
 sleep 3
 { echo "== root palsu"; P0 /usr/bin/env -i PATH=/usr/bin:/bin xset -display :1 q 2>&1 | head -3
@@ -84,7 +87,7 @@ done 3< "$W/apps.txt"
 cp "$WJ" "$SH/windows.json" 2>/dev/null
 
 # Uji fungsi
-PE bash -c 'pkill -x soffice.bin; sleep 2; cd /tmp && printf "Halo dari Linux Tab\n" > uji.txt && timeout 120 soffice --headless --convert-to docx uji.txt && timeout 120 soffice --headless --convert-to pdf uji.docx && ls -la uji.docx uji.pdf' > "$SH/office.log" 2>&1
+PE bash -c 'pkill -x soffice.bin; sleep 2; cd /tmp && printf "Halo dari MhyOs\n" > uji.txt && timeout 120 soffice --headless --convert-to docx uji.txt && timeout 120 soffice --headless --convert-to pdf uji.docx && ls -la uji.docx uji.pdf' > "$SH/office.log" 2>&1
 [ -f "$W/rootfs/tmp/uji.pdf" ] && lulus "LibreOffice membuat docx dan pdf" || gagal "LibreOffice gagal mengonversi"
 PE bash -c 'printf "<h1 style=\"font-family:Inter\">Chromium jalan</h1>" > /tmp/uji.html; timeout 90 chromium --headless --no-sandbox --disable-gpu --screenshot=/run/linuxtab/chromium-headless.png --window-size=1000,600 file:///tmp/uji.html' > "$SH/chromium.log" 2>&1
 [ -f "$W/run/chromium-headless.png" ] && lulus "Chromium merender halaman" || gagal "Chromium gagal merender"
@@ -95,13 +98,20 @@ PE bash -c 'CLI=$(ls /opt/arduino-ide/resources/app/lib/backend/resources/arduin
   || PE bash -c 'mkdir -p /tmp/ab && timeout 400 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn arduino:avr:uno -build-path /tmp/ab /opt/arduino/examples/01.Basics/Blink/Blink.ino' >> "$SH/arduino.log" 2>&1 </dev/null
 grep -qiE "Sketch uses|bytes .* of program storage|Sketch menggunakan" "$SH/arduino.log" && lulus "Arduino mengompilasi Blink untuk Uno" || gagal "Arduino gagal mengompilasi (lihat arduino.log)"
 
+# Jembatan USB: port virtual muncul, lalu avrdude mengunggah Blink ke papan tiruan dan memverifikasinya
+[ -L "$W/run/ttyUSB0" ] && lulus "port USB virtual /run/linuxtab/ttyUSB0 muncul" || gagal "port USB virtual tidak muncul"
+PE bash -c 'export LD_PRELOAD=/usr/local/lib/libserialshim.so; A=/opt/arduino/hardware/tools/avr; timeout 120 $A/bin/avrdude -C $A/etc/avrdude.conf -p atmega328p -c arduino -P /run/linuxtab/ttyUSB0 -b 115200 -D -U flash:w:/tmp/ab/Blink.ino.hex:i' > "$SH/avrdude.log" 2>&1 </dev/null
+grep -q "bytes of flash verified" "$SH/avrdude.log" && lulus "Upload Blink lewat jembatan USB berhasil dan terverifikasi" || gagal "Upload lewat jembatan USB gagal (lihat avrdude.log)"
+grep -q '^L {"dtr": false' "$SH/usb-papan.log" && lulus "Sinyal DTR untuk reset otomatis sampai ke papan" || gagal "Sinyal DTR tidak sampai"
+grep -q '^O {"baud": 115200' "$SH/usb-papan.log" || grep -q '^B {"baud": 115200' "$SH/usb-papan.log" && lulus "Baud 115200 sampai ke papan" || gagal "Baud tidak sampai"
+PE python3 -c "import serial, esptool; print('pyserial', serial.__version__, 'esptool', esptool.__version__)" >> "$HASIL" 2>&1 && lulus "pyserial dan esptool tersedia" || gagal "pyserial atau esptool tidak ada"
 PE python3 -c "import tkinter, sys; print('python', sys.version.split()[0])" >> "$HASIL" 2>&1 && lulus "Python dan tkinter tersedia" || gagal "Python atau tkinter bermasalah"
-cp "$W/rootfs/tmp/xfwm4.log" "$W/rootfs/tmp/cmd.log" "$W/rootfs/tmp/winlist.log" "$W/rootfs/etc/linuxtab-aplikasi" "$SH/" 2>/dev/null
+cp "$W/rootfs/tmp/serialbridge.log" "$W/rootfs/tmp/xfwm4.log" "$W/rootfs/tmp/cmd.log" "$W/rootfs/tmp/winlist.log" "$W/rootfs/etc/linuxtab-aplikasi" "$SH/" 2>/dev/null
 cp -r "$PWD/out/icons" "$SH/icons" 2>/dev/null
 P /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons > "$SH/tema.txt" 2>&1
 grep -qi fluent "$SH/tema.txt" && lulus "tema Fluent terpasang" || gagal "tema Fluent tidak ada"
 cp "$W/rootfs/etc/linuxtab-tema" "$SH/"; cp "$W/rootfs/tmp/dbus.log" "$SH/" 2>/dev/null 2>/dev/null
 echo "RINGKASAN selesai" >> "$HASIL"
-kill $PID 2>/dev/null; pkill -f start-x 2>/dev/null; pkill -f Xtigervnc 2>/dev/null
+kill $FAKE 2>/dev/null; kill $PID 2>/dev/null; pkill -f start-x 2>/dev/null; pkill -f Xtigervnc 2>/dev/null
 grep -q "^GAGAL port" "$HASIL" && exit 1
 exit 0

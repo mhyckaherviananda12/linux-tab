@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+# Port serial virtual MhyOs. Membuat pty, menautkannya ke /run/linuxtab/ttyUSB0 saat papan USB tersambung di Android,
+# lalu meneruskan data, baud, dan sinyal DTR/RTS ke aplikasi Android lewat 127.0.0.1:7010.
+import json, os, select, socket, struct, sys, termios, time, tty
+
+RUN = '/run/linuxtab'
+LINK = os.path.join(RUN, 'ttyUSB0')
+CTL = os.path.join(RUN, 'serial.ctl')
+DEV = os.path.join(RUN, 'serial.dev')
+HOST = ('127.0.0.1', int(os.environ.get('MHYOS_USB_PORT', '7010')))
+SPEEDS = {}
+for b in (50, 75, 110, 134, 150, 200, 300, 600, 1200, 1800, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400,
+          460800, 500000, 576000, 921600, 1000000, 1152000, 1500000, 2000000, 2500000, 3000000):
+    k = getattr(termios, 'B%d' % b, None)
+    if k is not None:
+        SPEEDS[k] = b
+
+def log(*a):
+    print(time.strftime('%H:%M:%S'), *a, flush=True)
+
+master, slave = os.openpty()
+tty.setraw(slave)
+st = os.fstat(slave)
+pts = os.ttyname(slave)
+with open(DEV, 'w') as f:
+    f.write('%d:%d\n' % (os.major(st.st_rdev), os.minor(st.st_rdev)))
+os.close(slave)
+log('pty', pts)
+
+def link(on):
+    try:
+        os.unlink(LINK)
+    except FileNotFoundError:
+        pass
+    if on:
+        os.symlink(pts, LINK)
+
+link(False)
+try:
+    os.unlink(CTL)
+except FileNotFoundError:
+    pass
+ctl = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+ctl.bind(CTL)
+os.chmod(CTL, 0o777)
+ctl.listen(16)
+
+andro = None
+buf = b''
+last_try = 0
+opened = False
+last_baud = None
+pm = select.poll()
+pm.register(master, select.POLLIN | select.POLLHUP)
+
+def send(t, data=b''):
+    global andro
+    if andro is None:
+        return
+    try:
+        andro.sendall(t.encode() + struct.pack('>i', len(data)) + data)
+    except OSError:
+        andro.close()
+        andro = None
+
+def baud_now():
+    try:
+        a = termios.tcgetattr(master)
+        return SPEEDS.get(a[5], 9600)
+    except termios.error:
+        return 9600
+
+while True:
+    now = time.time()
+    if andro is None and now - last_try > 1:
+        last_try = now
+        try:
+            s = socket.create_connection(HOST, timeout=1)
+            s.settimeout(None)
+            s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            andro, buf = s, b''
+            log('tersambung ke Android')
+            if opened:
+                send('O', json.dumps({'baud': baud_now()}).encode())
+        except OSError:
+            andro = None
+
+    hup = any(m & select.POLLHUP for _, m in pm.poll(0))
+    if opened != (not hup):
+        opened = not hup
+        last_baud = baud_now()
+        log('port', 'dibuka' if opened else 'ditutup', last_baud)
+        send('O' if opened else 'C', json.dumps({'baud': last_baud}).encode())
+
+    rl = [ctl] + ([andro] if andro else []) + ([master] if opened else [])
+    try:
+        r, _, _ = select.select(rl, [], [], 0.02)
+    except (OSError, ValueError):
+        r = []
+
+    if master in r:
+        try:
+            d = os.read(master, 65536)
+        except OSError:
+            d = b''
+        if d:
+            b = baud_now()
+            if b != last_baud:
+                last_baud = b
+                send('B', json.dumps({'baud': b}).encode())
+            send('W', d)
+
+    if ctl in r:
+        c, _ = ctl.accept()
+        try:
+            c.settimeout(0.5)
+            msg = c.recv(64).decode(errors='replace').split()
+            if len(msg) == 3 and msg[0] == 'L':
+                b = baud_now()
+                if b != last_baud:
+                    last_baud = b
+                    send('B', json.dumps({'baud': b}).encode())
+                send('L', json.dumps({'dtr': msg[1] == '1', 'rts': msg[2] == '1'}).encode())
+        except OSError:
+            pass
+        c.close()
+
+    if andro is not None and andro in r:
+        try:
+            d = andro.recv(65536)
+        except OSError:
+            d = b''
+        if not d:
+            log('Android terputus')
+            andro.close()
+            andro = None
+            link(False)
+            continue
+        buf += d
+        while len(buf) >= 5:
+            t = chr(buf[0])
+            n = struct.unpack('>i', buf[1:5])[0]
+            if len(buf) < 5 + n:
+                break
+            payload, buf = buf[5:5 + n], buf[5 + n:]
+            if t == 'A':
+                link(True)
+                log('papan tersambung', payload.decode(errors='replace'))
+            elif t == 'D':
+                link(False)
+                log('papan dilepas')
+            elif t == 'R' and opened:
+                try:
+                    os.write(master, payload)
+                except OSError:
+                    pass
