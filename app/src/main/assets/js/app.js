@@ -61,6 +61,7 @@ let APPS = [], ICONS = {};
 const FALLBACK = { files: 'ic-folder', home: 'ic-folder', sdcard: 'ic-folder', terminal: 'ic-term', chromium: 'ic-web', notepad: 'ic-note', settings: 'ic-set' };
 function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function icon(a) {
+  if (a && a.svg) return '<img class="ai" src="icons-mhyos/' + a.svg + '" alt="">';
   if (a && ICONS[a.id]) return '<img class="ai" src="icons/' + ICONS[a.id] + '" alt="">';
   return '<span class="ic ' + ((a && FALLBACK[a.id]) || 'ic-apps') + '"></span>';
 }
@@ -229,6 +230,9 @@ function pollUsb() {
   const b = $('mUsb');
   b.classList.toggle('hidden', !usbInfo.attached);
   b.classList.toggle('busy', !!usbInfo.open);
+  let cam = {};
+  try { cam = JSON.parse(L.camera ? L.camera() : '{}'); } catch (e) { }
+  $('mCam').classList.toggle('hidden', !cam.open);
   setTimeout(pollUsb, 1500);
 }
 $('mUsb').addEventListener('click', () => {
@@ -262,6 +266,7 @@ function mockLinux() {
     keyboard() { }, immersive() { },
     windows() { return JSON.stringify(window.__mockWin || { w: [] }); },
     usb() { return JSON.stringify(window.__mockUsb || {}); },
+    camera() { return JSON.stringify(window.__mockCam || {}); },
   };
 }
 

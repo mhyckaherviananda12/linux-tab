@@ -114,6 +114,18 @@ public class MainActivity extends Activity {
         usb.setListener((m) -> ui.post(() -> toast(m)));
         usb.start();
 
+        CameraBridge cam = CameraBridge.get(this);
+        cam.setListener(new CameraBridge.Listener() {
+            @Override public void needPermission() {
+                ui.post(() -> {
+                    if (checkSelfPermission(android.Manifest.permission.CAMERA) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+                        requestPermissions(new String[]{android.Manifest.permission.CAMERA}, 42);
+                });
+            }
+            @Override public void onCameraMessage(String m) { ui.post(() -> toast(m)); }
+        });
+        cam.start();
+
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
@@ -392,6 +404,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String status() { return LinuxRuntime.get(MainActivity.this).statusJson(); }
 
         @JavascriptInterface public String log() { return LinuxRuntime.get(MainActivity.this).logTail(); }
+
+        @JavascriptInterface public String camera() { return CameraBridge.get(MainActivity.this).statusJson(); }
 
         @JavascriptInterface public String usb() { return UsbBridge.get(MainActivity.this).statusJson(); }
 

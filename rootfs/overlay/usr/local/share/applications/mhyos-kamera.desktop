@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Kamera
+Comment=Memotret dengan kamera tablet
+Exec=/usr/local/bin/mhyos-kamera
+Icon=camera-photo
+Categories=AudioVideo;Video;
+Terminal=false

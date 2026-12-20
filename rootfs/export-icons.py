@@ -19,7 +19,19 @@ themes = [theme, theme + '-light', 'hicolor', 'Adwaita']
 sizes = ['scalable', '256x256', '256', '192x192', '128x128', '128', '96x96', '64x64', '64', '48x48', '48']
 cats = ['apps', 'places', 'devices', 'categories', 'mimetypes', 'actions', 'status']
 
-def find(name):
+def find(name, brand=False):
+    if brand:
+        # Ikon asli aplikasinya sendiri, resolusi terbesar dulu
+        for sz in ('scalable', '1024x1024', '512x512', '256x256', '192x192', '128x128'):
+            for ext in ('.svg', '.png'):
+                f = real(f'/usr/share/icons/hicolor/{sz}/apps/{name}{ext}')
+                if f:
+                    return f, ext
+        for d in ('/usr/share/pixmaps', '/opt/arduino/lib/icons/256x256/apps', '/opt/arduino/lib/icons/128x128/apps'):
+            for ext in ('.svg', '.png'):
+                f = real(f'{d}/{name}{ext}')
+                if f:
+                    return f, ext
     for th in themes:
         for sz in sizes:
             for c in cats:
@@ -38,8 +50,10 @@ def find(name):
 apps = json.load(open(apps_json))['apps']
 idx = {}
 for a in apps:
+    if a.get('svg'):
+        continue
     for n in a.get('icons', []):
-        f, ext = find(n)
+        f, ext = find(n, a.get('brand', False))
         if f:
             dst = a['id'] + ext
             shutil.copyfile(f, os.path.join(out, dst))

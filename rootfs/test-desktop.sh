@@ -19,6 +19,9 @@ gagal() { echo "GAGAL $1" | tee -a "$HASIL"; }
 # Papan Arduino tiruan, berperan sebagai sisi Android jembatan USB
 python3 "$PWD/ci/fake-usb.py" "$SH/usb-papan.log" 7010 stk > "$SH/usb-papan.err" 2>&1 &
 FAKE=$!
+# Kamera tiruan, berperan sebagai sisi Android jembatan kamera
+python3 "$PWD/ci/fake-camera.py" 8090 "$SH/kamera.log" > "$SH/kamera.err" 2>&1 &
+FAKECAM=$!
 P0 /usr/bin/env -i HOME=/root GEOM=1600x1000 DPI=120 PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/start-x > "$SH/x.log" 2>&1 &
 sleep 3
 { echo "== root palsu"; P0 /usr/bin/env -i PATH=/usr/bin:/bin xset -display :1 q 2>&1 | head -3
@@ -105,6 +108,15 @@ grep -q "bytes of flash verified" "$SH/avrdude.log" && lulus "Upload Blink lewat
 grep -q '^L {"dtr": false' "$SH/usb-papan.log" && lulus "Sinyal DTR untuk reset otomatis sampai ke papan" || gagal "Sinyal DTR tidak sampai"
 grep -q '^O {"baud": 115200' "$SH/usb-papan.log" || grep -q '^B {"baud": 115200' "$SH/usb-papan.log" && lulus "Baud 115200 sampai ke papan" || gagal "Baud tidak sampai"
 PE python3 -c "import serial, esptool; print('pyserial', serial.__version__, 'esptool', esptool.__version__)" >> "$HASIL" 2>&1 && lulus "pyserial dan esptool tersedia" || gagal "pyserial atau esptool tidak ada"
+# Kamera: OpenCV cv2.VideoCapture(0) dan (1) membaca kamera tablet lewat jembatan
+PE timeout 90 python3 -c "
+import cv2
+for i in (0, 1):
+    c = cv2.VideoCapture(i); ok, f = c.read()
+    print('kamera', i, ok, None if f is None else f.shape)
+    assert ok and f.shape[0] > 100
+print('opencv', cv2.__version__)
+" > "$SH/opencv.log" 2>&1 </dev/null && lulus "OpenCV cv2.VideoCapture(0) dan (1) membaca kamera $(grep opencv "$SH/opencv.log")" || gagal "OpenCV gagal membaca kamera (lihat opencv.log)"
 PE python3 -c "import tkinter, sys; print('python', sys.version.split()[0])" >> "$HASIL" 2>&1 && lulus "Python dan tkinter tersedia" || gagal "Python atau tkinter bermasalah"
 cp "$W/rootfs/tmp/serialbridge.log" "$W/rootfs/tmp/xfwm4.log" "$W/rootfs/tmp/cmd.log" "$W/rootfs/tmp/winlist.log" "$W/rootfs/etc/linuxtab-aplikasi" "$SH/" 2>/dev/null
 cp -r "$PWD/out/icons" "$SH/icons" 2>/dev/null
@@ -112,6 +124,6 @@ P /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons > "$S
 grep -qi fluent "$SH/tema.txt" && lulus "tema Fluent terpasang" || gagal "tema Fluent tidak ada"
 cp "$W/rootfs/etc/linuxtab-tema" "$SH/"; cp "$W/rootfs/tmp/dbus.log" "$SH/" 2>/dev/null 2>/dev/null
 echo "RINGKASAN selesai" >> "$HASIL"
-kill $FAKE 2>/dev/null; kill $PID 2>/dev/null; pkill -f start-x 2>/dev/null; pkill -f Xtigervnc 2>/dev/null
+kill $FAKE $FAKECAM 2>/dev/null; kill $PID 2>/dev/null; pkill -f start-x 2>/dev/null; pkill -f Xtigervnc 2>/dev/null
 grep -q "^GAGAL port" "$HASIL" && exit 1
 exit 0

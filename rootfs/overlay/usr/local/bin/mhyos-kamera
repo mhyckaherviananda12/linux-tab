@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+# Aplikasi Kamera MhyOs. Menampilkan kamera tablet dan memotret ke folder DCIM/MhyOs (atau ~/Gambar).
+import io, os, threading, time, urllib.request
+import tkinter as tk
+from PIL import Image, ImageTk
+
+BASE = 'http://127.0.0.1:8090/video'
+BG, PANEL, TXT = '#1b1b1f', '#26262b', '#f2f2f2'
+
+
+def folder():
+    for d in ('/sdcard/DCIM/MhyOs', os.path.expanduser('~/Gambar')):
+        try:
+            os.makedirs(d, exist_ok=True)
+            t = os.path.join(d, '.uji')
+            open(t, 'w').close(); os.remove(t)
+            return d
+        except OSError:
+            continue
+    return '/tmp'
+
+
+class Kamera:
+    def __init__(self):
+        self.root = tk.Tk(className='mhyos-kamera')
+        self.root.title('Kamera')
+        self.root.geometry('1040x660')
+        self.root.configure(bg=BG)
+        self.front = True
+        self.jpeg = None
+        self.gen = 0
+        self.msg = 'Menyalakan kamera'
+        self.view = tk.Canvas(self.root, bg='#000', highlightthickness=0)
+        self.view.pack(side='left', fill='both', expand=True)
+        side = tk.Frame(self.root, bg=PANEL, width=112)
+        side.pack(side='right', fill='y')
+        side.pack_propagate(False)
+        self.sw = tk.Canvas(side, width=56, height=56, bg=PANEL, highlightthickness=0, cursor='hand2')
+        self.sw.pack(pady=(28, 0))
+        self.sw.create_oval(4, 4, 52, 52, fill='#3a3a42', outline='')
+        self.sw.create_arc(16, 16, 40, 40, start=30, extent=240, style='arc', outline=TXT, width=3)
+        self.sw.create_polygon(36, 13, 42, 22, 32, 22, fill=TXT)
+        self.sw.bind('<Button-1>', lambda e: self.switch())
+        tk.Label(side, text='Ganti', bg=PANEL, fg='#b8b8c0', font=('Inter', 9)).pack()
+        self.shot = tk.Canvas(side, width=76, height=76, bg=PANEL, highlightthickness=0, cursor='hand2')
+        self.shot.pack(expand=True)
+        self.shot.create_oval(4, 4, 72, 72, outline=TXT, width=3)
+        self.btn = self.shot.create_oval(11, 11, 65, 65, fill=TXT, outline='')
+        self.shot.bind('<Button-1>', lambda e: self.capture())
+        self.thumb = tk.Label(side, bg=PANEL, cursor='hand2')
+        self.thumb.pack(pady=(0, 6))
+        self.thumb.bind('<Button-1>', lambda e: os.system('thunar "%s" &' % folder()))
+        self.info = tk.Label(side, text='', bg=PANEL, fg='#b8b8c0', font=('Inter', 8), wraplength=100)
+        self.info.pack(pady=(0, 18))
+        self.root.bind('<space>', lambda e: self.capture())
+        self.root.bind('<Return>', lambda e: self.capture())
+        self.start_stream()
+        self.tick()
+
+    def start_stream(self):
+        self.gen += 1
+        threading.Thread(target=self.reader, args=(self.gen, self.front), daemon=True).start()
+
+    def reader(self, gen, front):
+        url = '%s?cam=%s&w=1280&h=720' % (BASE, 'front' if front else 'back')
+        while gen == self.gen:
+            try:
+                r = urllib.request.urlopen(url, timeout=8)
+                self.msg = ''
+                while gen == self.gen:
+                    line = r.readline()
+                    if not line:
+                        break
+                    if line.lower().startswith(b'content-length'):
+                        n = int(line.split(b':')[1])
+                        r.readline()
+                        self.jpeg = r.read(n)
+            except Exception as e:
+                body = ''
+                try:
+                    body = e.read().decode(errors='replace')
+                except Exception:
+                    pass
+                self.msg = body or 'Kamera belum tersedia. Pastikan aplikasi MhyOs di depan dan izin kamera diberikan.'
+                time.sleep(1.5)
+
+    def tick(self):
+        j = self.jpeg
+        cw, ch = max(self.view.winfo_width(), 2), max(self.view.winfo_height(), 2)
+        self.view.delete('all')
+        if j:
+            try:
+                im = Image.open(io.BytesIO(j))
+                if self.front:
+                    im = im.transpose(Image.FLIP_LEFT_RIGHT)
+                im.thumbnail((cw, ch))
+                self.photo = ImageTk.PhotoImage(im)
+                self.view.create_image(cw // 2, ch // 2, image=self.photo)
+            except Exception:
+                pass
+        if self.msg:
+            self.view.create_text(cw // 2, ch // 2, text=self.msg, fill=TXT, font=('Inter', 13), width=cw - 80)
+        self.root.after(40, self.tick)
+
+    def switch(self):
+        self.front = not self.front
+        self.jpeg = None
+        self.msg = 'Mengganti kamera'
+        self.start_stream()
+
+    def capture(self):
+        j = self.jpeg
+        if not j:
+            return
+        d = folder()
+        f = os.path.join(d, time.strftime('Foto_%Y%m%d_%H%M%S.jpg'))
+        with open(f, 'wb') as o:
+            o.write(j)
+        self.shot.itemconfig(self.btn, fill='#7fb8ff')
+        self.root.after(150, lambda: self.shot.itemconfig(self.btn, fill=TXT))
+        im = Image.open(io.BytesIO(j))
+        im.thumbnail((76, 76))
+        self.tphoto = ImageTk.PhotoImage(im)
+        self.thumb.configure(image=self.tphoto)
+        self.info.configure(text='Tersimpan di ' + d)
+
+    def run(self):
+        self.root.mainloop()
+
+
+if __name__ == '__main__':
+    Kamera().run()

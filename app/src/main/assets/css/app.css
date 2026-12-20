@@ -114,3 +114,5 @@ h1 { margin: 12px 0 4px; font-size: 20px; font-weight: 600; }
 
 #mUsb { color: #1a1a1a; }
 #mUsb.busy { color: var(--acc); }
+
+#mCam { color: #c42b1c; }
