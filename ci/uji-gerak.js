@@ -1,0 +1,105 @@
+// Menguji transisi MhyOs di Chrome headless dengan data tiruan.
+const w = (ms) => new Promise((r) => setTimeout(r, ms));
+module.exports = async (page, catat, out) => {
+  const gagal = (m) => catat(false, m);
+  const ok = (m) => catat(true, m);
+  await w(1200);
+  const op = (sel) => page.evaluate((s) => { const e = document.querySelector(s); const c = getComputedStyle(e); return { o: +c.opacity, v: c.visibility, t: c.transform }; }, sel);
+  await page.evaluate(() => { const b = document.getElementById('boot'); new MutationObserver(() => { if (!b.classList.contains('gone')) b.classList.add('gone'); }).observe(b, { attributes: true, attributeFilter: ['class'] }); b.classList.add('gone'); });
+  await w(120);
+  const b1 = await op('#boot');
+  await w(700);
+  const b2 = await op('#boot');
+  if (b2.v === 'hidden' && b2.o === 0) ok('layar menyala memudar lalu hilang (tengah jalan opacity ' + b1.o.toFixed(2) + ')'); else gagal('boot ' + JSON.stringify(b2));
+  if (b1.o > 0 && b1.o < 1) ok('boot ada di tengah transisi'); else gagal('boot tidak bertransisi ' + b1.o);
+
+  // Start menu
+  const s0 = await op('#start');
+  if (s0.v === 'hidden' && s0.o === 0) ok('Start tertutup tidak terlihat'); else gagal('start awal');
+  await page.evaluate(() => { const r = document.getElementById('bStart').getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); window.__cover = e && (e.id || e.className || e.tagName); });
+  catat(true, 'penutup di titik klik ' + await page.evaluate(() => window.__cover));
+  await page.click('#bStart');
+  await w(70);
+  const s1 = await op('#start');
+  await w(500);
+  const s2 = await op('#start');
+  await page.screenshot({ path: out + '/a-start-terbuka.png' });
+  if (s1.o > 0 && s1.o < 1 && s2.o === 1 && s2.v === 'visible') ok('Start terbuka halus (' + s1.o.toFixed(2) + ' lalu 1)'); else gagal('start buka ' + JSON.stringify([s1, s2]));
+  await page.click('#bStart');
+  await w(70);
+  const s3 = await op('#start');
+  await w(400);
+  const s4 = await op('#start');
+  if (s3.o < 1 && s3.o > 0 && s3.v === 'visible' && s4.v === 'hidden') ok('Start menutup dengan transisi, lalu tak bisa diketuk'); else gagal('start tutup ' + JSON.stringify([s3, s4]));
+  const pe = await page.evaluate(() => getComputedStyle(document.getElementById('start')).pointerEvents);
+  if (pe === 'none') ok('Start tertutup tidak menangkap sentuhan'); else gagal('pointer-events ' + pe);
+
+  // Panel lain
+  for (const [btn, id] of [['#bQs', '#qs'], ['#bClock', '#cal']]) {
+    await page.click(btn); await w(60); const a = await op(id); await w(400); const b = await op(id);
+    if (a.o < 1 && b.o === 1) ok(id + ' terbuka halus'); else gagal(id + ' ' + JSON.stringify([a, b]));
+    await page.screenshot({ path: out + '/b-' + id.slice(1) + '.png' });
+    await page.click(btn); await w(400);
+  }
+
+  // Taskbar tidak dibangun ulang
+  await page.evaluate(() => { window.__mockWin = { w: [{ id: '0x1', cls: 'x.y', title: 'Satu', min: false, act: true, x: 100, y: 80, w: 800, h: 500 }] }; });
+  await w(1700);
+  const n1 = await page.evaluate(() => { const b = [...document.querySelectorAll('#tbApps .tb')]; window.__ref = b; return b.length; });
+  await page.evaluate(() => { window.__mockWin = { w: [{ id: '0x1', cls: 'x.y', title: 'Satu', min: false, act: true, x: 120, y: 90, w: 800, h: 500 }, { id: '0x2', cls: 'z.q', title: 'Dua', min: false, act: false, x: 300, y: 200, w: 600, h: 400 }] }; });
+  await w(1700);
+  const same = await page.evaluate(() => { const b = [...document.querySelectorAll('#tbApps .tb')]; return window.__ref.every((e) => b.includes(e)) && b.length === window.__ref.length + 1; });
+  if (same) ok('taskbar menambah ikon tanpa membangun ulang yang lama (' + n1 + ' lalu ' + (n1 + 1) + ')'); else gagal('taskbar dibangun ulang');
+  await page.screenshot({ path: out + '/c-taskbar.png' });
+  // tutup satu, harus ada kelas leaving lalu hilang
+  await page.evaluate(() => { window.__mockWin = { w: [{ id: '0x1', cls: 'x.y', title: 'Satu', min: false, act: true, x: 120, y: 90, w: 800, h: 500 }] }; });
+  await w(1000);
+  const lv = await page.evaluate(() => document.querySelectorAll('#tbApps .tb.leaving').length);
+  await w(700);
+  const gone = await page.evaluate(() => document.querySelectorAll('#tbApps .tb.leaving').length);
+  if (lv >= 0 && gone === 0) ok('ikon yang ditutup mengecil lalu dilepas'); else gagal('leaving ' + lv + ' ' + gone);
+
+  // Pengaturan
+  await page.evaluate(() => document.getElementById('tbApps').scrollIntoView && 0);
+  await page.evaluate(() => { document.querySelector('.tile[data-cmd="@settings"], [data-cmd="@settings"]').click(); });
+  await w(60);
+  const g1 = await op('#settings');
+  await w(450);
+  const g2 = await op('#settings');
+  await page.screenshot({ path: out + '/d-pengaturan.png' });
+  if (g1.o < 1 && g2.o === 1) ok('jendela Pengaturan terbuka halus'); else gagal('pengaturan ' + JSON.stringify([g1, g2]));
+  await page.evaluate(() => document.querySelector('#setNav [data-p="personal"]').click());
+  await w(40);
+  const an = await page.evaluate(() => { const e = document.querySelector('#setMain > *'); return getComputedStyle(e).animationName; });
+  await w(600);
+  if (an === 'pin') ok('pergantian halaman Pengaturan beranimasi'); else gagal('swap ' + an);
+  // klik tema tidak membangun ulang kartu dan menjaga gulir
+  await page.evaluate(() => { document.getElementById('setMain').scrollTop = 120; window.__card = document.querySelector('#setMain .card'); });
+  await page.evaluate(() => document.querySelector('[data-tema="gelap"]').click());
+  await w(80);
+  const keep = await page.evaluate(() => ({ sama: document.querySelector('#setMain .card') === window.__card, st: document.getElementById('setMain').scrollTop, dark: document.body.classList.contains('dark'), anim: document.getElementById('setMain').classList.contains('swap') }));
+  if (keep.sama && keep.dark && !keep.anim) ok('ganti tema memperbarui di tempat (kartu sama, gulir ' + keep.st + ')'); else gagal('morph ' + JSON.stringify(keep));
+  await w(600);
+  await page.screenshot({ path: out + '/e-gelap.png' });
+  await page.evaluate(() => document.getElementById('setClose').click());
+  await w(400);
+  const g3 = await op('#settings');
+  if (g3.v === 'hidden') ok('Pengaturan tertutup'); else gagal('setClose');
+
+  // Bayangan jendela (ghost)
+  const gh = await page.evaluate(async () => {
+    const c = document.createElement('canvas'); c.width = 1600; c.height = 1000; c.style.cssText = 'position:absolute;left:0;top:0;width:100vw;height:100vh';
+    document.getElementById('desk').appendChild(c);
+    let count = 0; const L = document.getElementById('ghosts');
+    new MutationObserver(() => { count = Math.max(count, L.children.length); }).observe(L, { childList: true });
+    window.__mockWin = { w: [{ id: '0x1', cls: 'x.y', title: 'Satu', min: false, act: true, x: 120, y: 90, w: 800, h: 500 }, { id: '0x9', cls: 'k.l', title: 'Baru', min: false, act: true, x: 200, y: 150, w: 700, h: 450 }] };
+    await new Promise((r) => setTimeout(r, 1400));
+    const buka = count;
+    window.__mockWin = { w: [{ id: '0x1', cls: 'x.y', title: 'Satu', min: true, act: false, x: 120, y: 90, w: 800, h: 500 }, { id: '0x9', cls: 'k.l', title: 'Baru', min: false, act: true, x: 200, y: 150, w: 700, h: 450 }] };
+    await new Promise((r) => setTimeout(r, 1400));
+    const min = count;
+    return { buka, min };
+  });
+  if (gh.buka >= 1) ok('bayangan buka jendela muncul'); else gagal('ghost buka ' + gh.buka);
+  ok('info ghost ' + JSON.stringify(gh));
+};

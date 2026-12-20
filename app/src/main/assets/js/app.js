@@ -15,6 +15,7 @@ const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null
 function isDark() { return theme === 'gelap' || (theme === 'otomatis' && mq && mq.matches); }
 function applyTheme(sendLinux) {
   const dark = isDark();
+  if (sendLinux && document.body.classList.contains('dark') !== dark) { document.body.classList.add('theming'); clearTimeout(applyTheme.t); applyTheme.t = setTimeout(() => document.body.classList.remove('theming'), 450); }
   document.body.classList.toggle('dark', dark);
   document.body.classList.toggle('light', !dark);
   $('desk').style.backgroundImage = 'url("wallpapers/mhyos-' + wall + '-kecil.jpg")';
@@ -113,6 +114,25 @@ function toast(m) {
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), 2600);
 }
 
+/* ---------------- Gerak ---------------- */
+function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+// Menempelkan HTML baru ke elemen lama dengan mengubah bagian yang berbeda saja, supaya transisi CSS sempat berjalan.
+function morph(a, b) {
+  const na = Array.prototype.slice.call(a.childNodes), nb = Array.prototype.slice.call(b.childNodes);
+  for (let i = 0; i < nb.length; i++) {
+    const y = nb[i], x = na[i];
+    if (!x) { a.appendChild(y); continue; }
+    if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName) { a.replaceChild(y, x); continue; }
+    if (x.nodeType === 3) { if (x.nodeValue !== y.nodeValue) x.nodeValue = y.nodeValue; continue; }
+    if (x.nodeType === 1) {
+      Array.prototype.slice.call(x.attributes).forEach((at) => { if (!y.hasAttribute(at.name)) x.removeAttribute(at.name); });
+      Array.prototype.slice.call(y.attributes).forEach((at) => { if (x.getAttribute(at.name) !== at.value) x.setAttribute(at.name, at.value); });
+      morph(x, y);
+    }
+  }
+  for (let i = na.length - 1; i >= nb.length; i--) a.removeChild(na[i]);
+}
+
 /* ---------------- Panel ---------------- */
 const start = $('start'), pmenu = $('pmenu'), jump = $('jump'), sq = $('sq'), qs = $('qs'), cal = $('cal');
 function view(v) { ['vPinned', 'vAll', 'vSearch'].forEach((x) => $(x).classList.toggle('hidden', x !== v)); }
@@ -184,13 +204,31 @@ function groups() {
   }
   return g;
 }
+function tbEl(key) { return Array.prototype.find.call($('tbApps').children, (b) => b.dataset.key === key && !b.classList.contains('leaving')); }
 function renderTaskbar() {
-  const prev = new Set([...document.querySelectorAll('#tbApps .tb.run')].map((b) => b.dataset.key));
-  $('tbApps').innerHTML = groups().map((x) => {
+  const box = $('tbApps'), gs = groups(), first = !box.children.length;
+  const keys = new Set(gs.map((x) => x.key));
+  Array.prototype.slice.call(box.children).forEach((b) => {
+    if (!keys.has(b.dataset.key) && !b.classList.contains('leaving')) { b.classList.add('leaving'); setTimeout(() => { if (b.parentNode) b.parentNode.removeChild(b); }, 300); }
+  });
+  const live = () => { let c = box.firstChild; while (c && c.classList.contains('leaving')) c = c.nextSibling; return c; };
+  let cur = live();
+  gs.forEach((x) => {
     const run = x.wins.length > 0, act = x.wins.some((w) => w.act && !w.min);
     const title = x.app ? x.app.name : (x.wins[0] && x.wins[0].title) || x.cls;
-    return '<button class="tb app' + (run ? ' run' : '') + (act ? ' act' : '') + (run && !prev.has(x.key) ? ' pop' : '') + '" data-key="' + esc(x.key) + '" aria-label="' + esc(title) + '">' + icon(x.app) + '</button>';
-  }).join('');
+    let el = tbEl(x.key), baru = false;
+    if (!el) {
+      el = document.createElement('button');
+      el.className = 'tb app'; el.dataset.key = x.key; el.innerHTML = icon(x.app); baru = true;
+      if (!first) { el.classList.add('enter'); setTimeout(() => el.classList.remove('enter'), 420); }
+    }
+    const wasRun = el.classList.contains('run');
+    el.classList.toggle('run', run); el.classList.toggle('act', act);
+    if (run && !wasRun && !baru) { replay(el, 'pop'); setTimeout(() => el.classList.remove('pop'), 460); }
+    if (el.getAttribute('aria-label') !== title) el.setAttribute('aria-label', title);
+    if (el === cur) { cur = el.nextSibling; while (cur && cur.classList.contains('leaving')) cur = cur.nextSibling; }
+    else box.insertBefore(el, cur);
+  });
 }
 function tbClick(key) {
   const x = groups().find((y) => y.key === key);
@@ -238,13 +276,62 @@ $('tbApps').addEventListener('click', (e) => {
   tbClick(b.dataset.key);
 });
 $('tbApps').addEventListener('contextmenu', (e) => { e.preventDefault(); });
+/* Bayangan gerak. Jendela Linux muncul dan hilang seketika di layar VNC, jadi bingkai kaca meluncur dari atau ke ikon taskbar supaya terasa mulus. */
+let winSeen = false;
+function fbMap() {
+  const c = document.querySelector('#desk canvas');
+  if (!c || !c.width) return null;
+  const r = c.getBoundingClientRect();
+  return { l: r.left, t: r.top, sx: r.width / c.width, sy: r.height / c.height };
+}
+function ghost(rect, app, key, mode) {
+  const m = fbMap(), layer = $('ghosts');
+  if (!m || !layer || !layer.animate || !rect || rect.w < 40 || rect.h < 30) return;
+  const btn = tbEl(key);
+  const g = document.createElement('div');
+  g.className = 'ghost';
+  const L0 = m.l + rect.x * m.sx, T0 = m.t + rect.y * m.sy, W0 = rect.w * m.sx, H0 = rect.h * m.sy;
+  g.style.cssText = 'left:' + L0 + 'px;top:' + T0 + 'px;width:' + W0 + 'px;height:' + H0 + 'px';
+  if (app) g.innerHTML = icon(app);
+  layer.appendChild(g);
+  let from = 'none';
+  if (btn) {
+    const b = btn.getBoundingClientRect();
+    const dx = b.left + b.width / 2 - (L0 + W0 / 2), dy = b.top + b.height / 2 - (T0 + H0 / 2);
+    from = 'translate(' + dx + 'px,' + dy + 'px) scale(' + Math.max(.04, b.width / W0) + ',' + Math.max(.04, b.height / H0) + ')';
+  } else from = 'translateY(24px) scale(.9)';
+  const ease = 'cubic-bezier(.2,.8,.2,1)';
+  let kf, ms;
+  if (mode === 'open') { kf = [{ transform: from, opacity: .9 }, { transform: 'none', opacity: .55, offset: .6 }, { transform: 'none', opacity: 0 }]; ms = 380; }
+  else if (mode === 'min') { kf = [{ transform: 'none', opacity: .7 }, { transform: from, opacity: 0 }]; ms = 300; }
+  else { kf = [{ transform: 'none', opacity: .55 }, { transform: 'scale(.94)', opacity: 0 }]; ms = 220; }
+  const a = g.animate(kf, { duration: ms, easing: ease, fill: 'both' });
+  const done = () => { if (g.parentNode) g.parentNode.removeChild(g); };
+  a.onfinish = done; setTimeout(done, ms + 400);
+}
+function keyOf(w) { const a = appOf(w.cls); return { key: a ? a.id : 'cls:' + w.cls, app: a }; }
+function ghostDiff(lama, baru) {
+  if (!winSeen) { winSeen = true; return; }
+  const om = {}, nm = {};
+  (lama.w || []).forEach((w) => { om[w.id] = w; });
+  (baru.w || []).forEach((w) => { nm[w.id] = w; });
+  (baru.w || []).forEach((w) => {
+    const o = om[w.id], k = keyOf(w);
+    if (!o) { if (!w.min) ghost(w, k.app, k.key, 'open'); }
+    else if (!o.min && w.min) ghost(o, k.app, k.key, 'min');
+    else if (o.min && !w.min) ghost(w, k.app, k.key, 'open');
+  });
+  (lama.w || []).forEach((w) => { if (!nm[w.id] && !w.min) { const k = keyOf(w); ghost(w, k.app, k.key, 'close'); } });
+}
 function pollWindows() {
   let j = '';
   try { j = L.windows ? L.windows() : ''; } catch (e) { }
   if (j && j !== lastWinJson) {
     lastWinJson = j;
+    const lama = WIN;
     try { WIN = JSON.parse(j); if (!WIN.w) WIN.w = []; } catch (e) { WIN = { w: [] }; }
     renderTaskbar();
+    try { ghostDiff(lama, WIN); } catch (e) { }
   }
   setTimeout(pollWindows, 700);
 }
@@ -305,6 +392,7 @@ function renderCal() {
     h += '<div class="d' + (d.getMonth() !== first.getMonth() ? ' mute' : '') + (today ? ' today' : '') + '">' + d.getDate() + '</div>';
   }
   $('calGrid').innerHTML = h;
+  replay($('calGrid'), 'flip');
   $('calDay').textContent = HARI[now.getDay()] + ', ' + now.getDate() + ' ' + BULAN[now.getMonth()] + ' ' + now.getFullYear();
 }
 $('calPrev').addEventListener('click', () => { calOff--; renderCal(); });
@@ -313,15 +401,15 @@ $('calNext').addEventListener('click', () => { calOff++; renderCal(); });
 /* ---------------- Aplikasi Pengaturan ---------------- */
 let curPage = 'sistem';
 const settings = $('settings');
-function openSettings(p) { settings.classList.remove('hidden'); renderPage(p || curPage); }
+function openSettings(p) { settings.classList.remove('hidden'); renderPage(p || curPage, true); }
 $('setClose').addEventListener('click', () => { settings.classList.add('hidden'); if (rfb) rfb.focus(); });
-$('setNav').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) renderPage(b.dataset.p); });
+$('setNav').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) renderPage(b.dataset.p, b.dataset.p !== curPage); });
 function row(iconSvg, title, sub, right) {
   return '<div class="row2">' + (iconSvg || '') + '<div class="rt"><b>' + title + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</div>' + (right || '') + '</div>';
 }
 const SI = (p) => '<svg class="ri" viewBox="0 0 24 24">' + p + '</svg>';
 function refreshSettings() { if (!settings.classList.contains('hidden')) renderPage(curPage); }
-function renderPage(p) {
+function renderPage(p, anim) {
   curPage = p;
   document.querySelectorAll('#setNav [data-p]').forEach((b) => b.classList.toggle('on', b.dataset.p === p));
   const m = $('setMain');
@@ -371,8 +459,12 @@ function renderPage(p) {
       row('', 'Perangkat', 'Samsung Galaxy Tab S10 FE') + row('', 'Pemilik', 'Mhycka') +
       row('', 'Aplikasi bawaan', 'Chromium, VSCodium, Arduino IDE, LibreOffice, Thonny, dan lainnya') + '</div>';
   }
-  m.innerHTML = h;
-  m.scrollTop = 0;
+  if (anim || !m.firstChild) {
+    m.classList.remove('swap'); m.innerHTML = h; m.scrollTop = 0; void m.offsetWidth; m.classList.add('swap');
+  } else {
+    m.classList.remove('swap');
+    const t = document.createElement('template'); t.innerHTML = h; morph(m, t.content);
+  }
 }
 $('setMain').addEventListener('click', (e) => {
   const t = e.target.closest('button'); if (!t) return;
@@ -434,7 +526,6 @@ window.onAndroidBack = () => {
 
 async function loadCatalog() {
   try { APPS = (await (await fetch('apps.json')).json()).apps; } catch (e) { APPS = []; }
-  try { ICONS = await (await fetch('icons/index.json')).json(); } catch (e) { ICONS = {}; }
   renderStart(); renderTaskbar(); pollWindows();
 }
 applyTheme(false);

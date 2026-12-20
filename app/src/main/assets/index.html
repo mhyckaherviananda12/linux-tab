@@ -10,9 +10,10 @@
 </head>
 <body class="light">
 <div id="desk"></div>
+<div id="ghosts"></div>
 
 <!-- Menu Start -->
-<div id="start" class="panel hidden">
+<div id="start" class="panel anim hidden">
   <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="sq" type="search" placeholder="Cari aplikasi, atau ketik perintah" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
   <div id="vPinned" class="view">
     <div class="sec"><b>Disematkan</b><button class="chip" id="bAll">Semua aplikasi<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
@@ -35,7 +36,7 @@
       <button class="round" id="power" aria-label="Daya"><svg viewBox="0 0 24 24"><path d="M12 3v8M7 6.5a7.5 7.5 0 1 0 10 0"/></svg></button>
     </div>
   </div>
-  <div id="pmenu" class="panel small hidden">
+  <div id="pmenu" class="panel small anim hidden">
     <button data-a="restart"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Mulai ulang desktop</button>
     <button data-a="stop"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>Hentikan desktop</button>
     <button data-a="log"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7zM10 12h5M10 16h5"/></svg>Lihat catatan</button>
@@ -44,7 +45,7 @@
 </div>
 
 <!-- Pengaturan cepat -->
-<div id="qs" class="panel hidden">
+<div id="qs" class="panel anim hidden">
   <div class="tiles">
     <button class="tile2" id="tDark"><span class="ti"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><b>Mode gelap</b><i id="tDarkS">Mati</i></button>
     <button class="tile2" id="tKbd"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></span><b>Papan ketik</b><i id="tKbdS">Tersembunyi</i></button>
@@ -60,14 +61,14 @@
 </div>
 
 <!-- Kalender -->
-<div id="cal" class="panel hidden">
+<div id="cal" class="panel anim hidden">
   <div class="calhead"><b id="calTitle"></b><span><button class="round sm" id="calPrev"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="round sm" id="calNext"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
   <div class="calgrid" id="calGrid"></div>
   <div class="calday" id="calDay"></div>
 </div>
 
 <!-- Aplikasi Pengaturan MhyOs -->
-<div id="settings" class="win hidden">
+<div id="settings" class="win anim hidden">
   <div class="wtitle"><span><img src="icons-mhyos/settings.svg" alt="">Pengaturan</span><button class="wclose" id="setClose" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="wbody">
     <nav id="setNav">
@@ -82,7 +83,7 @@
   </div>
 </div>
 
-<div id="jump" class="panel small hidden"></div>
+<div id="jump" class="panel small anim hidden"></div>
 
 <!-- Taskbar melayang -->
 <div id="taskbar">
@@ -121,7 +122,7 @@
   </div>
 </div>
 
-<div id="toast" class="hidden"></div>
+<div id="toast" class="anim hidden"></div>
 <textarea id="kbd" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
 
 <script src="js/diag.js"></script>

@@ -20,7 +20,9 @@ body.dark {
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1220; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: var(--tx); user-select: none; -webkit-user-select: none; touch-action: none; font-feature-settings: "cv11", "ss01"; }
 button { font: inherit; color: inherit; }
-.hidden { display: none !important; }
+.hidden:not(.anim) { display: none !important; }
+.anim { transition: opacity .2s var(--ease), transform .26s var(--ease), visibility 0s linear 0s; }
+.anim.hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s ease-in, transform .18s ease-in, visibility 0s linear .18s; }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 #desk { position: fixed; inset: 0; background: #c9dbf7 center/cover no-repeat; overflow: hidden; }
@@ -29,7 +31,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 /* Panel kaca bersama */
 .panel { position: fixed; z-index: 45; background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
   border: 1px solid var(--line); border-radius: var(--r2); box-shadow: var(--shadow); color: var(--tx);
-  animation: rise .22s var(--ease); }
+  transform-origin: 50% 100%; }
+.panel.hidden { transform: translateY(16px) scale(.97); }
 .panel.small { border-radius: var(--r); padding: 6px; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
 .round { all: unset; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background .15s; cursor: pointer; }
@@ -107,7 +110,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .user:active { background: var(--card-h); }
 .av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--acc2), var(--acc)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
 .av.big { width: 56px; height: 56px; font-size: 22px; }
-#pmenu { position: absolute; right: 16px; bottom: 70px; min-width: 240px; }
+#pmenu { transform-origin: 100% 100%; position: absolute; right: 16px; bottom: 70px; min-width: 240px; }
 #pmenu button, #jump button { all: unset; display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px; font-size: 13.5px; cursor: pointer; }
 #pmenu button svg, #jump button svg { width: 18px; height: 18px; }
 #pmenu button:active, #jump button:active { background: var(--card-h); }
@@ -124,7 +127,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .cmdic { width: 30px; height: 30px; border-radius: 9px; background: #23262f; color: #6fd3ff; display: flex; align-items: center; justify-content: center; font: 600 13px ui-monospace, monospace; }
 
 /* Pengaturan cepat */
-#qs { right: var(--tb-gap); bottom: calc(var(--tb-h) + var(--tb-gap) * 2); width: 380px; padding: 18px; }
+#qs { transform-origin: 100% 100%; right: var(--tb-gap); bottom: calc(var(--tb-h) + var(--tb-gap) * 2); width: 380px; padding: 18px; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .tile2 { all: unset; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); cursor: pointer; transition: background .18s, transform .12s; min-height: 88px; }
 .tile2:active { transform: scale(.96); }
@@ -136,7 +139,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .qfoot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; color: var(--tx2); font-size: 12.5px; }
 
 /* Kalender */
-#cal { right: var(--tb-gap); bottom: calc(var(--tb-h) + var(--tb-gap) * 2); width: 340px; padding: 18px; }
+#cal { transform-origin: 100% 100%; right: var(--tb-gap); bottom: calc(var(--tb-h) + var(--tb-gap) * 2); width: 340px; padding: 18px; }
 .calhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .calhead b { font-size: 15px; font-weight: 650; text-transform: capitalize; }
 .calhead span { display: flex; gap: 2px; }
@@ -149,8 +152,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 /* Jendela Pengaturan */
 .win { position: fixed; z-index: 44; left: 50%; top: 50%; width: min(980px, 92vw); height: min(640px, calc(100vh - 110px)); transform: translate(-50%, calc(-50% - 30px)); background: var(--glass-strong);
-  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); border-radius: var(--r2); box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; animation: winin .24s var(--ease); }
-@keyframes winin { from { opacity: 0; transform: translate(-50%, calc(-50% - 16px)) scale(.97); } to { opacity: 1; transform: translate(-50%, calc(-50% - 30px)); } }
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); border-radius: var(--r2); box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; }
+.win.hidden { transform: translate(-50%, calc(-50% - 12px)) scale(.95); }
 .wtitle { height: 46px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 18px; font-size: 13px; font-weight: 500; }
 .wtitle span { display: flex; align-items: center; gap: 10px; }
 .wtitle img { width: 18px; height: 18px; }
@@ -184,7 +187,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .seg button { all: unset; padding: 6px 14px; border-radius: 8px; font-size: 12.5px; cursor: pointer; }
 .seg button.on { background: var(--acc); color: #fff; font-weight: 600; }
 .wps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.wps button { all: unset; cursor: pointer; border-radius: 12px; overflow: hidden; aspect-ratio: 16/10; background: center/cover; box-shadow: inset 0 0 0 1px var(--line); position: relative; transition: transform .12s; }
+.wps button { all: unset; cursor: pointer; border-radius: 12px; overflow: hidden; aspect-ratio: 16/10; background: center/cover; box-shadow: inset 0 0 0 1px var(--line); position: relative; transition: transform .12s, box-shadow .2s; }
 .wps button:active { transform: scale(.97); }
 .wps button.on { box-shadow: 0 0 0 3px var(--acc); }
 .wps button span { position: absolute; left: 8px; bottom: 6px; font-size: 12px; font-weight: 600; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.4); }
@@ -198,7 +201,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 /* Layar menyala */
 #boot { position: fixed; z-index: 60; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #0d1226; color: #fff; }
-#boot.gone { display: none; }
+#boot { transition: opacity .55s ease, visibility 0s linear 0s; }
+#boot.gone { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .55s ease, visibility 0s linear .55s; }
+#boot.gone .bootc { transform: scale(1.06); opacity: 0; }
+.bootc { transition: transform .55s var(--ease), opacity .4s ease; }
 .bootbg { position: absolute; inset: 0; background: url("../wallpapers/mhyos-malam-kecil.jpg") center/cover; filter: blur(2px) brightness(.85); transform: scale(1.04); }
 .bootc { position: relative; width: min(440px, 86vw); text-align: center; display: flex; flex-direction: column; align-items: center; }
 .logo { width: 96px; height: 92px; filter: drop-shadow(0 10px 34px rgba(0,170,255,.45)); animation: breathe 2.4s ease-in-out infinite; }
@@ -218,5 +224,58 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .row .primary { background: #fff; color: #14306e; border-color: #fff; }
 .row button:active { opacity: .8; }
 
-#toast { position: fixed; z-index: 70; left: 50%; bottom: calc(var(--tb-h) + var(--tb-gap) * 2 + 6px); transform: translateX(-50%); padding: 10px 18px; border-radius: 999px; background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); box-shadow: var(--shadow-s); font-size: 13px; animation: rise .2s var(--ease); }
+#toast { position: fixed; z-index: 70; left: 50%; bottom: calc(var(--tb-h) + var(--tb-gap) * 2 + 6px); transform: translateX(-50%); padding: 10px 18px; border-radius: 999px; background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); box-shadow: var(--shadow-s); font-size: 13px; }
+#toast.hidden { transform: translate(-50%, 12px) scale(.96); }
 #kbd { position: fixed; z-index: -1; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; }
+
+/* Transisi halus untuk semua kontrol */
+.round, .chip, .rec button, .user, #pmenu button, #jump button, .list button, .wclose, #setNav button, .btn, .seg button, .tt, .search-tb, .calgrid .d {
+  transition: background-color .16s var(--ease), color .16s, transform .14s var(--ease), box-shadow .2s, opacity .16s; }
+.round:active, .chip:active, .btn:active, .seg button:active, .wclose:active { transform: scale(.94); }
+.rec button:active, .list button:active, #pmenu button:active, #jump button:active, #setNav button:active, .user:active { transform: scale(.98); }
+.tb:not(:active):hover, .tile:hover, .rec button:hover, .list button:hover, #pmenu button:hover, #jump button:hover, #setNav button:hover, .tt:hover, .tile2:hover { background-color: var(--card); }
+@media (hover: none) { .tb:hover, .tile:hover, .rec button:hover, .list button:hover, #pmenu button:hover, #jump button:hover, #setNav button:hover, .tt:hover, .tile2:hover { background-color: transparent; } }
+#setNav button.on::before { animation: bar .28s var(--ease); transform-origin: 50% 50%; }
+@keyframes bar { from { transform: scaleY(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+.tb.app.act { transition: background .2s, transform .12s var(--ease); }
+.tile2 { transition: background .18s, transform .14s var(--ease), border-color .18s; }
+.tile2.on { border-color: var(--acc); }
+.seg button.on { transition: background-color .2s, color .2s; }
+
+/* Pergantian tampilan di Start dan halaman Pengaturan */
+#vPinned, #vAll, #vSearch { animation: vin .22s var(--ease); }
+@keyframes vin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+#start:not(.hidden) .tile { animation: tin .3s var(--ease) both; }
+#start:not(.hidden) .tile:nth-child(6n+2) { animation-delay: .015s; } #start:not(.hidden) .tile:nth-child(6n+3) { animation-delay: .03s; }
+#start:not(.hidden) .tile:nth-child(6n+4) { animation-delay: .045s; } #start:not(.hidden) .tile:nth-child(6n+5) { animation-delay: .06s; } #start:not(.hidden) .tile:nth-child(6n) { animation-delay: .075s; }
+@keyframes tin { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }
+#setMain.swap > * { animation: pin .28s var(--ease) both; }
+#setMain.swap > *:nth-child(2) { animation-delay: .03s; } #setMain.swap > *:nth-child(3) { animation-delay: .06s; } #setMain.swap > *:nth-child(4) { animation-delay: .09s; }
+#setMain.swap > *:nth-child(n+5) { animation-delay: .12s; }
+@keyframes pin { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Taskbar, ikon masuk dan keluar */
+.tb.app { transition: background .15s, transform .14s var(--ease), width .22s var(--ease), min-width .22s var(--ease), opacity .2s, margin .22s var(--ease); }
+.tb.app.enter { animation: tbin .32s var(--ease) both; }
+@keyframes tbin { from { opacity: 0; transform: translateY(10px) scale(.7); } to { opacity: 1; transform: none; } }
+.tb.app.leaving { width: 0; min-width: 0; opacity: 0; transform: scale(.6); margin: 0 -1px; overflow: hidden; pointer-events: none; }
+.tb.app .ai, .tb.app .ic { transition: transform .16s var(--ease); }
+.tb.app:active .ai, .tb.app:active .ic { transform: scale(.88); }
+.tb.app.act .ai, .tb.app.act .ic { transform: translateY(-1px); }
+.tb.app.act:active .ai, .tb.app.act:active .ic { transform: scale(.88); }
+
+/* Bayangan gerak jendela Linux, memberi kesan membuka dan menutup */
+#ghosts { position: fixed; inset: 0; z-index: 38; pointer-events: none; overflow: hidden; }
+.ghost { position: absolute; border-radius: 12px; background: linear-gradient(135deg, rgba(120,170,255,.28), rgba(255,255,255,.14)); border: 1px solid rgba(255,255,255,.4);
+  box-shadow: 0 20px 50px rgba(15,30,70,.28), inset 0 0 0 1px rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; opacity: 0; will-change: transform, opacity; }
+.ghost .ai { width: 56px; height: 56px; opacity: .95; }
+
+/* Hormati pengaturan kurangi gerak */
+@media (prefers-reduced-motion: reduce) {
+  .anim, .anim.hidden, .tb, .tile, .tile2, .tb.app, #boot, .bootc { transition-duration: .01s !important; }
+  #vPinned, #vAll, #vSearch, #start .tile, #setMain.swap > *, .tb.app.enter { animation: none !important; }
+  #ghosts { display: none; }
+}
+
+#calGrid.flip { animation: vin .22s var(--ease); }
+body.theming, body.theming * { transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, box-shadow .4s ease !important; }

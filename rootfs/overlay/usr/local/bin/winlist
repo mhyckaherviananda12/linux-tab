@@ -45,8 +45,15 @@ def run():
                     if isinstance(title, bytes):
                         title = title.decode('latin-1')
                 c = w.get_wm_class() or ('', '')
-                wins.append({'id': hex(wid), 'cls': (c[0] or '') + '.' + (c[1] or ''), 'title': title[:120],
-                             'min': HID in sv, 'act': wid == act})
+                item = {'id': hex(wid), 'cls': (c[0] or '') + '.' + (c[1] or ''), 'title': title[:120],
+                        'min': HID in sv, 'act': wid == act}
+                try:
+                    g = w.get_geometry()
+                    o = r.translate_coords(wid, 0, 0)
+                    item.update({'x': int(o.x), 'y': int(o.y), 'w': int(g.width), 'h': int(g.height)})
+                except Exception:
+                    pass
+                wins.append(item)
             except (error.XError, error.BadWindow):
                 pass
         data = json.dumps({'active': hex(act), 'w': wins}, ensure_ascii=False)
