@@ -2,4 +2,5 @@
 if [ -x /opt/arduino-ide/arduino-ide ]; then
   exec /opt/arduino-ide/arduino-ide --no-sandbox --disable-gpu "$@"
 fi
+export _JAVA_OPTIONS="-Dawt.useSystemAAFontSettings=on -Dswing.aatext=true -Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel"
 exec /usr/bin/arduino "$@"

@@ -1,0 +1,4 @@
+#!/bin/bash
+# Arduino IDE Debian memeriksa grup dialout. Di Android akses USB serial diatur sistem, jadi pemeriksaan ini dilewati.
+out=$(/usr/bin/groups "$@" 2>/dev/null)
+echo "$out dialout"

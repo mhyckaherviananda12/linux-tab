@@ -62,6 +62,7 @@ PY
     sleep 1
   done
   dt=$(( $(date +%s) - t0 ))
+  { echo "== $id"; PE wmctrl -lx; cat "$WJ"; echo; } >> "$SH/wm.txt" 2>&1 </dev/null
   if [ -n "$wid" ]; then
     sleep 6
     snap "app-$id"
@@ -71,22 +72,26 @@ PY
     gagal "aplikasi $id tidak memunculkan jendela dalam $dt detik"
   fi
   # Tutup semua jendela baru supaya uji berikutnya bersih
-  for w in $(python3 -c "import json;o=set('$before'.split(','));print(' '.join(w['id'] for w in json.load(open('$WJ')).get('w',[]) if w['id'] not in o))" 2>/dev/null); do
-    PE wmctrl -ic "$w" 2>/dev/null
-  done
+  baru() { PE wmctrl -l </dev/null 2>/dev/null | awk '{print $1}' | while read -r x; do case ",$before," in *",$(printf '0x%x' $((x)))",*) ;; *) echo "$x";; esac; done; }
+  for w in $(baru); do PE wmctrl -ic "$w" </dev/null 2>/dev/null; done
   sleep 4
+  for w in $(baru); do PE xdotool windowkill "$w" </dev/null 2>/dev/null; done
+  sleep 2
 done 3< "$W/apps.txt"
 cp "$WJ" "$SH/windows.json" 2>/dev/null
 
 # Uji fungsi
-PE bash -c 'pkill -f soffice; cd /tmp && printf "Halo dari Linux Tab\n" > uji.txt && timeout 120 soffice --headless --convert-to docx uji.txt && timeout 120 soffice --headless --convert-to pdf uji.docx && ls -la uji.docx uji.pdf' > "$SH/office.log" 2>&1
+PE bash -c 'pkill -x soffice.bin; sleep 2; cd /tmp && printf "Halo dari Linux Tab\n" > uji.txt && timeout 120 soffice --headless --convert-to docx uji.txt && timeout 120 soffice --headless --convert-to pdf uji.docx && ls -la uji.docx uji.pdf' > "$SH/office.log" 2>&1
 [ -f "$W/rootfs/tmp/uji.pdf" ] && lulus "LibreOffice membuat docx dan pdf" || gagal "LibreOffice gagal mengonversi"
 PE bash -c 'printf "<h1 style=\"font-family:Inter\">Chromium jalan</h1>" > /tmp/uji.html; timeout 90 chromium --headless --no-sandbox --disable-gpu --screenshot=/run/linuxtab/chromium-headless.png --window-size=1000,600 file:///tmp/uji.html' > "$SH/chromium.log" 2>&1
 [ -f "$W/run/chromium-headless.png" ] && lulus "Chromium merender halaman" || gagal "Chromium gagal merender"
-PE timeout 60 codium --version > "$SH/codium.log" 2>&1 && lulus "VSCodium $(head -1 "$SH/codium.log")" || gagal "VSCodium --version gagal"
+PE timeout 60 codium --version > "$SH/codium.log" 2>&1 && lulus "VSCodium versi $(grep -v "^+" "$SH/codium.log" | head -1)" || gagal "VSCodium --version gagal"
 PE bash -c 'CLI=$(ls /opt/arduino-ide/resources/app/lib/backend/resources/arduino-cli 2>/dev/null || command -v arduino-cli); echo "CLI=$CLI"; [ -n "$CLI" ] || exit 2
   "$CLI" version && "$CLI" core update-index && "$CLI" core install arduino:avr && "$CLI" sketch new /tmp/Kedip &&
-  "$CLI" compile -b arduino:avr:uno /tmp/Kedip' > "$SH/arduino.log" 2>&1 && lulus "Arduino mengompilasi sketsa untuk Uno" || gagal "Arduino gagal mengompilasi (lihat arduino.log)"
+  "$CLI" compile -b arduino:avr:uno /tmp/Kedip' > "$SH/arduino.log" 2>&1 \
+  || PE timeout 400 arduino-ide --board arduino:avr:uno --verify /usr/share/arduino/examples/01.Basics/Blink/Blink.ino >> "$SH/arduino.log" 2>&1 </dev/null
+grep -qiE "Sketch uses|bytes .* of program storage|Sketch menggunakan" "$SH/arduino.log" && lulus "Arduino mengompilasi Blink untuk Uno" || gagal "Arduino gagal mengompilasi (lihat arduino.log)"
+PE bash -c 'vlc --version | head -2; ls /usr/lib/aarch64-linux-gnu/vlc/plugins/gui; timeout 25 vlc -vv 2>&1 | tail -25' > "$SH/vlc.log" 2>&1 </dev/null
 PE python3 -c "import tkinter, sys; print('python', sys.version.split()[0])" >> "$HASIL" 2>&1 && lulus "Python dan tkinter tersedia" || gagal "Python atau tkinter bermasalah"
 cp "$W/rootfs/tmp/cmd.log" "$W/rootfs/tmp/winlist.log" "$W/rootfs/etc/linuxtab-aplikasi" "$SH/" 2>/dev/null
 cp -r "$PWD/out/icons" "$SH/icons" 2>/dev/null

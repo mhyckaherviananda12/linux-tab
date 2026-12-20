@@ -93,6 +93,8 @@ python3 "$HERE/make-wallpaper.py" /tmp/linuxtab.png
 sudo cp /tmp/linuxtab.png "$R/usr/share/backgrounds/linuxtab.png"
 sudo chmod +x "$R"/usr/local/bin/*
 # Jalankan VSCodium lewat pembungkus tanpa sandbox, juga dari menu aplikasi
+sudo chroot "$R" glib-compile-schemas /usr/share/glib-2.0/schemas || true
+for f in "$R"/usr/share/applications/arduino*.desktop; do [ -f "$f" ] && sudo sed -i 's#^Exec=arduino#Exec=/usr/local/bin/arduino-ide#' "$f"; done
 for f in "$R"/usr/share/applications/codium*.desktop; do [ -f "$f" ] && sudo sed -i 's#/usr/share/codium/codium#/usr/local/bin/codium#g' "$f"; done
 # Ikon Arduino IDE 2 ke tema hicolor; bila memakai Arduino dari Debian, sembunyikan peluncur buatan kita yang ganda
 if [ -d "$R/opt/arduino-ide" ]; then

@@ -176,7 +176,7 @@ public final class LinuxRuntime {
         libDir.mkdirs();
         copyAsset("proot", proot);
         if (hasAsset("proot-loader")) copyAsset("proot-loader", loader);
-        for (String lib : new String[]{"libtalloc.so.2"}) {
+        for (String lib : new String[]{"libtalloc.so.2", "libandroid-shmem.so"}) {
             if (hasAsset(lib)) copyAsset(lib, new File(libDir, lib));
         }
     }
@@ -301,7 +301,7 @@ public final class LinuxRuntime {
         new File(runDir, "windows.json").delete();
         logFile.delete();
         logLine("Linux Tab, Android " + android.os.Build.VERSION.RELEASE + " (SDK " + android.os.Build.VERSION.SDK_INT + "), " + android.os.Build.MODEL + ", ABI " + android.os.Build.SUPPORTED_ABIS[0]);
-        logLine("proot " + proot.length() + " byte, loader " + (loader.exists() ? loader.length() + " byte" : "tidak ada") + ", talloc " + new File(libDir, "libtalloc.so.2").exists());
+        logLine("proot " + proot.length() + " byte, loader " + (loader.exists() ? loader.length() + " byte" : "tidak ada") + ", talloc " + new File(libDir, "libtalloc.so.2").exists() + ", shmem " + new File(libDir, "libandroid-shmem.so").exists());
         try {
             List<String> v = new ArrayList<>();
             v.add(proot.getPath()); v.add("--version");
