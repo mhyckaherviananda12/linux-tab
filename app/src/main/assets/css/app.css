@@ -7,7 +7,7 @@
   --glass: rgba(250,250,252,.78); --glass-strong: rgba(250,250,252,.92); --card: rgba(255,255,255,.72); --card-h: rgba(255,255,255,.95);
   --line: rgba(15,23,42,.08); --line2: rgba(15,23,42,.14); --tx: #15171c; --tx2: #5c6270; --tx3: #8a909c;
   --shadow: 0 24px 60px rgba(15,30,70,.22), 0 4px 14px rgba(15,30,70,.10); --shadow-s: 0 8px 24px rgba(15,30,70,.16);
-  --blur: blur(34px) saturate(180%);
+  --blur: blur(22px) saturate(150%);
   --r: 14px; --r2: 20px; --ease: cubic-bezier(.2,.8,.2,1);
   --tb-h: 52px; --tb-gap: 8px;
 }
@@ -279,3 +279,16 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 #calGrid.flip { animation: vin .22s var(--ease); }
 body.theming, body.theming * { transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, box-shadow .4s ease !important; }
+
+/* Kursor hanya untuk mouse, layar sentuh tidak menampilkan kursor */
+body.touchmode > canvas[style*="65535"] { visibility: hidden !important; }
+body.touchmode #desk, body.touchmode #desk canvas { cursor: none !important; }
+#desk canvas { transform: translateZ(0); }
+
+/* Saat jendela dimaksimalkan, taskbar menyatu menjadi bilah penuh di dasar layar */
+#taskbar { transition: bottom .28s var(--ease), height .28s var(--ease), background-color .28s, box-shadow .28s, border-color .28s; border-top: 1px solid transparent; }
+.pill { transition: background-color .28s, border-color .28s, box-shadow .28s, border-radius .28s; }
+body.docked #taskbar { bottom: 0; height: calc(var(--tb-h) + var(--tb-gap) * 2); pointer-events: auto; background: var(--glass-strong); border-top-color: var(--line);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+body.docked .pill { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+body.docked .pill.tray { right: 6px; }

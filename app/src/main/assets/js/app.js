@@ -70,11 +70,12 @@ async function connect() {
   rfb.resizeSession = false;
   rfb.clipViewport = false;
   rfb.background = 'transparent';
-  rfb.qualityLevel = 7;
-  rfb.compressionLevel = 2;
+  rfb.qualityLevel = 6;
+  rfb.compressionLevel = 1;
   rfb.addEventListener('connect', () => {
     retry = 0; $('boot').classList.add('gone'); rfb.focus();
     if (!themedOnce) { themedOnce = true; applyTheme(true); }
+    setStrut();
   });
   rfb.addEventListener('disconnect', () => {
     rfb = null;
@@ -82,6 +83,8 @@ async function connect() {
     if (++retry > 8) setBoot('Terputus', 'Layar desktop terputus', 100, true);
   });
 }
+// Menyisakan ruang di bawah layar untuk taskbar, supaya jendela yang dimaksimalkan berhenti tepat di atasnya.
+function setStrut() { try { L.run('echo ' + Math.round((52 + 8 * 2) * S) + ' > /run/linuxtab/strut'); } catch (e) { } }
 function restartDesktop() {
   userStopped = false; retry = 0; L.stop();
   if (rfb) { rfb.disconnect(); rfb = null; }
@@ -113,6 +116,12 @@ function toast(m) {
   t.textContent = m; t.classList.remove('hidden');
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), 2600);
 }
+
+/* ---------------- Sentuh atau mouse ---------------- */
+// Tanpa mouse layar bekerja sebagai layar sentuh biasa. Kursor baru tampil setelah mouse digerakkan.
+function setPointer(e) { document.body.classList.toggle('touchmode', e.pointerType !== 'mouse'); }
+['pointerdown', 'pointermove'].forEach((n) => window.addEventListener(n, setPointer, { capture: true, passive: true }));
+document.body.classList.add('touchmode');
 
 /* ---------------- Gerak ---------------- */
 function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
@@ -331,6 +340,7 @@ function pollWindows() {
     const lama = WIN;
     try { WIN = JSON.parse(j); if (!WIN.w) WIN.w = []; } catch (e) { WIN = { w: [] }; }
     renderTaskbar();
+    document.body.classList.toggle('docked', (WIN.w || []).some((x) => x.act && !x.min && x.max));
     try { ghostDiff(lama, WIN); } catch (e) { }
   }
   setTimeout(pollWindows, 700);

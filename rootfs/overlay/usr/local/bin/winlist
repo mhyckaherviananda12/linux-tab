@@ -20,8 +20,27 @@ def run():
         '_NET_WM_STATE_HIDDEN', '_NET_WM_STATE_SKIP_TASKBAR', '_NET_WM_WINDOW_TYPE', 'WM_TRANSIENT_FOR')]
     bad = {A('_NET_WM_WINDOW_TYPE_' + t) for t in (
         'DESKTOP', 'DOCK', 'SPLASH', 'MENU', 'POPUP_MENU', 'DROPDOWN_MENU', 'TOOLTIP', 'NOTIFICATION', 'TOOLBAR', 'UTILITY')}
+    MAXV = A('_NET_WM_STATE_MAXIMIZED_VERT'); FULL = A('_NET_WM_STATE_FULLSCREEN')
+    STRUT, STRUTP, DOCK = A('_NET_WM_STRUT'), A('_NET_WM_STRUT_PARTIAL'), A('_NET_WM_WINDOW_TYPE_DOCK')
+    scr = d.screen()
+    dock = scr.root.create_window(0, 0, 1, 1, 0, scr.root_depth, X.InputOutput, background_pixel=0)
+    dock.change_property(TYP, A('ATOM'), 32, [DOCK])
+    dock.set_wm_name('mhyos-taskbar')
+    dock.set_wm_class('mhyos-strut', 'mhyos-strut')
+    dock.map()
+    strut_now = -1
     last = None
     while True:
+        try:
+            h = int(open('/run/linuxtab/strut').read().strip() or 0)
+        except Exception:
+            h = 0
+        if h != strut_now:
+            strut_now = h
+            wd = scr.width_in_pixels
+            dock.change_property(STRUT, X.CARDINAL, 32, [0, 0, 0, h])
+            dock.change_property(STRUTP, X.CARDINAL, 32, [0, 0, 0, h, 0, 0, 0, 0, 0, 0, 0, wd - 1])
+            d.flush()
         p = r.get_full_property(CL, X.AnyPropertyType)
         ids = list(p.value) if p else []
         a = r.get_full_property(ACT, X.AnyPropertyType)
@@ -46,7 +65,7 @@ def run():
                         title = title.decode('latin-1')
                 c = w.get_wm_class() or ('', '')
                 item = {'id': hex(wid), 'cls': (c[0] or '') + '.' + (c[1] or ''), 'title': title[:120],
-                        'min': HID in sv, 'act': wid == act}
+                        'min': HID in sv, 'act': wid == act, 'max': (MAXV in sv) or (FULL in sv)}
                 try:
                     g = w.get_geometry()
                     o = r.translate_coords(wid, 0, 0)

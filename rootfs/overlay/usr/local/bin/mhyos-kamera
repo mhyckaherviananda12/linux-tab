@@ -28,6 +28,8 @@ class Kamera:
         self.root.configure(bg=BG)
         self.front = True
         self.jpeg = None
+        self.fno = 0
+        self.shown = -1
         self.gen = 0
         self.msg = 'Menyalakan kamera'
         self.view = tk.Canvas(self.root, bg='#000', highlightthickness=0)
@@ -62,7 +64,7 @@ class Kamera:
         threading.Thread(target=self.reader, args=(self.gen, self.front), daemon=True).start()
 
     def reader(self, gen, front):
-        url = '%s?cam=%s&w=1280&h=720' % (BASE, 'front' if front else 'back')
+        url = '%s?cam=%s&w=640&h=480' % (BASE, 'front' if front else 'back')
         while gen == self.gen:
             try:
                 r = urllib.request.urlopen(url, timeout=8)
@@ -75,6 +77,7 @@ class Kamera:
                         n = int(line.split(b':')[1])
                         r.readline()
                         self.jpeg = r.read(n)
+                        self.fno += 1
             except Exception as e:
                 body = ''
                 try:
@@ -87,24 +90,33 @@ class Kamera:
     def tick(self):
         j = self.jpeg
         cw, ch = max(self.view.winfo_width(), 2), max(self.view.winfo_height(), 2)
-        self.view.delete('all')
-        if j:
+        if j and self.fno != self.shown:
+            # Hanya menggambar bila ada gambar baru, supaya tidak menghabiskan CPU dan layar tidak ikut dikirim ulang
+            self.shown = self.fno
             try:
                 im = Image.open(io.BytesIO(j))
+                im.draft('RGB', (cw, ch))
                 if self.front:
                     im = im.transpose(Image.FLIP_LEFT_RIGHT)
-                im.thumbnail((cw, ch))
+                im.thumbnail((cw, ch), Image.BILINEAR)
                 self.photo = ImageTk.PhotoImage(im)
-                self.view.create_image(cw // 2, ch // 2, image=self.photo)
+                if getattr(self, 'img_id', None) is None:
+                    self.img_id = self.view.create_image(cw // 2, ch // 2, image=self.photo)
+                else:
+                    self.view.coords(self.img_id, cw // 2, ch // 2)
+                    self.view.itemconfigure(self.img_id, image=self.photo)
+                self.view.delete('msg')
             except Exception:
                 pass
-        if self.msg:
-            self.view.create_text(cw // 2, ch // 2, text=self.msg, fill=TXT, font=('Inter', 13), width=cw - 80)
-        self.root.after(40, self.tick)
+        if self.msg and not j:
+            self.view.delete('msg')
+            self.view.create_text(cw // 2, ch // 2, text=self.msg, fill=TXT, font=('Inter', 13), width=cw - 80, tags='msg')
+        self.root.after(30, self.tick)
 
     def switch(self):
         self.front = not self.front
         self.jpeg = None
+        self.shown = -1
         self.msg = 'Mengganti kamera'
         self.start_stream()
 

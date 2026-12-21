@@ -102,4 +102,29 @@ module.exports = async (page, catat, out) => {
   });
   if (gh.buka >= 1) ok('bayangan buka jendela muncul'); else gagal('ghost buka ' + gh.buka);
   ok('info ghost ' + JSON.stringify(gh));
+
+  // Taskbar menyatu saat jendela dimaksimalkan
+  const bar = () => page.evaluate(() => { const t = document.getElementById('taskbar'), r = t.getBoundingClientRect(); return { dock: document.body.classList.contains('docked'), bottom: innerHeight - r.bottom, h: r.height, w: r.width }; });
+  const d0 = await bar();
+  await page.evaluate(() => { window.__mockWin = { w: [{ id: '0x1', cls: 'x.y', title: 'Satu', min: false, act: true, max: true, x: 0, y: 0, w: 1600, h: 900 }] }; });
+  await w(1700);
+  const d1 = await bar();
+  await page.screenshot({ path: out + '/f-menyatu.png' });
+  if (!d0.dock && d0.bottom === 8 && d1.dock && d1.bottom === 0 && d1.w >= 1000) ok('taskbar melayang lalu menyatu penuh saat jendela maksimal (' + JSON.stringify(d1) + ')'); else gagal('dock ' + JSON.stringify([d0, d1]));
+  await page.evaluate(() => { window.__mockWin = { w: [{ id: '0x1', cls: 'x.y', title: 'Satu', min: false, act: true, max: false, x: 10, y: 10, w: 800, h: 500 }] }; });
+  await w(1700);
+  const d2 = await bar();
+  if (!d2.dock && d2.bottom === 8) ok('taskbar kembali melayang'); else gagal('undock ' + JSON.stringify(d2));
+
+  // Mode sentuh atau mouse
+  const cur = await page.evaluate(() => {
+    const c = document.createElement('canvas'); c.style.cssText = 'position:fixed;z-index:65535;visibility:visible'; document.body.appendChild(c);
+    const out = {};
+    window.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true }));
+    out.touch = getComputedStyle(c).visibility; out.cls = document.body.classList.contains('touchmode');
+    window.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', bubbles: true }));
+    out.mouse = getComputedStyle(c).visibility; out.cls2 = document.body.classList.contains('touchmode');
+    return out;
+  });
+  if (cur.touch === 'hidden' && cur.cls && cur.mouse === 'visible' && !cur.cls2) ok('kursor tersembunyi untuk sentuhan dan tampil untuk mouse'); else gagal('kursor ' + JSON.stringify(cur));
 };

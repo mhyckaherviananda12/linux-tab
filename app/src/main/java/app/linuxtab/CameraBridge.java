@@ -215,7 +215,7 @@ public final class CameraBridge {
                     if (rot != 180) { int t = iw; iw = ih; ih = t; }
                 }
                 ByteArrayOutputStream bo = new ByteArrayOutputStream(iw * ih / 4);
-                new YuvImage(nv21, ImageFormat.NV21, iw, ih, null).compressToJpeg(new Rect(0, 0, iw, ih), 80, bo);
+                new YuvImage(nv21, ImageFormat.NV21, iw, ih, null).compressToJpeg(new Rect(0, 0, iw, ih), 70, bo);
                 synchronized (frameLock) {
                     frame = bo.toByteArray();
                     frameNo++;
