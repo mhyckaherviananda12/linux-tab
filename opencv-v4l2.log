@@ -1,0 +1,39 @@
++ PE env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so env MHYOS_CAM_V4L2=1 timeout 90 python3 -c '
+import cv2
+for i, nama in ((0, '\''depan'\''), (2, '\''webcam USB'\'')):
+    c = cv2.VideoCapture(i, cv2.CAP_V4L2); ok, f = c.read()
+    print(nama, ok, None if f is None else f.shape, None if f is None else f[240, 600].tolist())
+    assert ok and f.shape[0] == 480
+    c.release()
+'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so env MHYOS_CAM_V4L2=1 timeout 90 python3 -c '
+import cv2
+for i, nama in ((0, '\''depan'\''), (2, '\''webcam USB'\'')):
+    c = cv2.VideoCapture(i, cv2.CAP_V4L2); ok, f = c.read()
+    print(nama, ok, None if f is None else f.shape, None if f is None else f[240, 600].tolist())
+    assert ok and f.shape[0] == 480
+    c.release()
+'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so env MHYOS_CAM_V4L2=1 timeout 90 python3 -c '
+import cv2
+for i, nama in ((0, '\''depan'\''), (2, '\''webcam USB'\'')):
+    c = cv2.VideoCapture(i, cv2.CAP_V4L2); ok, f = c.read()
+    print(nama, ok, None if f is None else f.shape, None if f is None else f[240, 600].tolist())
+    assert ok and f.shape[0] == 480
+    c.release()
+'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so env MHYOS_CAM_V4L2=1 timeout 90 python3 -c '
+import cv2
+for i, nama in ((0, '\''depan'\''), (2, '\''webcam USB'\'')):
+    c = cv2.VideoCapture(i, cv2.CAP_V4L2); ok, f = c.read()
+    print(nama, ok, None if f is None else f.shape, None if f is None else f[240, 600].tolist())
+    assert ok and f.shape[0] == 480
+    c.release()
+'
+depan True (480, 640, 3) [210, 86, 15]
+webcam USB True (480, 640, 3) [73, 178, 28]
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0

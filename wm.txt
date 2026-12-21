@@ -1,0 +1,273 @@
++ echo '== chromium'
+== chromium
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01800003  0 chromium.Chromium     runnervm0bzw9 New Tab - Chromium
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== codium'
+== codium
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01a00003  0 com.visualstudio.codeoss.com.visualstudio.CodeOSS  runnervm0bzw9 VSCodium
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== arduino'
+== arduino
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01c0000e  0 sun-awt-X11-XFramePeer.processing-app-Base  runnervm0bzw9 sketch_dec21a | Arduino 1.8.19
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== writer'
+== writer
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01200024  0 libreoffice.libreoffice-writer  runnervm0bzw9 Untitled 1 - LibreOffice Writer
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== calc'
+== calc
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01200024  0 libreoffice.libreoffice-calc  runnervm0bzw9 Untitled 1 - LibreOffice Calc
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== impress'
+== impress
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01600024  0 libreoffice.libreoffice-impress  runnervm0bzw9 Untitled 1 - LibreOffice Impress
+0x01600162  0 soffice.Soffice       runnervm0bzw9 Select a Template
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== files'
+== files
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00a00007  0 thunar.Thunar         runnervm0bzw9 root - Thunar
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== terminal'
+== terminal
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01400003  0 xfce4-terminal.Xfce4-terminal  runnervm0bzw9 Terminal - 
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== notepad'
+== notepad
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x0180000d  0 mousepad.Mousepad     runnervm0bzw9 Untitled 1 - Mousepad
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== calculator'
+== calculator
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00a00003  0 galculator.Galculator  runnervm0bzw9 galculator
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== paint'
+== paint
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00e00007  0 com.github.maoschanz.drawing.Drawing  runnervm0bzw9 Unsaved file ~ Pencil - Press <Alt> to toggle the 'outline' option
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== photos'
+== photos
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01400007  0 ristretto.Ristretto   runnervm0bzw9 Image Viewer
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== camera'
+== camera
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x0140002d  0 mhyos-kamera.Mhyos-kamera            N/A Kamera
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== video'
+== video
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01400003  0 io.github.celluloid_player.Celluloid.Io.github.celluloid_player.Celluloid  runnervm0bzw9 Celluloid
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== thonny'
+== thonny
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00c00021  0 thonny.Thonny                   N/A Thonny  -  <untitled>  @  1 : 1
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== taskmgr'
+== taskmgr
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00c00007  0 xfce4-taskmanager.Xfce4-taskmanager  runnervm0bzw9 Task Manager
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+
++ echo '== xfsettings'
+== xfsettings
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400049 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01200007  0 xfce4-settings-manager.Xfce4-settings-manager  runnervm0bzw9 Settings
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"error": "module 'Xlib.X' has no attribute 'CARDINAL'", "w": []}+ echo
+

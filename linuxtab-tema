@@ -1,0 +1,5 @@
+GTK=Fluent-round-Light
+GTK_DARK=Fluent-round-Dark
+ICON=Fluent
+ICON_DARK=Fluent-dark
+CURSOR=Fluent-cursors

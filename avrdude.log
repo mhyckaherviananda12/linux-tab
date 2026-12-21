@@ -1,0 +1,32 @@
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'export LD_PRELOAD=/usr/local/lib/libserialshim.so; A=/opt/arduino/hardware/tools/avr; timeout 120 $A/bin/avrdude -C $A/etc/avrdude.conf -p atmega328p -c arduino -P /run/linuxtab/ttyUSB0 -b 115200 -D -U flash:w:/tmp/ab/Blink.ino.hex:i'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'export LD_PRELOAD=/usr/local/lib/libserialshim.so; A=/opt/arduino/hardware/tools/avr; timeout 120 $A/bin/avrdude -C $A/etc/avrdude.conf -p atmega328p -c arduino -P /run/linuxtab/ttyUSB0 -b 115200 -D -U flash:w:/tmp/ab/Blink.ino.hex:i'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'export LD_PRELOAD=/usr/local/lib/libserialshim.so; A=/opt/arduino/hardware/tools/avr; timeout 120 $A/bin/avrdude -C $A/etc/avrdude.conf -p atmega328p -c arduino -P /run/linuxtab/ttyUSB0 -b 115200 -D -U flash:w:/tmp/ab/Blink.ino.hex:i'
+
+avrdude: AVR device initialized and ready to accept instructions
+
+Reading | ################################################## | 100% 0.00s
+
+avrdude: Device signature = 0x1e950f (probably m328p)
+avrdude: reading input file "/tmp/ab/Blink.ino.hex"
+avrdude: writing flash (924 bytes):
+
+Writing | ################################################## | 100% 0.00s
+
+avrdude: 924 bytes of flash written
+avrdude: verifying flash memory against /tmp/ab/Blink.ino.hex:
+avrdude: load data flash data from input file /tmp/ab/Blink.ino.hex:
+avrdude: input file /tmp/ab/Blink.ino.hex contains 924 bytes
+avrdude: reading on-chip flash data:
+
+Reading | ################################################## | 100% 0.00s
+
+avrdude: verifying ...
+avrdude: 924 bytes of flash verified
+
+avrdude done.  Thank you.
+
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0

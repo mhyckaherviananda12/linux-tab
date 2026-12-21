@@ -1,0 +1,50 @@
++ PE env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so env MHYOS_V4L2_LOG=/tmp/v4l2-chromium.log timeout 120 chromium --use-fake-ui-for-media-stream --autoplay-policy=no-user-gesture-required --enable-logging=stderr --v=0 --user-data-dir=/tmp/chr-webcam --window-size=900,700 http://127.0.0.1:8097/
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so env MHYOS_V4L2_LOG=/tmp/v4l2-chromium.log timeout 120 chromium --use-fake-ui-for-media-stream --autoplay-policy=no-user-gesture-required --enable-logging=stderr --v=0 --user-data-dir=/tmp/chr-webcam --window-size=900,700 http://127.0.0.1:8097/
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so env MHYOS_V4L2_LOG=/tmp/v4l2-chromium.log timeout 120 chromium --use-fake-ui-for-media-stream --autoplay-policy=no-user-gesture-required --enable-logging=stderr --v=0 --user-data-dir=/tmp/chr-webcam --window-size=900,700 http://127.0.0.1:8097/
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so env MHYOS_V4L2_LOG=/tmp/v4l2-chromium.log timeout 120 chromium --use-fake-ui-for-media-stream --autoplay-policy=no-user-gesture-required --enable-logging=stderr --v=0 --user-data-dir=/tmp/chr-webcam --window-size=900,700 http://127.0.0.1:8097/
+[30609:30637:1221/171343.064267:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[30609:30637:1221/171343.183771:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30609:30637:1221/171343.184086:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[30609:30637:1221/171343.184484:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[30609:30637:1221/171343.184509:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30651:30651:1221/171343.200044:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+[30609:30637:1221/171343.220897:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30609:30637:1221/171343.304433:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30609:30637:1221/171343.304552:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30609:30609:1221/171343.391566:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[30609:30609:1221/171343.391646:WARNING:device/bluetooth/dbus/bluez_dbus_manager.cc:209] Floss manager service not available, cannot set Floss enable/disable.
+[30609:30637:1221/171343.391666:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30609:30609:1221/171343.391678:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[30609:30637:1221/171343.391732:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30609:30609:1221/171343.398363:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[30609:30637:1221/171343.428606:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[30609:30609:1221/171343.427392:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[30609:30637:1221/171343.429053:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[30609:30609:1221/171343.429251:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[30609:30637:1221/171343.436862:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30609:30609:1221/171343.445867:WARNING:dbus/property.cc:94] Failed to connect to PropertiesChangedsignal.
+[30609:30609:1221/171343.447661:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: 
+[30609:30609:1221/171343.448062:WARNING:dbus/property.cc:174] GetAll request failed for: org.freedesktop.UPower.Device
+[30609:30609:1221/171343.448321:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[30609:30637:1221/171343.448406:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30609:30609:1221/171343.456820:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[30609:30637:1221/171343.456939:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30609:30609:1221/171343.462874:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[30609:30609:1221/171343.462901:WARNING:ui/base/idle/idle_linux.cc:111] None of the known D-Bus ScreenSaver services could be used.
+[30713:30713:1221/171343.575656:ERROR:services/video_capture/video_capture_service_impl.cc:202] Bind context provider failed.
+[30609:30609:1221/171343.577850:WARNING:chrome/browser/media/prefs/capture_device_ranking.h:256] Can't initialize the value of media.video_input.user_preference_ranking because media.default_video_capture_Device isn't registered or is empty
+[30609:30637:1221/171343.660685:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30609:30609:1221/171343.660763:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[30609:30637:1221/171343.660816:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[30609:30609:1221/171343.660849:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[30730:30730:1221/171345.213239:WARNING:media/audio/linux/audio_manager_linux.cc:53] Falling back to ALSA for audio output. PulseAudio is not available or could not be initialized.
+[30609:30609:1221/171345.217676:WARNING:chrome/browser/media/prefs/capture_device_ranking.h:256] Can't initialize the value of media.audio_input.user_preference_ranking because media.default_audio_capture_device isn't registered or is empty
+[30609:30609:1221/171345.217708:WARNING:chrome/browser/media/prefs/capture_device_ranking.h:256] Can't initialize the value of media.video_input.user_preference_ranking because media.default_video_capture_Device isn't registered or is empty
+[30609:30638:1221/171345.640865:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[30609:30638:1221/171345.642290:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[30609:30638:1221/171345.644515:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[30609:30638:1221/171345.720706:ERROR:google_apis/gcm/engine/mcs_client.cc:702]   Error code: 401  Error message: Authentication Failed: wrong_secret
+[30609:30638:1221/171345.720744:ERROR:google_apis/gcm/engine/mcs_client.cc:704] Failed to log in to GCM, resetting connection.
+timeout: warning: disabling core dumps failed: Interrupted system call

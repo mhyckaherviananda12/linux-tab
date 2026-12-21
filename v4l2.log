@@ -1,0 +1,29 @@
++ PE env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so timeout 30 v4l2-ctl --list-devices
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so timeout 30 v4l2-ctl --list-devices
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so timeout 30 v4l2-ctl --list-devices
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so timeout 30 v4l2-ctl --list-devices
+Unable to detect what device /dev/video0 is, exiting.
+Kamera depan MhyOs (platform:mhyos-0):
+	/dev/video0
+
+Kamera belakang MhyOs (platform:mhyos-1):
+	/dev/video1
+
+Webcam USB MhyOs (platform:mhyos-2):
+	/dev/video2
+
++ rc=1
++ '[' 1 '!=' 127 ']'
++ return 1
++ PE env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so timeout 30 v4l2-ctl -d /dev/video0 --list-formats-ext
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so timeout 30 v4l2-ctl -d /dev/video0 --list-formats-ext
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so timeout 30 v4l2-ctl -d /dev/video0 --list-formats-ext
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env LD_PRELOAD=/usr/local/lib/mhyos-v4l2.so timeout 30 v4l2-ctl -d /dev/video0 --list-formats-ext
+Unable to detect what device /dev/video0 is, exiting.
++ rc=1
++ '[' 1 '!=' 127 ']'
++ return 1

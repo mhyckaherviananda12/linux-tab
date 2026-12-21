@@ -1,0 +1,14 @@
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'pkill -x soffice.bin; sleep 2; cd /tmp && printf "Halo dari MhyOs\n" > uji.txt && timeout 120 soffice --headless --convert-to docx uji.txt && timeout 120 soffice --headless --convert-to pdf uji.docx && ls -la uji.docx uji.pdf'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'pkill -x soffice.bin; sleep 2; cd /tmp && printf "Halo dari MhyOs\n" > uji.txt && timeout 120 soffice --headless --convert-to docx uji.txt && timeout 120 soffice --headless --convert-to pdf uji.docx && ls -la uji.docx uji.pdf'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'pkill -x soffice.bin; sleep 2; cd /tmp && printf "Halo dari MhyOs\n" > uji.txt && timeout 120 soffice --headless --convert-to docx uji.txt && timeout 120 soffice --headless --convert-to pdf uji.docx && ls -la uji.docx uji.pdf'
+Warning: failed to launch javaldx - java may not function correctly
+convert /tmp/uji.txt -> /tmp/uji.docx using filter : MS Word 2007 XML
+Warning: failed to launch javaldx - java may not function correctly
+convert /tmp/uji.docx -> /tmp/uji.pdf using filter : writer_pdf_Export
+-rw-r--r-- 1 user user 4222 Dec 21 17:13 uji.docx
+-rw-r--r-- 1 user user 8053 Dec 21 17:13 uji.pdf
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0

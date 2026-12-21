@@ -1,0 +1,30 @@
++ echo '== root palsu'
+== root palsu
++ P0 /usr/bin/env -i PATH=/usr/bin:/bin xset -display :1 q
++ head -3
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink -0 --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i PATH=/usr/bin:/bin xset -display :1 q
+Keyboard Control:
+  auto repeat:  on    key click percent:  0    LED mask:  00000000
++ echo '== uid asli'
+== uid asli
++ P /usr/bin/env -i PATH=/usr/bin:/bin bash -c 'id; ls -la /tmp/.X11-unix; xset -display :1 q 2>&1 | head -3'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i PATH=/usr/bin:/bin bash -c 'id; ls -la /tmp/.X11-unix; xset -display :1 q 2>&1 | head -3'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i PATH=/usr/bin:/bin bash -c 'id; ls -la /tmp/.X11-unix; xset -display :1 q 2>&1 | head -3'
+uid=1001 gid=1001 groups=1001,4(adm),100(users),117,999
+total 8
+drwxrwxrwt 2 1001 1001 4096 Dec 21 16:45 .
+drwxr-xr-x 3 1001 1001 4096 Dec 21 16:45 ..
+srwxrwxrwx 1 1001 1001    0 Dec 21 16:45 X1
+Keyboard Control:
+  auto repeat:  on    key click percent:  0    LED mask:  00000000
+  XKB indicators:
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ ps aux
++ grep -i -E 'xtigervnc|start-x'
++ grep -v grep
+runner     23662  0.3  0.0   1244  1068 ?        S    16:45   0:00 /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink -0 --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root GEOM=1600x1000 DPI=120 PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/start-x
+runner     23663  0.9  0.4 232180 73532 ?        S    16:45   0:00 Xtigervnc :1 -nolock -geometry 1600x1000 -depth 24 -SecurityTypes None -localhost -rfbport 5901 -AlwaysShared -noreset -ac -dpi 120 -desktop MhyOs +extension RANDR

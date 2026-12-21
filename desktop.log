@@ -1,0 +1,14 @@
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin GEOM=1600x1000 DPI=120 /usr/local/bin/start-desktop
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin GEOM=1600x1000 DPI=120 /usr/local/bin/start-desktop
+
+(xfsettingsd:23704): libupower-glib-WARNING **: 16:45:26.740: Couldn't connect to proxy: Could not connect: No such file or directory
+
+(xfsettingsd:23704): xfsettingsd-WARNING **: 16:45:28.033: Failed to get the _NET_NUMBER_OF_DESKTOPS property.
+WebSocket server settings:
+  - Listen on 127.0.0.1:6080
+  - No SSL/TLS support (no cert file)
+  - proxying from 127.0.0.1:6080 to 127.0.0.1:5901
+
+(thunar:23737): GVFS-RemoteVolumeMonitor-WARNING **: 16:55:30.341: remote volume monitor with dbus name org.gtk.vfs.UDisks2VolumeMonitor is not supported

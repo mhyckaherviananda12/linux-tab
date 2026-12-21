@@ -1,0 +1,300 @@
++ PE bash -c 'pkill -x soffice.bin; sleep 2; cd /tmp && printf "Halo dari MhyOs\n" > uji.txt && timeout 120 soffice --headless --convert-to docx uji.txt && timeout 120 soffice --headless --convert-to pdf uji.docx && ls -la uji.docx uji.pdf'
++ '[' -f /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/uji.pdf ']'
++ lulus 'LibreOffice membuat docx dan pdf'
++ echo 'LULUS LibreOffice membuat docx dan pdf'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS LibreOffice membuat docx dan pdf
++ PE bash -c 'printf "<h1 style=\"font-family:Inter\">Chromium jalan</h1>" > /tmp/uji.html; timeout 90 chromium --headless --no-sandbox --disable-gpu --screenshot=/run/linuxtab/chromium-headless.png --window-size=1000,600 file:///tmp/uji.html'
++ '[' -f /home/runner/work/linux-tab/linux-tab/work/run/chromium-headless.png ']'
++ lulus 'Chromium merender halaman'
++ echo 'LULUS Chromium merender halaman'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Chromium merender halaman
++ PE timeout 60 codium --version
+++ grep -v '^+' /home/runner/work/linux-tab/linux-tab/shots/codium.log
+++ head -1
++ lulus 'VSCodium versi 1.143.17232'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
++ echo 'LULUS VSCodium versi 1.143.17232'
+LULUS VSCodium versi 1.143.17232
++ PE bash -c 'CLI=$(ls /opt/arduino-ide/resources/app/lib/backend/resources/arduino-cli 2>/dev/null || command -v arduino-cli); echo "CLI=$CLI"; [ -n "$CLI" ] || exit 2
+  "$CLI" version && "$CLI" core update-index && "$CLI" core install arduino:avr && "$CLI" sketch new /tmp/Kedip &&
+  "$CLI" compile -b arduino:avr:uno /tmp/Kedip'
++ PE bash -c 'mkdir -p /tmp/ab && timeout 400 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn arduino:avr:uno -build-path /tmp/ab /opt/arduino/examples/01.Basics/Blink/Blink.ino'
++ grep -qiE 'Sketch uses|bytes .* of program storage|Sketch menggunakan' /home/runner/work/linux-tab/linux-tab/shots/arduino.log
++ lulus 'Arduino mengompilasi Blink untuk Uno'
++ echo 'LULUS Arduino mengompilasi Blink untuk Uno'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Arduino mengompilasi Blink untuk Uno
++ '[' -L /home/runner/work/linux-tab/linux-tab/work/run/ttyUSB0 ']'
++ lulus 'port USB virtual /run/linuxtab/ttyUSB0 muncul'
++ echo 'LULUS port USB virtual /run/linuxtab/ttyUSB0 muncul'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS port USB virtual /run/linuxtab/ttyUSB0 muncul
++ PE bash -c 'export LD_PRELOAD=/usr/local/lib/libserialshim.so; A=/opt/arduino/hardware/tools/avr; timeout 120 $A/bin/avrdude -C $A/etc/avrdude.conf -p atmega328p -c arduino -P /run/linuxtab/ttyUSB0 -b 115200 -D -U flash:w:/tmp/ab/Blink.ino.hex:i'
++ grep -q 'bytes of flash verified' /home/runner/work/linux-tab/linux-tab/shots/avrdude.log
++ lulus 'Upload Blink lewat jembatan USB berhasil dan terverifikasi'
++ echo 'LULUS Upload Blink lewat jembatan USB berhasil dan terverifikasi'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Upload Blink lewat jembatan USB berhasil dan terverifikasi
++ grep -q '^L {"dtr": false' /home/runner/work/linux-tab/linux-tab/shots/usb-papan.log
++ lulus 'Sinyal DTR untuk reset otomatis sampai ke papan'
++ echo 'LULUS Sinyal DTR untuk reset otomatis sampai ke papan'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Sinyal DTR untuk reset otomatis sampai ke papan
++ grep -q '^O {"baud": 115200' /home/runner/work/linux-tab/linux-tab/shots/usb-papan.log
++ lulus 'Baud 115200 sampai ke papan'
++ echo 'LULUS Baud 115200 sampai ke papan'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Baud 115200 sampai ke papan
++ PE python3 -c 'import serial, esptool; print('\''pyserial'\'', serial.__version__, '\''esptool'\'', esptool.__version__)'
++ lulus 'pyserial dan esptool tersedia'
++ echo 'LULUS pyserial dan esptool tersedia'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS pyserial dan esptool tersedia
++ PE timeout 90 python3 -X faulthandler -c '
+import cv2
+for i in (0, 1):
+    c = cv2.VideoCapture(i); ok, f = c.read()
+    print('\''kamera'\'', i, ok, None if f is None else f.shape)
+    assert ok and f.shape[0] > 100
+    c.release()
+print('\''opencv'\'', cv2.__version__)
+'
+++ grep opencv /home/runner/work/linux-tab/linux-tab/shots/opencv.log
++ lulus 'OpenCV cv2.VideoCapture(0) dan (1) membaca kamera print('\''\'\'''\''opencv'\''\'\'''\'', cv2.__version__)
+print('\''\'\'''\''opencv'\''\'\'''\'', cv2.__version__)
+print('\''\'\'''\''opencv'\''\'\'''\'', cv2.__version__)
+opencv 5.1.0'
++ echo 'LULUS OpenCV cv2.VideoCapture(0) dan (1) membaca kamera print('\''\'\'''\''opencv'\''\'\'''\'', cv2.__version__)
+print('\''\'\'''\''opencv'\''\'\'''\'', cv2.__version__)
+print('\''\'\'''\''opencv'\''\'\'''\'', cv2.__version__)
+opencv 5.1.0'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS OpenCV cv2.VideoCapture(0) dan (1) membaca kamera print('\''opencv'\'', cv2.__version__)
+print('\''opencv'\'', cv2.__version__)
+print('\''opencv'\'', cv2.__version__)
+opencv 5.1.0
++ '[' -f /home/runner/work/linux-tab/linux-tab/work/rootfs/usr/local/lib/mhyos-v4l2.so ']'
++ lulus 'pustaka kamera virtual terpasang'
++ echo 'LULUS pustaka kamera virtual terpasang'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS pustaka kamera virtual terpasang
++ PV timeout 30 v4l2-ctl --list-devices
++ PV timeout 30 v4l2-ctl -d /dev/video0 --list-formats-ext
++ grep -q 'Kamera depan MhyOs' /home/runner/work/linux-tab/linux-tab/shots/v4l2.log
++ grep -q 'Kamera belakang MhyOs' /home/runner/work/linux-tab/linux-tab/shots/v4l2.log
++ grep -q 'Webcam USB MhyOs' /home/runner/work/linux-tab/linux-tab/shots/v4l2.log
++ lulus 'v4l2-ctl melihat /dev/video0, video1, dan webcam USB video2'
++ echo 'LULUS v4l2-ctl melihat /dev/video0, video1, dan webcam USB video2'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS v4l2-ctl melihat /dev/video0, video1, dan webcam USB video2
++ PV env MHYOS_CAM_V4L2=1 timeout 90 python3 -c '
+import cv2
+for i, nama in ((0, '\''depan'\''), (2, '\''webcam USB'\'')):
+    c = cv2.VideoCapture(i, cv2.CAP_V4L2); ok, f = c.read()
+    print(nama, ok, None if f is None else f.shape, None if f is None else f[240, 600].tolist())
+    assert ok and f.shape[0] == 480
+    c.release()
+'
++ lulus 'OpenCV lewat /dev/video (V4L2) membaca kamera depan dan webcam USB'
++ echo 'LULUS OpenCV lewat /dev/video (V4L2) membaca kamera depan dan webcam USB'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS OpenCV lewat /dev/video (V4L2) membaca kamera depan dan webcam USB
++ CHW=30603
++ PV env MHYOS_V4L2_LOG=/tmp/v4l2-chromium.log timeout 120 chromium --use-fake-ui-for-media-stream --autoplay-policy=no-user-gesture-required --enable-logging=stderr --v=0 --user-data-dir=/tmp/chr-webcam --window-size=900,700 http://127.0.0.1:8097/
+++ seq 1 100
++ for i in $(seq 1 100)
++ grep -qE '^(OK|ERR)' /home/runner/work/linux-tab/linux-tab/shots/hasil-webcam.log
++ sleep 1
++ for i in $(seq 1 100)
++ grep -qE '^(OK|ERR)' /home/runner/work/linux-tab/linux-tab/shots/hasil-webcam.log
++ sleep 1
++ for i in $(seq 1 100)
++ grep -qE '^(OK|ERR)' /home/runner/work/linux-tab/linux-tab/shots/hasil-webcam.log
++ sleep 1
++ for i in $(seq 1 100)
++ grep -qE '^(OK|ERR)' /home/runner/work/linux-tab/linux-tab/shots/hasil-webcam.log
++ break
++ sleep 2
++ snap webcam-chromium
++ P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/webcam-chromium.png
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/webcam-chromium.png
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/webcam-chromium.png
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cp /home/runner/work/linux-tab/linux-tab/work/run/webcam-chromium.png /home/runner/work/linux-tab/linux-tab/shots/
++ lulus 'tangkapan webcam-chromium'
++ echo 'LULUS tangkapan webcam-chromium'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS tangkapan webcam-chromium
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/v4l2-chromium.log /home/runner/work/linux-tab/linux-tab/shots/
++ kill 30603
++ PE pkill -f '[c]hr-webcam'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[c]hr-webcam'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[c]hr-webcam'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[c]hr-webcam'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ grep -q '^OK 640x480' /home/runner/work/linux-tab/linux-tab/shots/hasil-webcam.log
+++ grep '^OK' /home/runner/work/linux-tab/linux-tab/shots/hasil-webcam.log
++ lulus 'Chromium getUserMedia memakai kamera tablet (OK 640x480 warna=15,86,209 kamera=Kamera depan MhyOs|Kamera belakang MhyOs|Webcam USB MhyOs)'
++ echo 'LULUS Chromium getUserMedia memakai kamera tablet (OK 640x480 warna=15,86,209 kamera=Kamera depan MhyOs|Kamera belakang MhyOs|Webcam USB MhyOs)'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Chromium getUserMedia memakai kamera tablet (OK 640x480 warna=15,86,209 kamera=Kamera depan MhyOs|Kamera belakang MhyOs|Webcam USB MhyOs)
+++ seq 1 30
++ for i in $(seq 1 30)
++ PE env CUPS_SERVER=/tmp/mhyos-cups/cups.sock lpstat -p MhyOs
++ break
++ grep -q MhyOs /home/runner/work/linux-tab/linux-tab/shots/lpstat.txt
+++ head -1 /home/runner/work/linux-tab/linux-tab/shots/lpstat.txt
++ lulus 'printer MhyOs terpasang di CUPS (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env CUPS_SERVER=/tmp/mhyos-cups/cups.sock lpstat -p MhyOs)'
++ echo 'LULUS printer MhyOs terpasang di CUPS (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env CUPS_SERVER=/tmp/mhyos-cups/cups.sock lpstat -p MhyOs)'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS printer MhyOs terpasang di CUPS (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env CUPS_SERVER=/tmp/mhyos-cups/cups.sock lpstat -p MhyOs)
++ PE env CUPS_SERVER=/tmp/mhyos-cups/cups.sock mhyos-uji-cetak
+++ seq 1 30
++ for i in $(seq 1 30)
++ '[' -s /home/runner/work/linux-tab/linux-tab/shots/cetak-1.pdf ']'
++ sleep 1
++ for i in $(seq 1 30)
++ '[' -s /home/runner/work/linux-tab/linux-tab/shots/cetak-1.pdf ']'
++ break
++ head -c 5 /home/runner/work/linux-tab/linux-tab/shots/cetak-1.pdf
++ grep -q %PDF
++ lulus 'Halaman uji tercetak sebagai PDF ke jembatan Android'
++ echo 'LULUS Halaman uji tercetak sebagai PDF ke jembatan Android'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Halaman uji tercetak sebagai PDF ke jembatan Android
++ printf 'Laporan praktikum MhyOs\nBaris kedua untuk uji cetak LibreOffice\n'
++ PE env CUPS_SERVER=/tmp/mhyos-cups/cups.sock timeout 120 soffice --headless --norestore -env:UserInstallation=file:///tmp/lo-cetak --pt MhyOs /tmp/cetak.txt
+++ seq 1 40
++ for i in $(seq 1 40)
++ '[' -s /home/runner/work/linux-tab/linux-tab/shots/cetak-2.pdf ']'
++ sleep 1
++ for i in $(seq 1 40)
++ '[' -s /home/runner/work/linux-tab/linux-tab/shots/cetak-2.pdf ']'
++ break
++ head -c 5 /home/runner/work/linux-tab/linux-tab/shots/cetak-2.pdf
++ grep -q %PDF
++ lulus 'LibreOffice mencetak ke printer MhyOs dan sampai sebagai PDF'
++ echo 'LULUS LibreOffice mencetak ke printer MhyOs dan sampai sebagai PDF'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS LibreOffice mencetak ke printer MhyOs dan sampai sebagai PDF
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/cups-error.log /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/cups-mulai.log /home/runner/work/linux-tab/linux-tab/shots/
++ echo 'mhyos-tema gelap malam'
++ sleep 4
++ echo xfce4-terminal
++ echo thunar
++ sleep 6
++ snap tema-gelap
++ P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/tema-gelap.png
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/tema-gelap.png
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/tema-gelap.png
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cp /home/runner/work/linux-tab/linux-tab/work/run/tema-gelap.png /home/runner/work/linux-tab/linux-tab/shots/
++ lulus 'tangkapan tema-gelap'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
++ echo 'LULUS tangkapan tema-gelap'
+LULUS tangkapan tema-gelap
++ PE xfconf-query -c xsettings -p /Net/ThemeName
++ grep -qi dark /home/runner/work/linux-tab/linux-tab/shots/tema-gelap.txt
+++ cat /home/runner/work/linux-tab/linux-tab/shots/tema-gelap.txt
++ lulus 'Mode gelap berlaku di Linux (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
+Fluent-round-Dark
++ rc=0
++ '\''['\'' 0 '\''!='\'' 127 '\'']'\''
++ return 0)'
++ echo 'LULUS Mode gelap berlaku di Linux (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
+Fluent-round-Dark
++ rc=0
++ '\''['\'' 0 '\''!='\'' 127 '\'']'\''
++ return 0)'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Mode gelap berlaku di Linux (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
+Fluent-round-Dark
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0)
++ PE pkill -f '[x]fce4-terminal'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-terminal'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-terminal'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-terminal'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ PE pkill -x thunar
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -x thunar
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -x thunar
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -x thunar
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ echo 'mhyos-tema terang aurora'
++ sleep 3
++ echo mhyos-kamera
++ sleep 8
++ PE bash -c 'xdotool search --class mhyos-kamera | head -1 | xargs -I{} xdotool windowactivate --sync {} key space; sleep 2; ls -la /sdcard/DCIM/MhyOs /root/Gambar'
++ ls /home/runner/work/linux-tab/linux-tab/work/rootfs/sdcard/DCIM/MhyOs/Foto_20261221_171412.jpg '/home/runner/work/linux-tab/linux-tab/work/rootfs/root/Gambar/Foto_*.jpg'
++ grep -q Foto_
++ lulus 'Kamera memotret dan menyimpan foto'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
++ echo 'LULUS Kamera memotret dan menyimpan foto'
+LULUS Kamera memotret dan menyimpan foto
++ PE pkill -f '[m]hyos-kamera'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[m]hyos-kamera'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[m]hyos-kamera'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[m]hyos-kamera'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ PE python3 -c 'import tkinter, sys; print('\''python'\'', sys.version.split()[0])'
++ lulus 'Python dan tkinter tersedia'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
++ echo 'LULUS Python dan tkinter tersedia'
+LULUS Python dan tkinter tersedia
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/serialbridge.log /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/xfwm4.log /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/cmd.log /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/winlist.log /home/runner/work/linux-tab/linux-tab/work/rootfs/etc/linuxtab-aplikasi /home/runner/work/linux-tab/linux-tab/shots/
++ cp -r /home/runner/work/linux-tab/linux-tab/out/icons /home/runner/work/linux-tab/linux-tab/shots/icons
++ P /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons
++ grep -qi fluent /home/runner/work/linux-tab/linux-tab/shots/tema.txt
++ lulus 'tema Fluent terpasang'
++ echo 'LULUS tema Fluent terpasang'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS tema Fluent terpasang
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/etc/linuxtab-tema /home/runner/work/linux-tab/linux-tab/shots/
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/dbus.log /home/runner/work/linux-tab/linux-tab/shots/
++ echo 'RINGKASAN selesai'
++ kill 23656 23657 23658 23659
++ kill 23685
++ pkill -f start-x
++ pkill -f Xtigervnc
++ grep -q '^GAGAL port' /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
++ exit 0

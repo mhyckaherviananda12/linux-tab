@@ -1,0 +1,97 @@
+LULUS port WebSocket 6080 terbuka
+LULUS tangkapan 1-desktop
+LULUS daftar jendela (winlist) berjalan
+LULUS tangkapan app-chromium-gagal
+GAGAL aplikasi chromium tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-codium-gagal
+GAGAL aplikasi codium tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-arduino-gagal
+GAGAL aplikasi arduino tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-writer-gagal
+GAGAL aplikasi writer tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-calc-gagal
+GAGAL aplikasi calc tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-impress-gagal
+GAGAL aplikasi impress tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-files-gagal
+GAGAL aplikasi files tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-terminal-gagal
+GAGAL aplikasi terminal tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-notepad-gagal
+GAGAL aplikasi notepad tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-calculator-gagal
+GAGAL aplikasi calculator tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-paint-gagal
+GAGAL aplikasi paint tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-photos-gagal
+GAGAL aplikasi photos tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-camera-gagal
+GAGAL aplikasi camera tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-video-gagal
+GAGAL aplikasi video tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-thonny-gagal
+GAGAL aplikasi thonny tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-taskmgr-gagal
+GAGAL aplikasi taskmgr tidak memunculkan jendela dalam 92 detik
+LULUS tangkapan app-xfsettings-gagal
+GAGAL aplikasi xfsettings tidak memunculkan jendela dalam 92 detik
+LULUS LibreOffice membuat docx dan pdf
+LULUS Chromium merender halaman
+LULUS VSCodium versi 1.143.17232
+LULUS Arduino mengompilasi Blink untuk Uno
+LULUS port USB virtual /run/linuxtab/ttyUSB0 muncul
+LULUS Upload Blink lewat jembatan USB berhasil dan terverifikasi
+LULUS Sinyal DTR untuk reset otomatis sampai ke papan
+LULUS Baud 115200 sampai ke papan
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import serial, esptool; print('\''pyserial'\'', serial.__version__, '\''esptool'\'', esptool.__version__)'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import serial, esptool; print('\''pyserial'\'', serial.__version__, '\''esptool'\'', esptool.__version__)'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import serial, esptool; print('\''pyserial'\'', serial.__version__, '\''esptool'\'', esptool.__version__)'
+/usr/bin/env: error while loading shared libraries: libc.so.6: cannot stat shared object: Operation not permitted
++ rc=127
++ '[' 127 '!=' 127 ']'
++ sleep 1
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import serial, esptool; print('\''pyserial'\'', serial.__version__, '\''esptool'\'', esptool.__version__)'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import serial, esptool; print('\''pyserial'\'', serial.__version__, '\''esptool'\'', esptool.__version__)'
+pyserial 3.5 esptool 5.7.0
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
+LULUS pyserial dan esptool tersedia
+LULUS OpenCV cv2.VideoCapture(0) dan (1) membaca kamera print('\''opencv'\'', cv2.__version__)
+print('\''opencv'\'', cv2.__version__)
+print('\''opencv'\'', cv2.__version__)
+opencv 5.1.0
+LULUS pustaka kamera virtual terpasang
+LULUS v4l2-ctl melihat /dev/video0, video1, dan webcam USB video2
+LULUS OpenCV lewat /dev/video (V4L2) membaca kamera depan dan webcam USB
+LULUS tangkapan webcam-chromium
+LULUS Chromium getUserMedia memakai kamera tablet (OK 640x480 warna=15,86,209 kamera=Kamera depan MhyOs|Kamera belakang MhyOs|Webcam USB MhyOs)
+LULUS printer MhyOs terpasang di CUPS (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env CUPS_SERVER=/tmp/mhyos-cups/cups.sock lpstat -p MhyOs)
+LULUS Halaman uji tercetak sebagai PDF ke jembatan Android
+LULUS LibreOffice mencetak ke printer MhyOs dan sampai sebagai PDF
+LULUS tangkapan tema-gelap
+LULUS Mode gelap berlaku di Linux (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
+Fluent-round-Dark
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0)
+LULUS Kamera memotret dan menyimpan foto
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import tkinter, sys; print('\''python'\'', sys.version.split()[0])'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import tkinter, sys; print('\''python'\'', sys.version.split()[0])'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import tkinter, sys; print('\''python'\'', sys.version.split()[0])'
+python 3.11.2
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
+LULUS Python dan tkinter tersedia
+LULUS tema Fluent terpasang
+RINGKASAN selesai

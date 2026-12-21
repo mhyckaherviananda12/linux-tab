@@ -1,0 +1,60 @@
+== 16:45:40 chromium
+[23811:23839:1221/164540.960939:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[23811:23839:1221/164541.087519:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[23811:23839:1221/164541.088425:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[23811:23839:1221/164541.369555:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[23811:23839:1221/164541.370194:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[23811:23811:1221/164541.387931:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: 
+[23811:23840:1221/164544.910436:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[23811:23840:1221/164544.910967:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[23811:23840:1221/164544.911432:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[23811:23840:1221/164544.995404:ERROR:google_apis/gcm/engine/mcs_client.cc:702]   Error code: 401  Error message: Authentication Failed: wrong_secret
+[23811:23840:1221/164544.995428:ERROR:google_apis/gcm/engine/mcs_client.cc:704] Failed to log in to GCM, resetting connection.
+[23811:23840:1221/164605.830939:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[23811:23840:1221/164656.404827:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[23811:23811:1221/164712.959343:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+== 16:47:19 codium --new-window
+== 16:48:57 arduino-ide
+Picked up JAVA_TOOL_OPTIONS: 
+Picked up _JAVA_OPTIONS: -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true
+== 16:50:35 libreoffice --writer
+Warning: failed to launch javaldx - java may not function correctly
+== 16:52:13 libreoffice --calc
+Warning: failed to launch javaldx - java may not function correctly
+== 16:53:52 libreoffice --impress
+Warning: failed to launch javaldx - java may not function correctly
+== 16:55:30 thunar
+== 16:57:08 xfce4-terminal
+Failed to connect to session manager: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+== 16:58:47 mousepad
+== 17:00:26 galculator
+[galculator] configuration file: couldn't open configuration file /root/.config/galculator/galculator.conf for reading. Nothing to worry about if you are starting galculator for the first time. Using defaults.
+== 17:02:04 drawing
+== 17:03:44 ristretto
+== 17:05:22 mhyos-kamera
+== 17:07:01 celluloid
+
+(io.github.celluloid_player.Celluloid:28760): GVFS-RemoteVolumeMonitor-WARNING **: 17:07:01.334: remote volume monitor with dbus name org.gtk.vfs.UDisks2VolumeMonitor is not supported
+Failed to open VDPAU backend libvdpau_nvidia.so: cannot open shared object file: No such file or directory
+== 17:08:40 thonny
+17:08:40.440 INFO    thonny: Thonny version: 4.0.1
+17:08:40.441 INFO    thonny: cwd: /root
+17:08:40.441 INFO    thonny: original argv: ['/usr/bin/python3', '/usr/bin/thonny']
+17:08:40.441 INFO    thonny: sys.executable: /usr/bin/python3
+17:08:40.441 INFO    thonny: sys.argv: ['/usr/bin/thonny']
+17:08:40.441 INFO    thonny: sys.path: ['/usr/bin', '/usr/lib/python311.zip', '/usr/lib/python3.11', '/usr/lib/python3.11/lib-dynload', '/usr/local/lib/python3.11/dist-packages', '/usr/lib/python3/dist-packages', '/usr/lib/python3.11/dist-packages']
+17:08:40.441 INFO    thonny: sys.flags: sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=-1)
+17:08:40.814 INFO    thonny.plugins.cpython_frontend.cp_front: Creating LocalCPythonProxy
+17:08:40.814 INFO    thonny.running: Starting the backend: ['/usr/bin/python3', '-u', '-B', '-m', 'thonny.plugins.cpython_backend.cp_launcher', '/root'] /root
+17:10:12.456 INFO    thonny.running: Killing backend process
+17:10:12.456 INFO    thonny.shell: BaseShellText._on_backend_terminated
+17:10:12.458 INFO    thonny.running: Reader got EOF
+== 17:10:18 xfce4-taskmanager
+== 17:11:56 xfce4-settings-manager
+== 17:13:51 mhyos-tema gelap malam
+tema gelap (Fluent-round-Dark, Fluent-dark), wallpaper malam
+== 17:13:55 xfce4-terminal
+Failed to connect to session manager: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+== 17:14:01 mhyos-tema terang aurora
+tema terang (Fluent-round-Light, Fluent), wallpaper aurora
+== 17:14:04 mhyos-kamera
