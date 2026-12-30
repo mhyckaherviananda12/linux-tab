@@ -383,7 +383,7 @@ function pollWindows() {
     try { WIN = JSON.parse(j); if (!WIN.w) WIN.w = []; } catch (e) { WIN = { w: [] }; }
     renderTaskbar();
     const top = (WIN.w || []).find((x) => x.act && !x.min);
-    document.body.classList.toggle('docked', !!top && (top.max || top.full));
+    document.body.classList.toggle('docked', !!(top && (top.max || top.full)));
     document.body.classList.toggle('fullwin', !!top && !!top.full);
     try { ghostDiff(lama, WIN); } catch (e) { }
   }
