@@ -119,6 +119,7 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         applyImmersive(true);
 
+        WsBridge.start();
         UsbBridge usb = UsbBridge.get(this);
         usb.setListener((m) -> ui.post(() -> toast(m)));
         usb.start();
@@ -502,6 +503,26 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String camera() { return CameraBridge.get(MainActivity.this).statusJson(); }
 
         @JavascriptInterface public String usb() { return UsbBridge.get(MainActivity.this).statusJson(); }
+
+        /** Menyimpan foto dari aplikasi Kamera MhyOs ke DCIM/MhyOs. Mengembalikan lokasinya, atau teks kosong bila gagal. */
+        @JavascriptInterface public String savePhoto(String name, String b64) {
+            String safe = name.replaceAll("[^A-Za-z0-9_.-]", "_");
+            File[] dirs = {
+                new File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DCIM), "MhyOs"),
+                getExternalFilesDir(android.os.Environment.DIRECTORY_PICTURES)
+            };
+            byte[] data = Base64.decode(b64, Base64.DEFAULT);
+            for (File d : dirs) {
+                if (d == null || (!d.isDirectory() && !d.mkdirs())) continue;
+                File f = new File(d, safe);
+                try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) {
+                    o.write(data);
+                } catch (java.io.IOException e) { continue; }
+                android.media.MediaScannerConnection.scanFile(MainActivity.this, new String[]{f.getPath()}, new String[]{"image/jpeg"}, null);
+                return f.getPath();
+            }
+            return "";
+        }
 
         @JavascriptInterface public String storage() { return storageJson(); }
 

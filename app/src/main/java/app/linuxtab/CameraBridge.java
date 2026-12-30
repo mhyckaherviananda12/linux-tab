@@ -243,6 +243,14 @@ public final class CameraBridge {
                                 b.addTarget(surf);
                                 b.set(CaptureRequest.CONTROL_MODE, CaptureRequest.CONTROL_MODE_AUTO);
                                 b.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_VIDEO);
+                                // Kunci di sekitar 30 gambar per detik, supaya di ruangan redup tidak turun ke 10 sampai 15
+                                android.util.Range<Integer>[] rs = ch.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES);
+                                android.util.Range<Integer> best = null;
+                                if (rs != null) for (android.util.Range<Integer> r : rs) {
+                                    if (r.getUpper() != 30) continue;
+                                    if (best == null || r.getLower() > best.getLower()) best = r;
+                                }
+                                if (best != null) b.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, best);
                                 s.setRepeatingRequest(b.build(), null, bg);
                             } catch (Exception e) {
                                 lastError = String.valueOf(e);
@@ -313,10 +321,15 @@ public final class CameraBridge {
         ByteBuffer u = p[1].getBuffer(), v = p[2].getBuffer();
         int rs = p[1].getRowStride(), ps = p[1].getPixelStride();
         int rsv = p[2].getRowStride(), psv = p[2].getPixelStride();
+        // Salin per baris dulu, jauh lebih cepat daripada mengambil tiap byte dari buffer kamera
+        int cw = w / 2;
+        byte[] ur = new byte[(cw - 1) * ps + 1], vr = new byte[(cw - 1) * psv + 1];
         for (int r = 0; r < h / 2; r++) {
-            for (int c = 0; c < w / 2; c++) {
-                out[pos++] = v.get(r * rsv + c * psv);
-                out[pos++] = u.get(r * rs + c * ps);
+            u.position(r * rs); u.get(ur, 0, ur.length);
+            v.position(r * rsv); v.get(vr, 0, vr.length);
+            for (int c = 0, a = 0, b = 0; c < cw; c++, a += psv, b += ps) {
+                out[pos++] = vr[a];
+                out[pos++] = ur[b];
             }
         }
         return out;

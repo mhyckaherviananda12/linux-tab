@@ -170,7 +170,7 @@
   {
    "id": "camera",
    "name": "Kamera",
-   "cmd": "mhyos-kamera",
+   "cmd": "@camera", "testcmd": "mhyos-kamera",
    "cls": "mhyos-kamera|kamera",
    "svg": "camera.svg",
    "start": true,

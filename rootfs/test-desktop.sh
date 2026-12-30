@@ -62,12 +62,12 @@ snap() { P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o "/r
 snap 1-desktop
 PE() { P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin "$@"; }
 WJ="$W/run/windows.json"
-[ -f "$WJ" ] && python3 -c "import json;json.load(open('$WJ'))" && lulus "daftar jendela (winlist) berjalan" || gagal "daftar jendela (winlist) tidak ada"
+[ -f "$WJ" ] && python3 -c "import json;d=json.load(open('$WJ')); print(d); assert not d.get('error')" && lulus "daftar jendela (winlist) berjalan" || gagal "daftar jendela (winlist) tidak ada"
 semua() { python3 -c "import json;print(','.join(w['id'] for w in json.load(open('$WJ')).get('w',[])))" 2>/dev/null; }
 python3 -c "
 import json
 for a in json.load(open('$PWD/app/src/main/assets/apps.json'))['apps']:
-    if a.get('test'): print(a['id']+'|'+a['cmd']+'|'+a['cls'])
+    if a.get('test'): print(a['id']+'|'+a.get('testcmd',a['cmd'])+'|'+a['cls'])
 " > "$W/apps.txt"
 while IFS='|' read -r -u 3 id cmd cls; do
   before=$(semua)
@@ -181,6 +181,7 @@ PE xfconf-query -c xsettings -p /Net/ThemeName > "$SH/tema-gelap.txt" 2>&1 </dev
 grep -qi dark "$SH/tema-gelap.txt" && lulus "Mode gelap berlaku di Linux ($(cat "$SH/tema-gelap.txt"))" || gagal "Mode gelap tidak berlaku (lihat tema-gelap.txt)"
 PE pkill -f '[x]fce4-terminal' </dev/null; PE pkill -x thunar </dev/null
 echo "mhyos-tema terang aurora" > "$W/run/cmd.fifo"; sleep 3
+echo "xfce4-appfinder" > "$W/run/cmd.fifo"; sleep 6; snap program-lain; PE pkill -f '[x]fce4-appfinder' </dev/null
 # Aplikasi Kamera memotret dengan tombol spasi, foto tersimpan di ~/Gambar
 echo "mhyos-kamera" > "$W/run/cmd.fifo"; sleep 8
 PE bash -c 'xdotool search --class mhyos-kamera | head -1 | xargs -I{} xdotool windowactivate --sync {} key space; sleep 2; ls -la /sdcard/DCIM/MhyOs /root/Gambar' > "$SH/foto.log" 2>&1 </dev/null
@@ -194,5 +195,16 @@ grep -qi fluent "$SH/tema.txt" && lulus "tema Fluent terpasang" || gagal "tema F
 cp "$W/rootfs/etc/linuxtab-tema" "$SH/"; cp "$W/rootfs/tmp/dbus.log" "$SH/" 2>/dev/null 2>/dev/null
 echo "RINGKASAN selesai" >> "$HASIL"
 kill $FAKE $FAKECAM $FAKEPRINT $WEBUJI 2>/dev/null; kill $PID 2>/dev/null; pkill -f start-x 2>/dev/null; pkill -f Xtigervnc 2>/dev/null
-grep -q "^GAGAL port" "$HASIL" && exit 1
+# Setiap aplikasi di Start harus punya logo, baik bawaan MhyOs maupun hasil ekspor dari Linux
+python3 - "$PWD" <<'PY' && lulus "semua aplikasi punya logo" || gagal "logo aplikasi tidak lengkap"
+import json, os, sys
+r = sys.argv[1]; idx = json.load(open(r + '/out/icons/index.json')); bad = []
+for a in json.load(open(r + '/app/src/main/assets/apps.json'))['apps']:
+    f = r + '/app/src/main/assets/icons-mhyos/' + a['svg'] if a.get('svg') else r + '/out/icons/' + idx.get(a['id'], 'tidak-ada')
+    if not os.path.isfile(f) or os.path.getsize(f) < 100: bad.append(a['id'])
+print('tanpa logo', bad); sys.exit(bool(bad))
+PY
+# Rilis ditahan bila ada kerusakan besar, supaya versi rusak tidak sampai ke tablet
+grep -qE "^GAGAL (port|logo|daftar jendela|taskbar)" "$HASIL" && exit 1
+[ "$(grep -c '^GAGAL aplikasi' "$HASIL")" -ge 3 ] && exit 1
 exit 0

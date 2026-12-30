@@ -9,12 +9,12 @@
   --shadow: 0 24px 60px rgba(15,30,70,.22), 0 4px 14px rgba(15,30,70,.10); --shadow-s: 0 8px 24px rgba(15,30,70,.16);
   --blur: blur(22px) saturate(150%);
   --r: 14px; --r2: 20px; --ease: cubic-bezier(.2,.8,.2,1);
-  --tb-h: 52px; --tb-gap: 8px;
+  --tb-h: 52px; --tb-gap: 8px; --bar: rgba(243,246,251,.95);
 }
 body.dark {
   --acc: #5b8cff; --acc2: #8ab4ff; --acc-soft: rgba(91,140,255,.18);
   --glass: rgba(30,32,40,.72); --glass-strong: rgba(30,32,40,.9); --card: rgba(255,255,255,.06); --card-h: rgba(255,255,255,.12);
-  --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14); --tx: #f2f3f7; --tx2: #a9aebb; --tx3: #7d8291;
+  --bar: rgba(28,30,39,.95); --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14); --tx: #f2f3f7; --tx2: #a9aebb; --tx3: #7d8291;
   --shadow: 0 24px 60px rgba(0,0,0,.5), 0 4px 14px rgba(0,0,0,.3); --shadow-s: 0 8px 24px rgba(0,0,0,.4);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -56,7 +56,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 /* Taskbar melayang, dua pil kaca */
 #taskbar { position: fixed; z-index: 40; left: 0; right: 0; bottom: var(--tb-gap); height: var(--tb-h); display: flex; justify-content: center; pointer-events: none; }
 .pill { pointer-events: auto; height: 100%; display: flex; align-items: center; gap: 2px; padding: 0 6px; border-radius: 18px;
-  background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); box-shadow: var(--shadow-s); }
+  background: var(--bar); border: 1px solid var(--line); box-shadow: var(--shadow-s); }
 .pill.mid { max-width: calc(100vw - 340px); }
 .pill.tray { position: absolute; right: var(--tb-gap); padding: 0 4px; }
 .sep { width: 1px; height: 24px; background: var(--line2); margin: 0 6px; }
@@ -288,7 +288,38 @@ body.touchmode #desk, body.touchmode #desk canvas { cursor: none !important; }
 /* Saat jendela dimaksimalkan, taskbar menyatu menjadi bilah penuh di dasar layar */
 #taskbar { transition: bottom .28s var(--ease), height .28s var(--ease), background-color .28s, box-shadow .28s, border-color .28s; border-top: 1px solid transparent; }
 .pill { transition: background-color .28s, border-color .28s, box-shadow .28s, border-radius .28s; }
-body.docked #taskbar { bottom: 0; height: calc(var(--tb-h) + var(--tb-gap) * 2); pointer-events: auto; background: var(--glass-strong); border-top-color: var(--line);
-  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
-body.docked .pill { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+body.docked #taskbar { bottom: 0; height: calc(var(--tb-h) + var(--tb-gap) + 1px); pointer-events: auto; background: var(--bar); border-top-color: var(--line); }
+body.docked .pill { background: transparent; border-color: transparent; box-shadow: none; border-radius: 0; }
 body.docked .pill.tray { right: 6px; }
+
+/* Jendela satu layar penuh, taskbar menyingkir sampai tepi bawah disentuh */
+#tepi { display: none; position: fixed; z-index: 39; left: 50%; bottom: 0; width: 220px; height: 16px; margin-left: -110px; }
+#tepi::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 96px; height: 4px; margin-left: -48px; border-radius: 4px; background: rgba(140,150,170,.6); }
+body.fullwin #tepi { display: block; }
+#taskbar { transition: bottom .28s var(--ease), height .28s var(--ease), background-color .28s, border-color .28s, transform .28s var(--ease); }
+body.fullwin:not(.showbar) #taskbar { transform: translateY(110%); }
+body.showbar #tepi { display: none; }
+
+/* Logo huruf dan tanda aplikasi sedang dibuka */
+.lt { display: inline-flex; align-items: center; justify-content: center; border-radius: 28%; color: #fff; font-weight: 700; font-size: 15px; font-style: normal; }
+.tb.app.loading .ai, .tb.app.loading .ic { animation: denyut .8s ease-in-out infinite alternate; }
+.tb.app.loading::after { width: 18px; background: var(--acc); animation: jalan 1s ease-in-out infinite; }
+@keyframes denyut { from { transform: none; opacity: 1; } to { transform: translateY(-4px) scale(.94); opacity: .75; } }
+@keyframes jalan { 0%, 100% { width: 6px; } 50% { width: 22px; } }
+
+/* Kamera */
+#cam { display: flex; flex-direction: column; width: min(1080px, 94vw); height: min(690px, calc(100vh - 84px)); }
+.cbody { flex: 1; min-height: 0; display: flex; }
+.cview { position: relative; flex: 1; min-width: 0; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom-left-radius: inherit; }
+.cview video, .cview img { width: 100%; height: 100%; object-fit: contain; }
+#cam.front .cview video, #cam.front .cview img { transform: scaleX(-1); }
+#camMsg { position: absolute; color: #fff; font-size: 14px; max-width: 70%; text-align: center; line-height: 1.5; }
+#camFlash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+#camFlash.go { animation: kilat .32s ease-out; }
+@keyframes kilat { from { opacity: .9; } to { opacity: 0; } }
+.cside { width: 112px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 26px 0; }
+.cside button { all: unset; cursor: pointer; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform .14s var(--ease), background-color .16s; }
+.cside button:active { transform: scale(.9); }
+#camSw { width: 52px; height: 52px; background: var(--card); border: 1px solid var(--line2); }
+#camShot { width: 62px; height: 62px; background: var(--tx); border: 5px solid var(--glass-strong); box-shadow: 0 0 0 3px var(--tx); }
+#camTh { width: 58px; height: 58px; border-radius: 14px; background: var(--card) center/cover; border: 1px solid var(--line2); }

@@ -86,6 +86,18 @@
 <div id="jump" class="panel small anim hidden"></div>
 
 <!-- Taskbar melayang -->
+<div id="cam" class="win anim hidden">
+  <div class="wtitle"><span><img src="icons-mhyos/camera.svg" alt="">Kamera</span><button class="wclose" id="camX" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="cbody">
+    <div class="cview"><video id="camV" playsinline muted autoplay></video><img id="camI" class="hidden" alt=""><div id="camFlash"></div><div id="camMsg">Menyalakan kamera</div></div>
+    <div class="cside">
+      <button id="camSw" aria-label="Ganti kamera"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4M4 4v4h4M4 13a8 8 0 0 0 14.3 4M20 20v-4h-4"/></svg></button>
+      <button id="camShot" aria-label="Ambil foto"></button>
+      <button id="camTh" aria-label="Buka folder foto"></button>
+    </div>
+  </div>
+</div>
+<div id="tepi"></div>
 <div id="taskbar">
   <div class="pill mid">
     <button id="bStart" class="tb" aria-label="Mulai"><span class="ic ic-start"></span></button>
@@ -126,6 +138,8 @@
 <textarea id="kbd" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
 
 <script src="js/diag.js"></script>
+<script src="js/sentuh.js"></script>
+<script src="js/kamera.js"></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

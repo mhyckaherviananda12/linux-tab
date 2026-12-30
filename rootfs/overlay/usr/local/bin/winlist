@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Menulis daftar jendela yang terbuka ke /run/linuxtab/windows.json supaya taskbar Android bisa menampilkannya.
-import json, os, time
+import json, os, select, time
 from Xlib import display, X, error
 
 OUT = '/run/linuxtab/windows.json'
@@ -20,27 +20,12 @@ def run():
         '_NET_WM_STATE_HIDDEN', '_NET_WM_STATE_SKIP_TASKBAR', '_NET_WM_WINDOW_TYPE', 'WM_TRANSIENT_FOR')]
     bad = {A('_NET_WM_WINDOW_TYPE_' + t) for t in (
         'DESKTOP', 'DOCK', 'SPLASH', 'MENU', 'POPUP_MENU', 'DROPDOWN_MENU', 'TOOLTIP', 'NOTIFICATION', 'TOOLBAR', 'UTILITY')}
-    MAXV = A('_NET_WM_STATE_MAXIMIZED_VERT'); FULL = A('_NET_WM_STATE_FULLSCREEN')
-    STRUT, STRUTP, DOCK = A('_NET_WM_STRUT'), A('_NET_WM_STRUT_PARTIAL'), A('_NET_WM_WINDOW_TYPE_DOCK')
-    scr = d.screen()
-    dock = scr.root.create_window(0, 0, 1, 1, 0, scr.root_depth, X.InputOutput, background_pixel=0)
-    dock.change_property(TYP, A('ATOM'), 32, [DOCK])
-    dock.set_wm_name('mhyos-taskbar')
-    dock.set_wm_class('mhyos-strut', 'mhyos-strut')
-    dock.map()
-    strut_now = -1
+    MAXV, FULL = A('_NET_WM_STATE_MAXIMIZED_VERT'), A('_NET_WM_STATE_FULLSCREEN')
+    # X server memberi tahu setiap ada perubahan, jadi taskbar langsung ikut tanpa menunggu giliran
+    r.change_attributes(event_mask=X.PropertyChangeMask)
+    watched = set()
     last = None
     while True:
-        try:
-            h = int(open('/run/linuxtab/strut').read().strip() or 0)
-        except Exception:
-            h = 0
-        if h != strut_now:
-            strut_now = h
-            wd = scr.width_in_pixels
-            dock.change_property(STRUT, X.CARDINAL, 32, [0, 0, 0, h])
-            dock.change_property(STRUTP, X.CARDINAL, 32, [0, 0, 0, h, 0, 0, 0, 0, 0, 0, 0, wd - 1])
-            d.flush()
         p = r.get_full_property(CL, X.AnyPropertyType)
         ids = list(p.value) if p else []
         a = r.get_full_property(ACT, X.AnyPropertyType)
@@ -49,6 +34,10 @@ def run():
         for wid in ids:
             try:
                 w = d.create_resource_object('window', wid)
+                if wid not in watched:
+                    w.change_attributes(event_mask=X.PropertyChangeMask | X.StructureNotifyMask,
+                                        onerror=error.CatchError())
+                    watched.add(wid)
                 t = w.get_full_property(TYP, X.AnyPropertyType)
                 if t is not None and any(x in bad for x in t.value):
                     continue
@@ -65,7 +54,7 @@ def run():
                         title = title.decode('latin-1')
                 c = w.get_wm_class() or ('', '')
                 item = {'id': hex(wid), 'cls': (c[0] or '') + '.' + (c[1] or ''), 'title': title[:120],
-                        'min': HID in sv, 'act': wid == act, 'max': (MAXV in sv) or (FULL in sv)}
+                        'min': HID in sv, 'act': wid == act, 'max': MAXV in sv, 'full': FULL in sv}
                 try:
                     g = w.get_geometry()
                     o = r.translate_coords(wid, 0, 0)
@@ -79,7 +68,12 @@ def run():
         if data != last:
             write(data)
             last = data
-        time.sleep(0.6)
+        watched &= set(ids)
+        time.sleep(0.06)
+        if not d.pending_events():
+            select.select([d.fileno()], [], [], 1.0)
+        while d.pending_events():
+            d.next_event()
 
 while True:
     try:

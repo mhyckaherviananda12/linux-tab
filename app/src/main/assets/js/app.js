@@ -65,7 +65,7 @@ async function connect() {
   setBoot('Menghubungkan', 'Membuka layar desktop', 100);
   const el = $('desk');
   el.textContent = '';
-  rfb = new RFB(el, 'ws://127.0.0.1:6080', { shared: true });
+  rfb = new RFB(el, 'ws://127.0.0.1:' + (window.__wsPort || (retry % 2 ? 6080 : 6081)), { shared: true });
   rfb.scaleViewport = true;
   rfb.resizeSession = false;
   rfb.clipViewport = false;
@@ -75,7 +75,6 @@ async function connect() {
   rfb.addEventListener('connect', () => {
     retry = 0; $('boot').classList.add('gone'); rfb.focus();
     if (!themedOnce) { themedOnce = true; applyTheme(true); }
-    setStrut();
   });
   rfb.addEventListener('disconnect', () => {
     rfb = null;
@@ -83,8 +82,6 @@ async function connect() {
     if (++retry > 8) setBoot('Terputus', 'Layar desktop terputus', 100, true);
   });
 }
-// Menyisakan ruang di bawah layar untuk taskbar, supaya jendela yang dimaksimalkan berhenti tepat di atasnya.
-function setStrut() { try { L.run('echo ' + Math.round((52 + 8 * 2) * S) + ' > /run/linuxtab/strut'); } catch (e) { } }
 function restartDesktop() {
   userStopped = false; retry = 0; L.stop();
   if (rfb) { rfb.disconnect(); rfb = null; }
@@ -95,10 +92,17 @@ function restartDesktop() {
 let APPS = [], ICONS = {};
 const FALLBACK = { files: 'ic-folder', home: 'ic-folder', sdcard: 'ic-folder', terminal: 'ic-term', notepad: 'ic-note', settings: 'ic-set' };
 function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-function icon(a) {
+// Aplikasi tanpa logo memakai huruf depannya, bukan gambar kotak-kotak yang sama semua
+function letterIcon(n) {
+  n = String(n || '?').split('.').pop() || '?';
+  let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return '<span class="ai lt" style="background:linear-gradient(145deg,hsl(' + h + ',72%,60%),hsl(' + (h + 24) + ',70%,44%))">' + esc(n[0].toUpperCase()) + '</span>';
+}
+function icon(a, cls) {
   if (a && a.svg) return '<img class="ai" src="icons-mhyos/' + a.svg + '" alt="">';
   if (a && ICONS[a.id]) return '<img class="ai" src="icons/' + ICONS[a.id] + '" alt="">';
-  return '<span class="ic ' + ((a && FALLBACK[a.id]) || 'ic-apps') + '"></span>';
+  if (a && FALLBACK[a.id]) return '<span class="ic ' + FALLBACK[a.id] + '"></span>';
+  return letterIcon(a ? a.name : cls);
 }
 const byId = (id) => APPS.find((a) => a.id === id);
 function appOf(cls) {
@@ -108,9 +112,20 @@ function appOf(cls) {
 function launch(cmd) {
   closeAll();
   if (cmd === '@settings') { openSettings('sistem'); return; }
+  if (cmd === '@camera') { Kamera.open(); return; }
+  markLaunch(cmd);
   L.run(cmd);
   if (rfb) rfb.focus();
 }
+// Ikon berdenyut sampai jendelanya muncul, supaya ketukan langsung terlihat ditanggapi
+const LAUNCH = {};
+function markLaunch(cmd) {
+  const a = APPS.find((x) => x.cmd === cmd); if (!a || !a.cls) return;
+  const k = appKey(a);
+  LAUNCH[k] = { until: Date.now() + 30000, n: (WIN.w || []).filter((w) => keyOf(w).key === k).length };
+  renderTaskbar();
+}
+function appKey(a) { return APPS.find((x) => x.cls === a.cls).id; }
 function toast(m) {
   const t = $('toast');
   t.textContent = m; t.classList.remove('hidden');
@@ -122,6 +137,30 @@ function toast(m) {
 function setPointer(e) { document.body.classList.toggle('touchmode', e.pointerType !== 'mouse'); }
 ['pointerdown', 'pointermove'].forEach((n) => window.addEventListener(n, setPointer, { capture: true, passive: true }));
 document.body.classList.add('touchmode');
+
+let sentuh = store.get('sentuh', 'gulir'); // gulir atau tarik
+// Jari di isi jendela menggulir. Di bilah judul, tepi, bilah gulir, desktop, dan aplikasi gambar jari menarik seperti mouse.
+const DRAG_APPS = /drawing|gimp|inkscape|krita|scratch|kolourpaint|xournal/i;
+function scrollAt(cx, cy) {
+  if (sentuh === 'tarik') return false;
+  const m = fbMap(); if (!m) return false;
+  const x = (cx - m.l) / m.sx, y = (cy - m.t) / m.sy, ws = (WIN.w || []).filter((w) => !w.min && w.w);
+  const frame = (w) => x >= w.x - 8 && x <= w.x + w.w + 8 && y >= w.y - 40 * S && y <= w.y + w.h + 8;
+  const isi = (w) => x > w.x + 8 && x < w.x + w.w - 16 * S && y > w.y + (w.full ? 0 : 42 * S) && y < w.y + w.h - 8;
+  const top = ws.find((w) => w.act && frame(w));
+  const w = top || ws.find(isi);
+  return !!w && isi(w) && !DRAG_APPS.test(w.cls);
+}
+Sentuh.attach($('desk'), {
+  rfb: () => rfb, scrollAt,
+  onStart: () => { document.body.classList.add('touchmode'); closeAll(); hideBar(); },
+  buzz: () => { try { if (A.vibrate) A.vibrate(18); } catch (e) { } },
+});
+// Aplikasi satu layar penuh (F11 atau video) menutupi semuanya. Taskbar dipanggil dari tepi bawah.
+let barT = 0;
+function hideBar() { clearTimeout(barT); document.body.classList.remove('showbar'); }
+function showBar() { document.body.classList.add('showbar'); clearTimeout(barT); barT = setTimeout(hideBar, 4000); }
+['pointerdown', 'pointerenter'].forEach((n) => $('tepi').addEventListener(n, showBar));
 
 /* ---------------- Gerak ---------------- */
 function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
@@ -207,6 +246,7 @@ function groups() {
   const g = [];
   const add = (key, app, cls) => { let x = g.find((y) => y.key === key); if (!x) { x = { key, app, cls, wins: [] }; g.push(x); } return x; };
   APPS.filter((a) => a.taskbar).forEach((a) => add(a.id, a));
+  Object.keys(LAUNCH).forEach((k) => { if (LAUNCH[k].until < Date.now()) delete LAUNCH[k]; else add(k, byId(k)); });
   for (const w of WIN.w || []) {
     const a = appOf(w.cls);
     add(a ? a.id : 'cls:' + w.cls, a, w.cls).wins.push(w);
@@ -228,10 +268,12 @@ function renderTaskbar() {
     let el = tbEl(x.key), baru = false;
     if (!el) {
       el = document.createElement('button');
-      el.className = 'tb app'; el.dataset.key = x.key; el.innerHTML = icon(x.app); baru = true;
+      el.className = 'tb app'; el.dataset.key = x.key; el.innerHTML = icon(x.app, x.cls); baru = true;
       if (!first) { el.classList.add('enter'); setTimeout(() => el.classList.remove('enter'), 420); }
     }
     const wasRun = el.classList.contains('run');
+    if (LAUNCH[x.key] && x.wins.length > LAUNCH[x.key].n) delete LAUNCH[x.key];
+    el.classList.toggle('loading', !!LAUNCH[x.key]);
     el.classList.toggle('run', run); el.classList.toggle('act', act);
     if (run && !wasRun && !baru) { replay(el, 'pop'); setTimeout(() => el.classList.remove('pop'), 460); }
     if (el.getAttribute('aria-label') !== title) el.setAttribute('aria-label', title);
@@ -340,10 +382,13 @@ function pollWindows() {
     const lama = WIN;
     try { WIN = JSON.parse(j); if (!WIN.w) WIN.w = []; } catch (e) { WIN = { w: [] }; }
     renderTaskbar();
-    document.body.classList.toggle('docked', (WIN.w || []).some((x) => x.act && !x.min && x.max));
+    const top = (WIN.w || []).find((x) => x.act && !x.min);
+    document.body.classList.toggle('docked', !!top && (top.max || top.full));
+    document.body.classList.toggle('fullwin', !!top && !!top.full);
     try { ghostDiff(lama, WIN); } catch (e) { }
   }
-  setTimeout(pollWindows, 700);
+  if (Object.keys(LAUNCH).some((k) => LAUNCH[k].until < Date.now())) renderTaskbar();
+  setTimeout(pollWindows, 200);
 }
 
 /* ---------------- Pengaturan cepat dan status ---------------- */
@@ -430,6 +475,8 @@ function renderPage(p, anim) {
       '<h3>Tampilan</h3><div class="card">' +
       row(SI('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/>'), 'Ukuran tampilan', 'Teks dan jendela Linux. Desktop dinyalakan ulang saat diganti', '<div class="seg" id="segSkala">' + seg + '</div>') +
       row(SI('<path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/>'), 'Layar penuh', 'Sembunyikan bilah status dan navigasi Android', '<button class="btn" id="sFull">' + (full ? 'Matikan' : 'Nyalakan') + '</button>') +
+      '</div><h3>Layar sentuh</h3><div class="card">' +
+      row(SI('<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l5 1.2a2 2 0 0 1 1.5 2.3L17.8 18a3 3 0 0 1-3 2.5h-2.4a3 3 0 0 1-2.4-1.2L6 14.5a1.5 1.5 0 0 1 2.2-2z"/>'), 'Geser satu jari', 'Gulir seperti di tablet, atau tarik seperti menahan tombol mouse. Tahan untuk klik kanan', '<div class="seg">' + [['gulir', 'Gulir'], ['tarik', 'Tarik']].map(([k, n]) => '<button data-sentuh="' + k + '" class="' + (k === sentuh ? 'on' : '') + '">' + n + '</button>').join('') + '</div>') +
       '</div><h3>Daya dan pemulihan</h3><div class="card">' +
       row(SI('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'), 'Mulai ulang desktop', 'Semua jendela Linux ditutup', '<button class="btn" id="sRestart">Mulai ulang</button>') +
       row(SI('<path d="M7 4h7l4 4v12H7zM10 12h5M10 16h5"/>'), 'Catatan sistem', 'Untuk mencari tahu bila ada masalah', '<button class="btn" id="sLog">Lihat</button>') +
@@ -449,7 +496,7 @@ function renderPage(p, anim) {
       '<h3>Kamera dan webcam</h3><div class="card">' +
       row(SI('<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/>'), 'Kamera tablet', 'Tampil sebagai webcam di Chromium, OpenCV, dan aplikasi Linux lain. /dev/video0 depan, /dev/video1 belakang', c) +
       row(SI('<rect x="4" y="5" width="16" height="11" rx="2.5"/><circle cx="12" cy="10.5" r="2.6"/><path d="M9 20h6M12 16v4"/>'), 'Webcam USB', camInfo.external ? 'Terbaca sebagai /dev/video2 dan cv2.VideoCapture(2)' : 'Colok lewat kabel OTG. Hanya terbaca bila Android tablet mendukung kamera USB', camInfo.external ? '<span class="tag">Tersambung</span>' : '<span class="tag off">Tidak ada</span>') +
-      row(SI('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'), 'Aplikasi Kamera', 'Memotret dan menyimpan ke DCIM/MhyOs', '<button class="btn" data-open="mhyos-kamera">Buka</button>') + '</div>' +
+      row(SI('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'), 'Aplikasi Kamera', 'Memotret dan menyimpan ke DCIM/MhyOs', '<button class="btn" data-open="@camera">Buka</button>') + '</div>' +
       '<h3>Penyimpanan USB</h3><div class="card">' +
       (storInfo.length ? storInfo.map((v) => row(SI('<rect x="7" y="2.5" width="10" height="7" rx="1"/><rect x="5" y="9.5" width="14" height="12" rx="2.5"/><path d="M10 5.5h.01M14 5.5h.01"/>'), esc(v.name || 'Flashdisk'), esc(v.path) + (v.readonly ? ', hanya baca' : (v.writable ? '' : ', menulis mungkin dibatasi Android')), '<button class="btn" data-open="thunar &quot;' + esc(v.path) + '&quot;">Buka</button>')).join('')
         : row(SI('<rect x="7" y="2.5" width="10" height="7" rx="1"/><rect x="5" y="9.5" width="14" height="12" rx="2.5"/>'), 'Belum ada flashdisk', 'Colok flashdisk atau kartu SD lewat kabel OTG, lalu buka dari sini atau File Explorer bagian USB', '<span class="tag off">Tidak ada</span>')) + '</div>' +
@@ -459,7 +506,7 @@ function renderPage(p, anim) {
       row(SI('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>'), 'Papan ketik layar', 'Tampilkan papan ketik Android untuk mengetik di Linux', '<button class="btn" id="sKbd">' + (kbdOn ? 'Sembunyikan' : 'Tampilkan') + '</button>') + '</div>';
   } else if (p === 'aplikasi') {
     h = '<h2>Aplikasi</h2><h3>Terpasang di MhyOs</h3><div class="card">' +
-      APPS.filter((a) => a.start && a.cmd !== '@settings').map((a) => row(icon(a), esc(a.name), esc(a.cmd.split(' ')[0]), '<button class="btn" data-open="' + esc(a.cmd) + '">Buka</button>')).join('') + '</div>' +
+      APPS.filter((a) => a.start && a.cmd !== '@settings').map((a) => row(icon(a), esc(a.name), esc(a.cmd === '@camera' ? 'Kamera tablet' : a.cmd.split(' ')[0]), '<button class="btn" data-open="' + esc(a.cmd) + '">Buka</button>')).join('') + '</div>' +
       '<h3>Tambah aplikasi</h3><div class="card">' + row(SI('<path d="M12 5v14M5 12h14"/>'), 'Pasang program Linux lain', 'Lewat Terminal, misalnya sudo apt install gimp', '<button class="btn" data-open="xfce4-terminal">Terminal</button>') + '</div>';
   } else if (p === 'tentang') {
     let ver = '';
@@ -479,6 +526,7 @@ function renderPage(p, anim) {
 $('setMain').addEventListener('click', (e) => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.skala) { skala = t.dataset.skala; S = SCALES[skala]; store.set('skala', skala); renderPage('sistem'); toast('Ukuran tampilan diganti, desktop dinyalakan ulang'); restartDesktop(); }
+  else if (t.dataset.sentuh) { sentuh = t.dataset.sentuh; store.set('sentuh', sentuh); renderPage('sistem'); }
   else if (t.dataset.tema) { theme = t.dataset.tema; store.set('tema', theme); applyTheme(true); renderPage('personal'); }
   else if (t.dataset.wall) { wall = t.dataset.wall; store.set('wallpaper', wall); applyTheme(true); renderPage('personal'); }
   else if (t.dataset.open) { settings.classList.add('hidden'); launch(t.dataset.open); }
@@ -530,14 +578,18 @@ function tick() {
 tick(); setInterval(tick, 10000);
 
 window.onAndroidBack = () => {
+  if (Kamera.isOpen()) { Kamera.close(); return true; }
   if (!settings.classList.contains('hidden')) { settings.classList.add('hidden'); return true; }
   closeAll(); return true;
 };
 
 async function loadCatalog() {
   try { APPS = (await (await fetch('apps.json')).json()).apps; } catch (e) { APPS = []; }
+  // Logo Chromium, VSCodium, Arduino, dan LibreOffice diekspor dari Linux saat build ke folder icons
+  try { ICONS = await (await fetch('icons/index.json')).json(); } catch (e) { ICONS = {}; }
   renderStart(); renderTaskbar(); pollWindows();
 }
+Kamera.init({ L, toast, launch, focus: () => { if (rfb) rfb.focus(); } });
 applyTheme(false);
 loadCatalog();
 pollStatus();
@@ -557,6 +609,7 @@ function mockLinux() {
     keyboard() { }, immersive() { },
     windows() { return JSON.stringify(window.__mockWin || { w: [] }); },
     usb() { return JSON.stringify(window.__mockUsb || {}); },
+    savePhoto(n, b) { window.__foto = { n, len: b.length }; return '/storage/emulated/0/DCIM/MhyOs/' + n; },
     camera() { return JSON.stringify(window.__mockCam || {}); },
     storage() { return JSON.stringify(window.__mockStor || []); },
     printer() { return JSON.stringify(window.__mockPrint || {}); },

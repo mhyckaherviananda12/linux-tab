@@ -34,7 +34,7 @@ xfsettingsd --sm-client-disable &
 sleep 1
 xfconf-query -c xsettings -p /Xft/DPI -n -t int -s "$DPI" 2>/dev/null || xfconf-query -c xsettings -p /Xft/DPI -s "$DPI"
 # Pengelola jendela dan desktop dinyalakan ulang otomatis bila berhenti
-( while true; do xfwm4 --compositor=on >>/tmp/xfwm4.log 2>&1; echo "xfwm4 berhenti $(date +%T)" >> /tmp/xfwm4.log; sleep 1; done ) &
+( while true; do xfwm4 --compositor=off >>/tmp/xfwm4.log 2>&1; echo "xfwm4 berhenti $(date +%T)" >> /tmp/xfwm4.log; sleep 1; done ) &
 sleep 1
 ( while true; do xfdesktop >>/tmp/xfdesktop.log 2>&1; sleep 2; done ) &
 thunar --daemon &
