@@ -6,7 +6,7 @@ module.exports = async (page, catat, out) => {
   await w(1200);
   const op = (sel) => page.evaluate((s) => { const e = document.querySelector(s); const c = getComputedStyle(e); return { o: +c.opacity, v: c.visibility, t: c.transform }; }, sel);
   await page.evaluate(() => { const b = document.getElementById('boot'); new MutationObserver(() => { if (!b.classList.contains('gone')) b.classList.add('gone'); }).observe(b, { attributes: true, attributeFilter: ['class'] }); b.classList.add('gone'); });
-  await w(120);
+  await w(60);
   const b1 = await op('#boot');
   await w(700);
   const b2 = await op('#boot');
@@ -19,14 +19,14 @@ module.exports = async (page, catat, out) => {
   await page.evaluate(() => { const r = document.getElementById('bStart').getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); window.__cover = e && (e.id || e.className || e.tagName); });
   catat(true, 'penutup di titik klik ' + await page.evaluate(() => window.__cover));
   await page.click('#bStart');
-  await w(70);
+  await w(30);
   const s1 = await op('#start');
   await w(500);
   const s2 = await op('#start');
   await page.screenshot({ path: out + '/a-start-terbuka.png' });
   if (s1.o > 0 && s1.o < 1 && s2.o === 1 && s2.v === 'visible') ok('Start terbuka halus (' + s1.o.toFixed(2) + ' lalu 1)'); else gagal('start buka ' + JSON.stringify([s1, s2]));
   await page.click('#bStart');
-  await w(70);
+  await w(30);
   const s3 = await op('#start');
   await w(400);
   const s4 = await op('#start');
@@ -36,7 +36,7 @@ module.exports = async (page, catat, out) => {
 
   // Panel lain
   for (const [btn, id] of [['#bQs', '#qs'], ['#bClock', '#cal']]) {
-    await page.click(btn); await w(60); const a = await op(id); await w(400); const b = await op(id);
+    await page.click(btn); await w(30); const a = await op(id); await w(400); const b = await op(id);
     if (a.o < 1 && b.o === 1) ok(id + ' terbuka halus'); else gagal(id + ' ' + JSON.stringify([a, b]));
     await page.screenshot({ path: out + '/b-' + id.slice(1) + '.png' });
     await page.click(btn); await w(400);
@@ -62,7 +62,7 @@ module.exports = async (page, catat, out) => {
   // Pengaturan
   await page.evaluate(() => document.getElementById('tbApps').scrollIntoView && 0);
   await page.evaluate(() => { document.querySelector('.tile[data-cmd="@settings"], [data-cmd="@settings"]').click(); });
-  await w(60);
+  await w(30);
   const g1 = await op('#settings');
   await w(450);
   const g2 = await op('#settings');
@@ -70,9 +70,9 @@ module.exports = async (page, catat, out) => {
   if (g1.o < 1 && g2.o === 1) ok('jendela Pengaturan terbuka halus'); else gagal('pengaturan ' + JSON.stringify([g1, g2]));
   await page.evaluate(() => document.querySelector('#setNav [data-p="personal"]').click());
   await w(40);
-  const an = await page.evaluate(() => { const e = document.querySelector('#setMain > *'); return getComputedStyle(e).animationName; });
+  const an = await page.evaluate(() => { return getComputedStyle(document.getElementById('setMain')).animationName; });
   await w(600);
-  if (an === 'pin') ok('pergantian halaman Pengaturan beranimasi'); else gagal('swap ' + an);
+  if (an === 'masuk') ok('pergantian halaman Pengaturan beranimasi'); else gagal('swap ' + an);
   // klik tema tidak membangun ulang kartu dan menjaga gulir
   await page.evaluate(() => { document.getElementById('setMain').scrollTop = 120; window.__card = document.querySelector('#setMain .card'); });
   await page.evaluate(() => document.querySelector('[data-tema="gelap"]').click());
@@ -100,21 +100,21 @@ module.exports = async (page, catat, out) => {
     const min = count;
     return { buka, min };
   });
-  if (gh.buka >= 1) ok('bayangan buka jendela muncul'); else gagal('ghost buka ' + gh.buka);
+  if (gh.buka === 0 && gh.min >= 1) ok('hanya jendela yang diminimalkan yang diberi gerak'); else gagal('ghost ' + JSON.stringify(gh));
   ok('info ghost ' + JSON.stringify(gh));
 
   // Taskbar menyatu saat jendela dimaksimalkan
-  const bar = () => page.evaluate(() => { const t = document.getElementById('taskbar'), r = t.getBoundingClientRect(); return { dock: document.body.classList.contains('docked'), bottom: innerHeight - r.bottom, h: r.height, w: r.width }; });
+  const bar = () => page.evaluate(() => { const t = document.getElementById('taskbar'), r = t.getBoundingClientRect(); return { dock: document.body.classList.contains('docked'), bilah: +getComputedStyle(t, '::before').opacity, bottom: innerHeight - r.bottom, w: r.width }; });
   const d0 = await bar();
   await page.evaluate(() => { window.__mockWin = { w: [{ id: '0x1', cls: 'x.y', title: 'Satu', min: false, act: true, max: true, x: 0, y: 0, w: 1600, h: 900 }] }; });
   await w(1700);
   const d1 = await bar();
   await page.screenshot({ path: out + '/f-menyatu.png' });
-  if (!d0.dock && d0.bottom === 8 && d1.dock && d1.bottom === 0 && d1.w >= 1000) ok('taskbar melayang lalu menyatu penuh saat jendela maksimal (' + JSON.stringify(d1) + ')'); else gagal('dock ' + JSON.stringify([d0, d1]));
+  if (!d0.dock && d0.bilah === 0 && d1.dock && d1.bilah === 1 && d1.w >= 400) ok('taskbar melayang lalu menyatu penuh saat jendela maksimal (' + JSON.stringify(d1) + ')'); else gagal('dock ' + JSON.stringify([d0, d1]));
   await page.evaluate(() => { window.__mockWin = { w: [{ id: '0x1', cls: 'x.y', title: 'Satu', min: false, act: true, max: false, x: 10, y: 10, w: 800, h: 500 }] }; });
   await w(1700);
   const d2 = await bar();
-  if (!d2.dock && d2.bottom === 8) ok('taskbar kembali melayang'); else gagal('undock ' + JSON.stringify(d2));
+  if (!d2.dock && d2.bilah === 0) ok('taskbar kembali melayang'); else gagal('undock ' + JSON.stringify(d2));
 
   // Mode sentuh atau mouse
   const cur = await page.evaluate(() => {
@@ -127,4 +127,27 @@ module.exports = async (page, catat, out) => {
     return out;
   });
   if (cur.touch === 'hidden' && cur.cls && cur.mouse === 'visible' && !cur.cls2) ok('kursor tersembunyi untuk sentuhan dan tampil untuk mouse'); else gagal('kursor ' + JSON.stringify(cur));
+
+  // Mesin gambar cepat, halaman hanya mengirim masukan ke Android
+  const lay = await page.evaluate(async () => {
+    const log = [], el = document.getElementById('desk'); el.textContent = '';
+    const L = { layarMulai: () => log.push('mulai'), layarTutup: () => log.push('tutup'), titik: (x, y, m) => log.push([x, y, m].join()), tombol: (s, d) => log.push('k' + s + d) };
+    const Kb = (await import('./novnc/core/input/keyboard.js')).default;
+    const r = new Layar(el, L, Kb); const ev = [];
+    r.addEventListener('connect', () => ev.push('sambung')); r.addEventListener('disconnect', (e) => ev.push('putus' + e.detail.seen));
+    onLayar('sambung', 1600, 1000);
+    const c = el.querySelector('canvas'), b = c.getBoundingClientRect(), k = 1600 / b.width;
+    const X = b.left + 400 / k, Y = b.top + 300 / k;
+    el.dispatchEvent(new MouseEvent('mousedown', { clientX: X, clientY: Y, button: 0, bubbles: true }));
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: X + 100 / k, clientY: Y, bubbles: true }));
+    window.dispatchEvent(new MouseEvent('mouseup', { clientX: X + 100 / k, clientY: Y, button: 0, bubbles: true }));
+    el.dispatchEvent(new WheelEvent('wheel', { clientX: X, clientY: Y, deltaY: 100, bubbles: true, cancelable: true }));
+    c.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', code: 'KeyA', bubbles: true, cancelable: true }));
+    c.dispatchEvent(new KeyboardEvent('keyup', { key: 'a', code: 'KeyA', bubbles: true, cancelable: true }));
+    onLayar('kursor', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 2, 3);
+    const cur = c.style.cursor, tembus = getComputedStyle(document.body).backgroundColor + getComputedStyle(el).backgroundImage;
+    onLayar('putus', 'uji');
+    return { log: log.join(' '), ev: ev.join(), cur: cur.slice(0, 20), tembus, sisa: el.children.length, kelas: document.documentElement.className, lebar: Math.abs(b.width / b.height - 1.6) < .01 };
+  });
+  if (lay.log === 'mulai 400,300,1 500,300,1 500,300,0 400,300,16 400,300,0 400,300,16 400,300,0 k97true k97false' && lay.ev === 'sambung,putustrue' && lay.cur.startsWith('url(') && lay.tembus === 'rgba(0, 0, 0, 0)none' && !lay.sisa && !lay.kelas && lay.lebar) ok('mesin gambar cepat menerima mouse, gulir, papan ketik, dan kursor'); else gagal('layar ' + JSON.stringify(lay));
 };

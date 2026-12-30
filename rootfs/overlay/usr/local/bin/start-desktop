@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dijalankan di dalam proot. Menyalakan X server VNC, desktop XFCE, dan jembatan WebSocket untuk noVNC.
+# Dijalankan di dalam proot. Menyalakan desktop XFCE di atas X server VNC yang dinyalakan start-x.
 export HOME=/root LANG=C.UTF-8
 export DISPLAY=:1
 export XDG_RUNTIME_DIR=/tmp/runtime-root
@@ -25,17 +25,17 @@ grep -q "^[^:]*:[^:]*:$G:" /etc/group || echo "user:x:$G:" >> /etc/group
 export USER=user LOGNAME=user
 mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"
 
-for i in $(seq 1 60); do xset -display :1 q >/dev/null 2>&1 && break; sleep 0.5; done
+for i in $(seq 1 150); do xset -display :1 q >/dev/null 2>&1 && break; sleep 0.2; done
 
 eval "$(dbus-launch --sh-syntax)"
 export DBUS_SESSION_BUS_ADDRESS
 
 xfsettingsd --sm-client-disable &
-sleep 1
+sleep 0.4
 xfconf-query -c xsettings -p /Xft/DPI -n -t int -s "$DPI" 2>/dev/null || xfconf-query -c xsettings -p /Xft/DPI -s "$DPI"
 # Pengelola jendela dan desktop dinyalakan ulang otomatis bila berhenti
 ( while true; do xfwm4 --compositor=off >>/tmp/xfwm4.log 2>&1; echo "xfwm4 berhenti $(date +%T)" >> /tmp/xfwm4.log; sleep 1; done ) &
-sleep 1
+for i in $(seq 1 40); do xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null | grep -q '#' && break; sleep 0.1; done
 ( while true; do xfdesktop >>/tmp/xfdesktop.log 2>&1; sleep 2; done ) &
 thunar --daemon &
 # Taskbar melayang MhyOs setinggi 60 piksel CSS, jendela yang dimaksimalkan berhenti di atasnya
@@ -58,5 +58,8 @@ rm -f "$FIFO"; mkfifo "$FIFO"; chmod 666 "$FIFO"
   done
 ) &
 
-sleep 2
-exec python3 -m websockify --heartbeat 30 127.0.0.1:6080 127.0.0.1:5901
+# Tanda siap untuk Android. Setelah itu skrip ini hanya menunggu, dan berhenti sendiri bila server X mati.
+for i in $(seq 1 30); do xprop -root _NET_CLIENT_LIST 2>/dev/null | grep -q '#' && break; sleep 0.1; done
+touch /run/linuxtab/siap
+xprop -root -spy _NET_NUMBER_OF_DESKTOPS > /dev/null 2>&1
+echo "server X berhenti"; exit 1

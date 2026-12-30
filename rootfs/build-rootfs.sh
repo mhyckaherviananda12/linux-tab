@@ -1,5 +1,6 @@
 #!/bin/bash
-# Membangun rootfs Debian ARM64 berisi XFCE bergaya Windows 11 beserta aplikasinya. Dijalankan di runner ARM64 GitHub.
+# Membangun Linux dasar (Debian ARM64, XFCE, dan semua aplikasi). Besar dan jarang berubah, jadi diterbitkan sekali per versi
+# di rilis dasar-N. Naikkan versi di rootfs/dasar.json bila berkas ini diubah. Skrip dan tampilan MhyOs ada di build-overlay.sh.
 set -euxo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$PWD/out}
@@ -49,7 +50,7 @@ apt-get update
 apt-get install -y --no-install-recommends \
   xfwm4 xfdesktop4 xfce4-session xfce4-settings xfconf libxfce4ui-utils thunar thunar-volman xfce4-terminal \
   mousepad xfce4-appfinder xfce4-notifyd xfce4-taskmanager tigervnc-standalone-server \
-  websockify python3 python3-xlib dbus-x11 x11-xserver-utils x11-utils wmctrl xdotool scrot xdg-utils \
+  python3 python3-xlib dbus-x11 x11-xserver-utils x11-utils wmctrl xdotool scrot xdg-utils \
   fonts-inter fonts-dejavu-core fonts-noto-color-emoji fonts-liberation2 fonts-crosextra-carlito fonts-crosextra-caladea \
   librsvg2-common gtk2-engines-murrine gnome-themes-extra adwaita-icon-theme hicolor-icon-theme libgl1-mesa-dri libglib2.0-bin \
   git curl wget nano less procps psmisc build-essential python3-pip python3-venv python3-tk \
@@ -90,19 +91,6 @@ SETUP
 sudo chroot "$R" /bin/bash /tmp/setup.sh 2>&1 | tail -n 400
 sudo rm -f "$R/tmp/setup.sh"
 
-# Berkas milik kita (skrip start, konfigurasi tema, wallpaper)
-sudo cp -a "$HERE/overlay/." "$R/"
-sudo mkdir -p "$R/usr/share/backgrounds"
-python3 -m pip install --break-system-packages -q numpy pillow 2>/dev/null || sudo apt-get install -y python3-numpy python3-pil
-python3 "$HERE/make-wallpaper.py" /tmp/wallpapers 2560 1600
-sudo cp /tmp/wallpapers/mhyos-*.jpg "$R/usr/share/backgrounds/"
-sudo ln -sf mhyos-aurora.jpg "$R/usr/share/backgrounds/linuxtab.png"
-sudo chmod +x "$R"/usr/local/bin/*
-# Jalankan VSCodium lewat pembungkus tanpa sandbox, juga dari menu aplikasi
-sudo chroot "$R" glib-compile-schemas /usr/share/glib-2.0/schemas || true
-sudo chroot "$R" gcc -O2 -shared -fPIC -o /usr/local/lib/libserialshim.so /usr/local/src/serialshim.c -ldl
-sudo chroot "$R" gcc -O2 -shared -fPIC -o /usr/local/lib/mhyos-v4l2.so /usr/local/src/mhyos-v4l2.c -ldl -ljpeg -lpthread || echo "GAGAL kamera virtual"
-sudo chmod 755 "$R/usr/lib/cups/backend/mhyos"
 # CUPS bawaan Debian tidak dipakai, MhyOs menyalakan cupsd sendiri tanpa root
 sudo rm -f "$R"/etc/systemd/system/*/cups* 2>/dev/null || true
 sudo chroot "$R" python3 -m pip install --break-system-packages -q pyserial esptool || true
@@ -120,8 +108,6 @@ elif [ -x "$R/opt/arduino/arduino" ]; then
   sudo chroot "$R" ln -sf /opt/arduino/arduino-builder /usr/local/bin/arduino-builder
   sudo chmod +x "$R/opt/arduino/arduino" "$R/opt/arduino/arduino-builder" "$R"/opt/arduino/java/bin/* 2>/dev/null || true
   ls -la "$R/opt/arduino" | head -20
-else
-  sudo rm -f "$R/usr/local/share/applications/arduino-ide.desktop"
 fi
 # Pilih nama tema yang benar-benar terpasang
 GTK=$(ls "$R/usr/share/themes" | grep -i '^Fluent' | grep -i light | grep -vi dark | head -1); GTK=${GTK:-Adwaita}
@@ -131,18 +117,30 @@ GTK_DARK=$(ls "$R/usr/share/themes" | grep -i '^Fluent' | grep -i 'dark$' | grep
 ICON_DARK=$(ls "$R/usr/share/icons" | grep -i '^Fluent-dark$' | head -1); ICON_DARK=${ICON_DARK:-$ICON}
 ls "$R/usr/share/themes" "$R/usr/share/icons"
 echo "TEMA gtk=$GTK gelap=$GTK_DARK ikon=$ICON ikon-gelap=$ICON_DARK kursor=$CUR"
-for f in $(sudo grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$R/root"); do
-  sudo sed -i "s/@GTK@/$GTK/g; s/@ICON@/$ICON/g; s/@CURSOR@/$CUR/g" "$f"
-done
 printf 'GTK=%s\nGTK_DARK=%s\nICON=%s\nICON_DARK=%s\nCURSOR=%s\n' "$GTK" "$GTK_DARK" "$ICON" "$ICON_DARK" "$CUR" | sudo tee "$R/etc/linuxtab-tema" >/dev/null
-# Ikon aplikasi untuk taskbar Android
-sudo python3 "$HERE/export-icons.py" "$R" "$HERE/../app/src/main/assets/apps.json" "$OUT/icons" "$ICON"
-sudo chown -R "$(id -u):$(id -g)" "$OUT/icons"
+# Buang yang tidak terpakai di tablet. Driver layar cukup satu (swrast), sisanya salinan yang sama untuk perangkat lain.
+D="$R/usr/lib/aarch64-linux-gnu/dri"
+for f in "$D"/*_dri.so; do case "$f" in */swrast_dri.so) ;; *) sudo rm -f "$f" ;; esac; done
+sudo rm -f "$R/usr/lib/chromium/libVkLayer_khronos_validation.so" "$R"/usr/bin/*lto-dump* "$R/usr/lib/udev/hwdb.bin" "$R/usr/share/codium/LICENSES.chromium.html" "$R/usr/share/codium/bin/codium-tunnel"
+sudo rm -rf "$R/usr/lib/udev/hwdb.d" "$R/usr/share/i18n" "$R/opt/arduino/hardware/arduino/avr/firmwares"
+sudo find "$R/usr/share/codium/locales" -name '*.pak' ! -name 'en-US.pak' ! -name 'id.pak' -delete || true
+sudo find "$R/usr/lib/gcc" "$R/usr/lib/aarch64-linux-gnu" \( -name 'lib[athlu]*san.a' -o -name 'lib[athlu]*san.so*' \) -delete || true
 # Catat versi aplikasi yang terpasang
 sudo chroot "$R" /bin/bash -c 'dpkg-query -W -f "\${Package} \${Version}\n" chromium codium libreoffice-writer arduino thonny vlc galculator drawing ristretto 2>/dev/null; ls /opt 2>/dev/null' | sudo tee "$R/etc/linuxtab-aplikasi" || true
 
 sudo umount "$R/sys" "$R/dev/pts" "$R/dev" "$R/proc"
 sudo rm -rf "$R"/tmp/* "$R"/run/* "$R/var/tmp"/* || true
 sudo du -sh "$R" || true
-sudo tar --numeric-owner --exclude="./dev/*" -C "$R" -cf - . | xz -T0 -6 > "$OUT/rootfs.tar.xz"
-ls -la "$OUT"
+sudo tar --numeric-owner --exclude="./dev/*" -C "$R" -cf - . | xz -T0 -6 --block-size=24MiB > "$OUT/rootfs.tar.xz"
+V=$(python3 -c "import json;print(json.load(open('$HERE/dasar.json'))['versi'])")
+python3 - "$OUT/rootfs.tar.xz" "$V" "$(sudo du -s --apparent-size -B1 "$R" | cut -f1)" > "$OUT/dasar.json" <<'PY'
+import hashlib, json, os, sys
+f, v, besar = sys.argv[1:]
+h = hashlib.sha256()
+with open(f, 'rb') as i:
+    for b in iter(lambda: i.read(1 << 20), b''): h.update(b)
+print(json.dumps({'id': 'dasar-' + v, 'url': 'https://github.com/%s/releases/download/dasar-%s/rootfs.tar.xz' % (os.environ['GITHUB_REPOSITORY'], v),
+                  'size': os.path.getsize(f), 'sha256': h.hexdigest(), 'terpasang': int(besar)}, indent=1))
+PY
+cat "$OUT/dasar.json"
+sudo rm -rf "$R"

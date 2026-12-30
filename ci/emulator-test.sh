@@ -84,11 +84,12 @@ sambung_devtools() {
 catat "Perangkat: $(adb shell getprop ro.product.model | tr -d '\r'), Android $(adb shell getprop ro.build.version.release | tr -d '\r')"
 catat "WebView: $(adb shell dumpsys webviewupdate | grep -m1 'Current WebView package' | tr -d '\r')"
 adb shell wm size | tee -a "$RES"
-adb install -r app/build/outputs/apk/debug/app-debug.apk && lulus "pasang APK" || gagal "pasang APK"
+adb install -r -g apk/MhyOs-uji.apk && lulus "pasang APK" || gagal "pasang APK"
 adb shell mkdir -p /sdcard/Download
 for f in ci/data/*; do [ -f "$f" ] && adb push "$f" /sdcard/Download/ >/dev/null; done
 adb shell content call --uri content://media --method scan_volume --arg external_primary >/dev/null 2>&1
 adb logcat -c
+[ -f ci/uji-siap.sh ] && source ci/uji-siap.sh
 
 # 1. Buka aplikasi
 adb shell am start -n $PKG/.MainActivity
@@ -109,10 +110,9 @@ ke_aplikasi
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1
 sleep 3
-layar 90_lanskap
 adb shell settings put system user_rotation 0
 sleep 3
-layar 91_tegak
+layar 91_putar
 periksa "tidak ada kesalahan JS sampai akhir" "JSON.stringify(window.__errs||[])" '^\[\]$'
 adb shell input keyevent KEYCODE_BACK
 sleep 2

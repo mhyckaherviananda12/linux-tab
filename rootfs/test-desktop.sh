@@ -6,6 +6,7 @@ W=$PWD/work; SH=$PWD/shots
 rm -rf "$W" "$SH"; mkdir -p "$W/rootfs" "$W/run" "$W/shm" "$W/ptmp" "$SH"
 PROOT=$PWD/out/proot; chmod +x "$PROOT"
 tar --no-same-owner --exclude="./dev/*" -xJf out/rootfs.tar.xz -C "$W/rootfs" || exit 1
+tar --no-same-owner -xJf out/overlay.tar.xz -C "$W/rootfs" || exit 1
 chmod -R u+rwX "$W/rootfs" 2>/dev/null
 export PROOT_TMP_DIR="$W/ptmp" TMPDIR="$W/ptmp"
 P0() { "$PROOT" --link2symlink -0 --kill-on-exit -r "$W/rootfs" -b /dev -b /proc -b /sys \
@@ -45,18 +46,19 @@ sleep 2
   ps aux | grep -i -E "xtigervnc|start-x" | grep -v grep; } > "$SH/xdebug.txt" 2>&1
 UP=0
 for coba in 1 2 3; do
+  rm -f "$W/run/siap"; T0=$(date +%s)
   P /usr/bin/env -i HOME=/root LANG=C.UTF-8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     GEOM=1600x1000 DPI=120 /usr/local/bin/start-desktop >> "$SH/desktop.log" 2>&1 &
   PID=$!
   for i in $(seq 1 60); do
-    if (exec 3<>/dev/tcp/127.0.0.1/6080) 2>/dev/null; then UP=1; break; fi
+    if [ -e "$W/run/siap" ]; then UP=1; break; fi
     kill -0 $PID 2>/dev/null || break
-    sleep 2
+    sleep 1
   done
   [ $UP = 1 ] && break
   echo "== desktop belum menyala, coba lagi ($coba)" >> "$SH/desktop.log"; kill $PID 2>/dev/null; sleep 3
 done
-[ $UP = 1 ] && lulus "port WebSocket 6080 terbuka" || gagal "port WebSocket 6080 tidak terbuka"
+[ $UP = 1 ] && lulus "desktop menyala dalam $(( $(date +%s) - T0 )) detik" || gagal "desktop tidak menyala"
 sleep 8
 snap() { P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o "/run/linuxtab/$1.png"; cp "$W/run/$1.png" "$SH/" 2>/dev/null && lulus "tangkapan $1" || gagal "tangkapan $1"; }
 snap 1-desktop
@@ -205,6 +207,6 @@ for a in json.load(open(r + '/app/src/main/assets/apps.json'))['apps']:
 print('tanpa logo', bad); sys.exit(bool(bad))
 PY
 # Rilis ditahan bila ada kerusakan besar, supaya versi rusak tidak sampai ke tablet
-grep -qE "^GAGAL (port|logo|daftar jendela|taskbar)" "$HASIL" && exit 1
+grep -qE "^GAGAL (desktop|logo|daftar jendela|taskbar)" "$HASIL" && exit 1
 [ "$(grep -c '^GAGAL aplikasi' "$HASIL")" -ge 3 ] && exit 1
 exit 0

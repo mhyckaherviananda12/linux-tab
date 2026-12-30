@@ -42,15 +42,19 @@ jobs:
         with:
           name: proot
           path: out
-      - name: Bangun rootfs Debian
-        run: bash rootfs/build-rootfs.sh 2>&1 | tee rootfs-build.log
+      - name: Linux dasar, dari rilis atau dibangun baru
+        run: set -o pipefail; bash rootfs/ambil-dasar.sh 2>&1 | tee rootfs-build.log
+      - name: Lapisan MhyOs
+        run: set -o pipefail; bash rootfs/build-overlay.sh 2>&1 | tee -a rootfs-build.log
       - name: Uji desktop
         timeout-minutes: 40
         run: set -o pipefail; bash rootfs/test-desktop.sh 2>&1 | tee rootfs-test.log
       - uses: actions/upload-artifact@v4
         with:
-          name: rootfs
-          path: out/rootfs.tar.xz
+          name: lapisan
+          path: |
+            out/overlay.tar.xz
+            out/base.json
           compression-level: 0
           retention-days: 3
       - uses: actions/upload-artifact@v4
@@ -79,11 +83,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: proot
-          path: app/src/main/assets
-      - uses: actions/download-artifact@v4
-        with:
-          name: rootfs
+          name: lapisan
           path: app/src/main/assets
       - uses: actions/download-artifact@v4
         with:
@@ -93,9 +93,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.10.2
@@ -105,19 +102,61 @@ jobs:
         run: bash ci/fetch-termux-proot.sh
       - name: Build APK
         run: |
+          set -o pipefail
           ls -la app/src/main/assets
-          gradle --no-daemon :app:assembleRelease 2>&1 | tee apk-build.log
-      - name: Terbitkan
-        run: |
-          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
-          cp "$APK" MhyOs.apk
-          ls -la MhyOs.apk
-          gh release create "v1.0.${{ github.run_number }}" MhyOs.apk \
-            --title "MhyOs 1.0.${{ github.run_number }}" \
-            --notes "MhyOs, desktop bergaya Windows 11 untuk tablet ARM64, berisi Chromium, VSCodium, Arduino IDE, LibreOffice, dan lainnya. Pasang lalu buka Linux Tab." --latest
+          gradle --no-daemon :app:assembleRelease :app:assembleDebug 2>&1 | tee apk-build.log
+          cp app/build/outputs/apk/release/*.apk MhyOs.apk; cp app/build/outputs/apk/debug/*.apk MhyOs-uji.apk; ls -la *.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: "*.apk"
+          retention-days: 5
       - name: Simpan log bila gagal
         if: failure()
         run: |
           mkdir -p /tmp/bl && tail -n 400 apk-build.log > /tmp/bl/build.log
           echo "$GITHUB_SHA" > /tmp/bl/SUMBER.txt
           bash ci/push-branch.sh build-log /tmp/bl
+
+  emulator:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+          path: apk
+      - name: Siapkan server layar dan KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          sudo apt-get update; sudo apt-get install -y tigervnc-standalone-server xfwm4 xterm wmctrl xdotool x11-xserver-utils python3-xlib python3-pil dbus-x11 xfconf ffmpeg
+          npm i ws
+      - name: Uji di emulator
+        run: bash ci/run-emulator.sh
+      - name: Simpan hasil uji
+        if: always()
+        run: |
+          git fetch -q origin test-output && mkdir -p /tmp/uji && git archive FETCH_HEAD | tar -x -C /tmp/uji || mkdir -p /tmp/uji
+          rm -rf /tmp/uji/emulator; cp -r test-out /tmp/uji/emulator
+          bash ci/push-branch.sh test-output /tmp/uji
+      - name: Tahan rilis bila uji inti gagal
+        run: |
+          cat test-out/hasil.txt
+          grep -q "^RINGKASAN" test-out/hasil.txt && ! grep -q "^GAGAL" test-out/hasil.txt
+
+  terbit:
+    needs: [apk, emulator]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - name: Terbitkan
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" MhyOs.apk \
+            --title "MhyOs 1.0.${{ github.run_number }}" \
+            --notes "MhyOs, desktop bergaya Windows 11 untuk tablet ARM64, berisi Chromium, VSCodium, Arduino IDE, LibreOffice, dan lainnya. APK kecil. Isi Linux diunduh otomatis saat pertama dibuka, sesudah itu bisa dipakai tanpa internet." --latest

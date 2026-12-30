@@ -78,6 +78,7 @@ public class MainActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
 
     private WebView web;
+    private DesktopView desk;
     private ValueCallback<Uri[]> chooserCallback;
     private PermissionRequest pendingPerm;
 
@@ -95,8 +96,22 @@ public class MainActivity extends Activity {
             WebView.setWebContentsDebuggingEnabled(true);
         }
         web = new WebView(this);
-        web.setBackgroundColor(getResources().getColor(R.color.latar, getTheme()));
-        setContentView(web);
+        // Halaman tembus pandang di depan, layar Linux digambar GPU di belakangnya
+        web.setBackgroundColor(0);
+        desk = new DesktopView(this, new DesktopView.Events() {
+            @Override public void connected(int w, int h) { js("onLayar('sambung'," + w + "," + h + ")"); }
+            @Override public void closed(String why) { js("onLayar('putus'," + org.json.JSONObject.quote(why) + ")"); }
+            @Override public void cursor(int w, int h, int hx, int hy, int[] a) {
+                if (w == 0 || h == 0) { js("onLayar('kursor','')"); return; }
+                java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+                android.graphics.Bitmap.createBitmap(a, w, h, android.graphics.Bitmap.Config.ARGB_8888).compress(android.graphics.Bitmap.CompressFormat.PNG, 100, o);
+                js("onLayar('kursor','data:image/png;base64," + Base64.encodeToString(o.toByteArray(), Base64.NO_WRAP) + "'," + hx + "," + hy + ")");
+            }
+        });
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+        root.addView(desk, -1, -1);
+        root.addView(web, -1, -1);
+        setContentView(root);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -372,6 +387,9 @@ public class MainActivity extends Activity {
         if (web != null) web.evaluateJavascript(code, null);
     }
 
+    /** Dari utas mana pun. */
+    private void js(String code) { ui.post(() -> callJs("window.onLayar && " + code)); }
+
     private void toast(String msg) {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
     }
@@ -392,6 +410,10 @@ public class MainActivity extends Activity {
             if (!"true".equals(v)) finish();
         });
     }
+
+    // onStop dan onStart, bukan onPause, supaya layar tetap hidup saat jendela terbagi atau ada dialog izin
+    @Override protected void onStop() { desk.onPause(); super.onStop(); }
+    @Override protected void onStart() { super.onStart(); if (desk != null) desk.onResume(); }
 
     @Override
     protected void onPause() {
@@ -475,6 +497,7 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         try { unregisterReceiver(mediaReceiver); } catch (Exception ignored) { }
         io.shutdown();
+        if (desk != null) desk.disconnect();
         if (web != null) web.destroy();
         super.onDestroy();
     }
@@ -497,6 +520,14 @@ public class MainActivity extends Activity {
     /** Jembatan ke Linux di dalam proot, dipanggil halaman lewat window.Linux */
     private class LinuxBridge {
         @JavascriptInterface public String status() { return LinuxRuntime.get(MainActivity.this).statusJson(); }
+
+        @JavascriptInterface public void layarMulai() { ui.post(() -> desk.connect()); }
+        @JavascriptInterface public void layarTutup() { ui.post(() -> desk.disconnect()); }
+        @JavascriptInterface public void titik(int x, int y, int mask) { desk.pointer(x, y, mask); }
+        @JavascriptInterface public void tombol(int sym, boolean down) { desk.key(sym, down); }
+        @JavascriptInterface public String layarInfo() {
+            return "{\"gambar\":" + desk.frames + ",\"ms\":" + (desk.frames == 0 ? 0 : desk.drawNs / 1e6 / desk.frames) + "}";
+        }
 
         @JavascriptInterface public String log() { return LinuxRuntime.get(MainActivity.this).logTail(); }
 

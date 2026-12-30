@@ -1,2 +1,3 @@
-# Linux Tab berjalan di proot tanpa namespace kernel, jadi sandbox Chromium dimatikan
-export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --no-sandbox --test-type --disable-gpu --disable-dev-shm-usage --password-store=basic --no-first-run --no-default-browser-check"
+# MhyOs berjalan di proot tanpa namespace kernel, jadi sandbox Chromium dimatikan.
+# Sisanya membuang kerja latar dan membatasi proses supaya ringan di tablet.
+export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --no-sandbox --test-type --disable-gpu --disable-dev-shm-usage --password-store=basic --no-first-run --no-default-browser-check --process-per-site --renderer-process-limit=4 --disable-background-networking --disable-component-update --disable-breakpad --disable-features=MediaRouter,OptimizationHints,Translate,DialMediaRouteProvider"

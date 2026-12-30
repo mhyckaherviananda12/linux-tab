@@ -15,7 +15,6 @@ const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null
 function isDark() { return theme === 'gelap' || (theme === 'otomatis' && mq && mq.matches); }
 function applyTheme(sendLinux) {
   const dark = isDark();
-  if (sendLinux && document.body.classList.contains('dark') !== dark) { document.body.classList.add('theming'); clearTimeout(applyTheme.t); applyTheme.t = setTimeout(() => document.body.classList.remove('theming'), 450); }
   document.body.classList.toggle('dark', dark);
   document.body.classList.toggle('light', !dark);
   $('desk').style.backgroundImage = 'url("wallpapers/mhyos-' + wall + '-kecil.jpg")';
@@ -53,19 +52,23 @@ function setBoot(title, msg, pct, err) {
 async function poll() {
   let s = {};
   try { s = JSON.parse(L.status()); } catch (e) { }
-  if (s.state === 'extracting') setBoot('Menyiapkan MhyOs', 'Hanya sekali setelah pasang atau perbarui, beberapa menit. Progres ' + s.progress + '%', s.progress);
+  if (s.state === 'extracting') setBoot('Menyiapkan MhyOs', (s.message || 'Sebentar lagi') + '. Hanya sekali, aplikasi lain boleh dibuka sambil menunggu', s.progress);
   else if (s.state === 'starting') setBoot('Menyalakan MhyOs', s.message || 'Sebentar lagi', s.progress);
   else if (s.state === 'error') { setBoot('Ada masalah', s.message || 'Gagal', 100, true); wantRunning = false; }
   else if (s.state === 'running') { if (!rfb && !userStopped && retry <= 8) { wantRunning = true; started = true; await connect(); } }
   else if (s.state === 'idle' && !started) startLinux();
-  setTimeout(poll, 600);
+  setTimeout(poll, s.state === 'running' && rfb ? 2000 : 400);
 }
+// Mesin gambar. "cepat" digambar langsung oleh Android, "cadangan" memakai noVNC bila yang cepat tidak bisa jalan.
+let mesin = store.get('mesin', 'cepat'), cepatGagal = 0;
+const bisaCepat = () => mesin === 'cepat' && !!L.layarMulai && cepatGagal < 2;
 async function connect() {
+  if (bisaCepat()) return connectCepat();
   if (!RFB) RFB = (await import('../novnc/core/rfb.js')).default;
   setBoot('Menghubungkan', 'Membuka layar desktop', 100);
   const el = $('desk');
   el.textContent = '';
-  rfb = new RFB(el, 'ws://127.0.0.1:' + (window.__wsPort || (retry % 2 ? 6080 : 6081)), { shared: true });
+  rfb = new RFB(el, 'ws://127.0.0.1:' + (window.__wsPort || 6081), { shared: true });
   rfb.scaleViewport = true;
   rfb.resizeSession = false;
   rfb.clipViewport = false;
@@ -78,6 +81,23 @@ async function connect() {
   });
   rfb.addEventListener('disconnect', () => {
     rfb = null;
+    if (userStopped) return;
+    if (++retry > 8) setBoot('Terputus', 'Layar desktop terputus', 100, true);
+  });
+}
+async function connectCepat() {
+  setBoot('Menghubungkan', 'Membuka layar desktop', 100);
+  let Kb = null;
+  try { Kb = (await import('../novnc/core/input/keyboard.js')).default; } catch (e) { }
+  $('desk').textContent = '';
+  rfb = new Layar($('desk'), L, Kb);
+  rfb.addEventListener('connect', () => {
+    retry = 0; cepatGagal = 0; $('boot').classList.add('gone'); rfb.focus();
+    if (!themedOnce) { themedOnce = true; applyTheme(true); }
+  });
+  rfb.addEventListener('disconnect', (e) => {
+    rfb = null;
+    if (!e.detail.seen) cepatGagal++;
     if (userStopped) return;
     if (++retry > 8) setBoot('Terputus', 'Layar desktop terputus', 100, true);
   });
@@ -197,7 +217,7 @@ function toggle(p, btn) {
 }
 $('bStart').addEventListener('click', (e) => { e.stopPropagation(); toggle(start); });
 $('bSearch').addEventListener('click', (e) => { e.stopPropagation(); if (toggle(start)) setTimeout(() => sq.focus(), 60); });
-$('bQs').addEventListener('click', (e) => { e.stopPropagation(); if (toggle(qs, $('bQs'))) refreshQs(); });
+$('bQs').addEventListener('click', (e) => { e.stopPropagation(); if (toggle(qs, $('bQs'))) { refreshQs(); setTimeout(pollStatus, 220); } });
 $('bClock').addEventListener('click', (e) => { e.stopPropagation(); if (toggle(cal, $('bClock'))) { calOff = 0; renderCal(); } });
 $('power').addEventListener('click', (e) => { e.stopPropagation(); pmenu.classList.toggle('hidden'); });
 $('bAll').addEventListener('click', (e) => { e.stopPropagation(); view('vAll'); });
@@ -258,7 +278,7 @@ function renderTaskbar() {
   const box = $('tbApps'), gs = groups(), first = !box.children.length;
   const keys = new Set(gs.map((x) => x.key));
   Array.prototype.slice.call(box.children).forEach((b) => {
-    if (!keys.has(b.dataset.key) && !b.classList.contains('leaving')) { b.classList.add('leaving'); setTimeout(() => { if (b.parentNode) b.parentNode.removeChild(b); }, 300); }
+    if (!keys.has(b.dataset.key) && !b.classList.contains('leaving')) { b.classList.add('leaving'); setTimeout(() => { if (b.parentNode) b.parentNode.removeChild(b); }, 130); }
   });
   const live = () => { let c = box.firstChild; while (c && c.classList.contains('leaving')) c = c.nextSibling; return c; };
   let cur = live();
@@ -269,7 +289,7 @@ function renderTaskbar() {
     if (!el) {
       el = document.createElement('button');
       el.className = 'tb app'; el.dataset.key = x.key; el.innerHTML = icon(x.app, x.cls); baru = true;
-      if (!first) { el.classList.add('enter'); setTimeout(() => el.classList.remove('enter'), 420); }
+      if (!first) { el.classList.add('enter'); setTimeout(() => el.classList.remove('enter'), 220); }
     }
     const wasRun = el.classList.contains('run');
     if (LAUNCH[x.key] && x.wins.length > LAUNCH[x.key].n) delete LAUNCH[x.key];
@@ -335,44 +355,26 @@ function fbMap() {
   const r = c.getBoundingClientRect();
   return { l: r.left, t: r.top, sx: r.width / c.width, sy: r.height / c.height };
 }
-function ghost(rect, app, key, mode) {
-  const m = fbMap(), layer = $('ghosts');
-  if (!m || !layer || !layer.animate || !rect || rect.w < 40 || rect.h < 30) return;
-  const btn = tbEl(key);
-  const g = document.createElement('div');
+function ghost(rect, app, key) {
+  const m = fbMap(), layer = $('ghosts'), btn = tbEl(key);
+  if (!m || !btn || !layer.animate || rect.w < 40 || rect.h < 30) return;
+  const g = document.createElement('div'), b = btn.getBoundingClientRect();
+  const x = m.l + rect.x * m.sx, y = m.t + rect.y * m.sy, w = rect.w * m.sx, h = rect.h * m.sy;
   g.className = 'ghost';
-  const L0 = m.l + rect.x * m.sx, T0 = m.t + rect.y * m.sy, W0 = rect.w * m.sx, H0 = rect.h * m.sy;
-  g.style.cssText = 'left:' + L0 + 'px;top:' + T0 + 'px;width:' + W0 + 'px;height:' + H0 + 'px';
+  g.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px';
   if (app) g.innerHTML = icon(app);
   layer.appendChild(g);
-  let from = 'none';
-  if (btn) {
-    const b = btn.getBoundingClientRect();
-    const dx = b.left + b.width / 2 - (L0 + W0 / 2), dy = b.top + b.height / 2 - (T0 + H0 / 2);
-    from = 'translate(' + dx + 'px,' + dy + 'px) scale(' + Math.max(.04, b.width / W0) + ',' + Math.max(.04, b.height / H0) + ')';
-  } else from = 'translateY(24px) scale(.9)';
-  const ease = 'cubic-bezier(.2,.8,.2,1)';
-  let kf, ms;
-  if (mode === 'open') { kf = [{ transform: from, opacity: .9 }, { transform: 'none', opacity: .55, offset: .6 }, { transform: 'none', opacity: 0 }]; ms = 380; }
-  else if (mode === 'min') { kf = [{ transform: 'none', opacity: .7 }, { transform: from, opacity: 0 }]; ms = 300; }
-  else { kf = [{ transform: 'none', opacity: .55 }, { transform: 'scale(.94)', opacity: 0 }]; ms = 220; }
-  const a = g.animate(kf, { duration: ms, easing: ease, fill: 'both' });
-  const done = () => { if (g.parentNode) g.parentNode.removeChild(g); };
-  a.onfinish = done; setTimeout(done, ms + 400);
+  const ke = 'translate(' + (b.left + b.width / 2 - x - w / 2) + 'px,' + (b.top + b.height / 2 - y - h / 2) + 'px) scale(' + b.width / w + ',' + b.height / h + ')';
+  const a = g.animate([{ transform: 'none', opacity: .8 }, { transform: ke, opacity: 0 }], { duration: 200, easing: 'cubic-bezier(.3,0,.4,1)' });
+  a.onfinish = () => g.remove();
 }
 function keyOf(w) { const a = appOf(w.cls); return { key: a ? a.id : 'cls:' + w.cls, app: a }; }
 function ghostDiff(lama, baru) {
   if (!winSeen) { winSeen = true; return; }
-  const om = {}, nm = {};
+  const om = {};
   (lama.w || []).forEach((w) => { om[w.id] = w; });
-  (baru.w || []).forEach((w) => { nm[w.id] = w; });
-  (baru.w || []).forEach((w) => {
-    const o = om[w.id], k = keyOf(w);
-    if (!o) { if (!w.min) ghost(w, k.app, k.key, 'open'); }
-    else if (!o.min && w.min) ghost(o, k.app, k.key, 'min');
-    else if (o.min && !w.min) ghost(w, k.app, k.key, 'open');
-  });
-  (lama.w || []).forEach((w) => { if (!nm[w.id] && !w.min) { const k = keyOf(w); ghost(w, k.app, k.key, 'close'); } });
+  // Jendela yang dibuka langsung tampil apa adanya. Hanya yang diminimalkan yang diberi gerak, supaya terlihat ke mana perginya.
+  (baru.w || []).forEach((w) => { const o = om[w.id]; if (o && !o.min && w.min) { const k = keyOf(w); ghost(o, k.app, k.key); } });
 }
 function pollWindows() {
   let j = '';
@@ -414,17 +416,20 @@ $('tShot').addEventListener('click', () => {
 let storInfo = [], printInfo = {};
 window.onStorageChange = () => { if (!$('settings').classList.contains('hidden') && curPage === 'perangkat') setTimeout(() => renderPage('perangkat'), 600); };
 function pollStatus() {
+  const lihat = !settings.classList.contains('hidden') && curPage === 'perangkat', dekat = lihat || !qs.classList.contains('hidden');
   try { usbInfo = JSON.parse(L.usb ? L.usb() : '{}'); } catch (e) { usbInfo = {}; }
   try { camInfo = JSON.parse(L.camera ? L.camera() : '{}'); } catch (e) { camInfo = {}; }
-  try { storInfo = JSON.parse(L.storage ? L.storage() : '[]'); } catch (e) { storInfo = []; }
-  try { printInfo = JSON.parse(L.printer ? L.printer() : '{}'); } catch (e) { printInfo = {}; }
+  if (lihat) {
+    try { storInfo = JSON.parse(L.storage ? L.storage() : '[]'); } catch (e) { storInfo = []; }
+    try { printInfo = JSON.parse(L.printer ? L.printer() : '{}'); } catch (e) { printInfo = {}; }
+  }
   $('mUsb').classList.toggle('hidden', !usbInfo.attached);
   $('mCam').classList.toggle('hidden', !camInfo.open);
   $('icNet').style.opacity = navigator.onLine ? 1 : .35;
   if (battery) $('batFill').style.width = Math.max(1.5, battery.level * 11.4) + 'px';
-  if (!qs.classList.contains('hidden')) refreshQs();
-  if (!$('settings').classList.contains('hidden') && curPage === 'perangkat') renderPage('perangkat');
-  setTimeout(pollStatus, 1500);
+  if (dekat && !lihat) refreshQs();
+  if (lihat) renderPage('perangkat');
+  clearTimeout(pollStatus.t); pollStatus.t = setTimeout(pollStatus, dekat ? 1500 : 5000);
 }
 $('mUsb').addEventListener('click', (e) => { e.stopPropagation(); closeAll(); openSettings('perangkat'); });
 $('mCam').addEventListener('click', (e) => { e.stopPropagation(); closeAll(); openSettings('perangkat'); });
@@ -456,9 +461,9 @@ $('calNext').addEventListener('click', () => { calOff++; renderCal(); });
 /* ---------------- Aplikasi Pengaturan ---------------- */
 let curPage = 'sistem';
 const settings = $('settings');
-function openSettings(p) { settings.classList.remove('hidden'); renderPage(p || curPage, true); }
+function openSettings(p) { settings.classList.remove('hidden'); renderPage(p || curPage, true); if (curPage === 'perangkat') setTimeout(pollStatus, 220); }
 $('setClose').addEventListener('click', () => { settings.classList.add('hidden'); if (rfb) rfb.focus(); });
-$('setNav').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) renderPage(b.dataset.p, b.dataset.p !== curPage); });
+$('setNav').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { renderPage(b.dataset.p, b.dataset.p !== curPage); if (curPage === 'perangkat') setTimeout(pollStatus, 220); } });
 function row(iconSvg, title, sub, right) {
   return '<div class="row2">' + (iconSvg || '') + '<div class="rt"><b>' + title + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</div>' + (right || '') + '</div>';
 }
@@ -477,6 +482,7 @@ function renderPage(p, anim) {
       row(SI('<path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/>'), 'Layar penuh', 'Sembunyikan bilah status dan navigasi Android', '<button class="btn" id="sFull">' + (full ? 'Matikan' : 'Nyalakan') + '</button>') +
       '</div><h3>Layar sentuh</h3><div class="card">' +
       row(SI('<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l5 1.2a2 2 0 0 1 1.5 2.3L17.8 18a3 3 0 0 1-3 2.5h-2.4a3 3 0 0 1-2.4-1.2L6 14.5a1.5 1.5 0 0 1 2.2-2z"/>'), 'Geser satu jari', 'Gulir seperti di tablet, atau tarik seperti menahan tombol mouse. Tahan untuk klik kanan', '<div class="seg">' + [['gulir', 'Gulir'], ['tarik', 'Tarik']].map(([k, n]) => '<button data-sentuh="' + k + '" class="' + (k === sentuh ? 'on' : '') + '">' + n + '</button>').join('') + '</div>') +
+      row(SI('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M10 7.5l4 2.5-4 2.5z"/>'), 'Mesin gambar', 'Cepat digambar langsung oleh tablet. Pilih Cadangan hanya bila layar bermasalah', '<div class="seg">' + [['cepat', 'Cepat'], ['cadangan', 'Cadangan']].map(([k, n]) => '<button data-mesin="' + k + '" class="' + (k === mesin ? 'on' : '') + '">' + n + '</button>').join('') + '</div>') +
       '</div><h3>Daya dan pemulihan</h3><div class="card">' +
       row(SI('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'), 'Mulai ulang desktop', 'Semua jendela Linux ditutup', '<button class="btn" id="sRestart">Mulai ulang</button>') +
       row(SI('<path d="M7 4h7l4 4v12H7zM10 12h5M10 16h5"/>'), 'Catatan sistem', 'Untuk mencari tahu bila ada masalah', '<button class="btn" id="sLog">Lihat</button>') +
@@ -526,6 +532,7 @@ function renderPage(p, anim) {
 $('setMain').addEventListener('click', (e) => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.skala) { skala = t.dataset.skala; S = SCALES[skala]; store.set('skala', skala); renderPage('sistem'); toast('Ukuran tampilan diganti, desktop dinyalakan ulang'); restartDesktop(); }
+  else if (t.dataset.mesin) { mesin = t.dataset.mesin; store.set('mesin', mesin); cepatGagal = 0; renderPage('sistem'); if (rfb) rfb.disconnect(); }
   else if (t.dataset.sentuh) { sentuh = t.dataset.sentuh; store.set('sentuh', sentuh); renderPage('sistem'); }
   else if (t.dataset.tema) { theme = t.dataset.tema; store.set('tema', theme); applyTheme(true); renderPage('personal'); }
   else if (t.dataset.wall) { wall = t.dataset.wall; store.set('wallpaper', wall); applyTheme(true); renderPage('personal'); }

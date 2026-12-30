@@ -4,30 +4,22 @@ import android.content.Context;
 import android.content.res.AssetFileDescriptor;
 import android.system.Os;
 
-import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
-import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
-import org.apache.commons.compress.compressors.xz.XZCompressorInputStream;
 import org.json.JSONObject;
 
-import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.nio.file.Files;
-import java.nio.file.LinkOption;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Menyiapkan dan menjalankan Debian ARM64 di dalam proot. Desktop XFCE berjalan di Xtigervnc
- * dan dijembatani ke WebSocket di 127.0.0.1:6080 untuk ditampilkan noVNC di WebView.
+ * di 127.0.0.1:5901 dan digambar DesktopView, atau noVNC lewat WsBridge sebagai cadangan.
  */
 public final class LinuxRuntime {
     private static LinuxRuntime inst;
@@ -37,7 +29,7 @@ public final class LinuxRuntime {
         return inst;
     }
 
-    private static final int WS_PORT = 6080;
+    private static final int VNC_PORT = 5901;
 
     private final Context ctx;
     private final File base, rootfs, proot, loader, libDir, runDir, shmDir, ptmp, logFile;
@@ -62,22 +54,47 @@ public final class LinuxRuntime {
         logFile = new File(base, "desktop.log");
     }
 
-    /** Rootfs dianggap terpasang bila penandanya cocok dengan ukuran rootfs di APK, jadi APK baru memasang Linux versi barunya. */
-    public boolean installed() {
-        try {
-            String have = new String(Files.readAllBytes(new File(rootfs, ".installed").toPath()), "UTF-8").trim();
-            return have.equals(rootfsStamp());
-        } catch (Exception e) {
-            return false;
+    /* Linux dasar (besar, jarang berubah) dan bagian MhyOs (kecil, ikut setiap versi) dipasang terpisah. base.json menyebut
+       Linux dasar yang dipakai versi ini, letak unduhannya, dan pemasangan lama yang masih cocok. */
+    private JSONObject dasar() throws Exception {
+        File uji = new File(base, "uji-base.json"); // hanya untuk uji emulator pada build debug
+        if (debug() && uji.isFile()) return new JSONObject(new String(Files.readAllBytes(uji.toPath()), "UTF-8"));
+        try (InputStream in = ctx.getAssets().open("base.json")) {
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+            byte[] b = new byte[4096];
+            int n;
+            while ((n = in.read(b)) > 0) o.write(b, 0, n);
+            return new JSONObject(o.toString("UTF-8"));
         }
     }
 
-    private String rootfsStamp() {
-        try (AssetFileDescriptor a = ctx.getAssets().openFd("rootfs.tar.xz")) {
-            return String.valueOf(a.getLength());
-        } catch (Exception e) {
-            return "?";
-        }
+    private boolean debug() { return (ctx.getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0; }
+
+    private static String isi(File f) {
+        try { return new String(Files.readAllBytes(f.toPath()), "UTF-8").trim(); } catch (IOException e) { return ""; }
+    }
+
+    private static void tulis(File f, String s) throws IOException {
+        try (FileOutputStream o = new FileOutputStream(f)) { o.write(s.getBytes("UTF-8")); }
+    }
+
+    public boolean installed() {
+        String have = isi(new File(rootfs, ".installed"));
+        if (have.isEmpty()) return false;
+        try {
+            JSONObject d = dasar();
+            if (have.equals(d.getString("id"))) return true;
+            org.json.JSONArray k = d.optJSONArray("cocok");
+            for (int i = 0; k != null && i < k.length(); i++) if (have.equals(k.getString(i))) return true;
+        } catch (Exception ignored) { }
+        return false;
+    }
+
+    private String versi() {
+        try {
+            android.content.pm.PackageInfo i = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0);
+            return i.versionName + " " + i.lastUpdateTime;
+        } catch (Exception e) { return "?"; }
     }
 
     public String statusJson() {
@@ -117,8 +134,10 @@ public final class LinuxRuntime {
         if ("running".equals(state) && proc != null && proc.isAlive()) return;
         worker = new Thread(() -> {
             try {
+                if (debug() && new File(base, "uji-layar").exists()) { runDir.mkdirs(); state = "running"; return; } // uji emulator, server layar di luar
                 installRuntime();
                 if (!installed()) install();
+                lapisan();
                 boot(w, h, dpi);
             } catch (Throwable t) {
                 logLine("== gagal: " + t);
@@ -157,19 +176,11 @@ public final class LinuxRuntime {
 
     public synchronized void reset() {
         stop();
-        deleteRecursive(rootfs);
-        deleteRecursive(new File(base, "rootfs.tmp"));
+        for (String n : new String[]{"rootfs", "rootfs.tmp", "rumah-lama"}) Pemasang.hapus(new File(base, n));
         state = "idle"; progress = 0; message = "";
     }
 
     /* ---------------- Pemasangan ---------------- */
-
-    private static final class Counting extends FilterInputStream {
-        long count;
-        Counting(InputStream in) { super(in); }
-        @Override public int read() throws IOException { int r = super.read(); if (r >= 0) count++; return r; }
-        @Override public int read(byte[] b, int o, int l) throws IOException { int r = super.read(b, o, l); if (r > 0) count += r; return r; }
-    }
 
     /** Menyalin proot (versi Termux untuk Android) beserta loader dan pustakanya. Dilakukan setiap mulai supaya ikut diperbarui. */
     private void installRuntime() throws IOException {
@@ -206,87 +217,69 @@ public final class LinuxRuntime {
         state = "extracting";
         progress = 0;
         message = "Menyiapkan MhyOs";
+        JSONObject d = dasar();
+        File tmp = new File(base, "rootfs.tmp"), rumah = new File(base, "rumah-lama"), unduhan = new File(base, "rootfs.tar.xz");
+        Pemasang.hapus(tmp);
 
-        File tmpRoot = new File(base, "rootfs.tmp");
-        deleteRecursive(tmpRoot);
-        deleteRecursive(rootfs);
-        tmpRoot.mkdirs();
+        // Berkas pengguna di Folder pribadi disisihkan dulu, lalu dikembalikan setelah Linux dasar yang baru terpasang
+        File lama = new File(rootfs, "root");
+        if (lama.isDirectory() && rumah.isDirectory()) Pemasang.gabung(rumah, lama); // pemasangan sebelumnya terhenti saat mengembalikan berkas
+        if (lama.isDirectory() && !lama.renameTo(rumah)) throw new IOException("Gagal mengamankan Folder pribadi, pemasangan dibatalkan");
+        Pemasang.hapus(rootfs);
 
-        AssetFileDescriptor afd = ctx.getAssets().openFd("rootfs.tar.xz");
-        final long total = Math.max(1, afd.getLength());
-        Counting cs = new Counting(afd.createInputStream());
-        long lastTick = 0;
-        int files = 0;
-        try (TarArchiveInputStream tin = new TarArchiveInputStream(
-                new XZCompressorInputStream(new BufferedInputStream(cs, 1 << 16)))) {
-            TarArchiveEntry e;
-            while ((e = tin.getNextTarEntry()) != null) {
-                String name = e.getName();
-                while (name.startsWith("./")) name = name.substring(2);
-                if (name.isEmpty() || name.equals(".")) continue;
-                if (name.contains("../")) continue;
-                File out = new File(tmpRoot, name);
-                Path p = out.toPath();
-                int mode = e.getMode() & (e.isDirectory() ? 01777 : 0777);
-
-                if (e.isDirectory()) {
-                    if (!Files.isDirectory(p, LinkOption.NOFOLLOW_LINKS)) Files.createDirectories(p);
-                    Os.chmod(out.getPath(), mode | 0700);
-                } else if (e.isSymbolicLink()) {
-                    makeParent(out);
-                    Files.deleteIfExists(p);
-                    Files.createSymbolicLink(p, Paths.get(e.getLinkName()));
-                } else if (e.isLink()) {
-                    makeParent(out);
-                    File target = new File(tmpRoot, e.getLinkName().replaceFirst("^\\./", ""));
-                    Files.deleteIfExists(p);
-                    Files.copy(target.toPath(), p);
-                    Os.chmod(out.getPath(), mode | 0600);
-                } else if (e.isFile()) {
-                    makeParent(out);
-                    Files.deleteIfExists(p);
-                    try (FileOutputStream fo = new FileOutputStream(out)) {
-                        byte[] buf = new byte[1 << 16];
-                        int n;
-                        while ((n = tin.read(buf)) > 0) fo.write(buf, 0, n);
-                    }
-                    Os.chmod(out.getPath(), mode | 0600);
-                }
-                files++;
-                long now = System.currentTimeMillis();
-                if (now - lastTick > 300) {
-                    lastTick = now;
-                    progress = (int) Math.min(99, cs.count * 100 / total);
-                }
-            }
+        boolean bawaan = hasAsset("rootfs.tar.xz");
+        long size = d.optLong("size"), perlu = (d.optLong("terpasang", 3300L << 20) + (bawaan ? 0 : size - unduhan.length() - new File(unduhan.getPath() + ".part").length()));
+        long ada = base.getUsableSpace();
+        if (ada < perlu + (200L << 20))
+            throw new IOException("Ruang tablet kurang. Butuh " + gb(perlu + (200L << 20)) + " GB, tersedia " + gb(ada) + " GB");
+        InputStream in = null;
+        if (bawaan) {
+            AssetFileDescriptor afd = ctx.getAssets().openFd("rootfs.tar.xz");
+            size = afd.getLength();
+            in = afd.createInputStream();
+        } else {
+            final long t0 = System.currentTimeMillis(), awal = new File(unduhan.getPath() + ".part").length();
+            message = "Mengunduh isi Linux";
+            Pemasang.unduh(d.getString("url"), unduhan, size, d.getString("sha256"), (n, t) -> {
+                progress = (int) (n * 60 / t);
+                long ms = Math.max(1, System.currentTimeMillis() - t0), laju = (n - awal) / ms; // KB per detik
+                message = "Mengunduh isi Linux, " + (n >> 20) + " dari " + (t >> 20) + " MB" + (laju > 0 && ms > 4000 ? ", sisa sekitar " + Math.max(1, (t - n) / laju / 60000) + " menit" : "");
+            });
         }
-        for (String d : new String[]{"tmp", "run", "dev/shm", "proc", "sys", "sdcard", "root"}) new File(tmpRoot, d).mkdirs();
-        Os.chmod(new File(tmpRoot, "tmp").getPath(), 01777);
-        if (!tmpRoot.renameTo(rootfs)) throw new IOException("Gagal memindahkan rootfs");
-        try (FileOutputStream o = new FileOutputStream(new File(rootfs, ".installed"))) {
-            o.write(rootfsStamp().getBytes("UTF-8"));
-        }
+        final int mulai = bawaan ? 0 : 60;
+        message = "Memasang Linux";
+        tmp.mkdirs();
+        Pemasang.Kemajuan maju = (n, t) -> {
+            progress = (int) Math.min(99, mulai + n * (100 - mulai) / t);
+            message = "Memasang Linux, " + Math.min(99, n * 100 / t) + " persen";
+        };
+        if (bawaan) Pemasang.bongkar(in, Math.max(1, size), tmp, false, maju);
+        else Pemasang.bongkarCepat(unduhan, tmp, maju);
+        for (String x : new String[]{"tmp", "run", "dev/shm", "proc", "sys", "sdcard", "root"}) new File(tmp, x).mkdirs();
+        Os.chmod(new File(tmp, "tmp").getPath(), 01777);
+        if (!tmp.renameTo(rootfs)) throw new IOException("Gagal memindahkan rootfs");
+        if (rumah.isDirectory()) Pemasang.gabung(rumah, new File(rootfs, "root"));
+        tulis(new File(rootfs, ".installed"), d.getString("id"));
+        unduhan.delete();
         progress = 100;
     }
 
-    private static void makeParent(File f) {
-        File par = f.getParentFile();
-        if (par != null && !par.exists()) par.mkdirs();
+    /** Skrip dan pustaka MhyOs versi ini dipasang di atas Linux dasar. Hanya beberapa detik, dan tidak menyentuh berkas pengguna. */
+    private void lapisan() throws Exception {
+        File tanda = new File(rootfs, ".lapisan");
+        if (!hasAsset("overlay.tar.xz") || isi(tanda).equals(versi())) return;
+        state = "extracting";
+        progress = 95;
+        message = "Memperbarui MhyOs";
+        try (InputStream in = ctx.getAssets().open("overlay.tar.xz")) {
+            Pemasang.bongkar(in, 1, rootfs, true, (n, t) -> { });
+        }
+        long hemat = Pemasang.hematDriver(rootfs);
+        if (hemat > 0) logLine("== ruang dihemat " + (hemat >> 20) + " MB");
+        tulis(tanda, versi());
     }
 
-    private static void deleteRecursive(File f) {
-        if (f == null) return;
-        try {
-            Path p = f.toPath();
-            if (!Files.exists(p, LinkOption.NOFOLLOW_LINKS)) return;
-            if (Files.isDirectory(p, LinkOption.NOFOLLOW_LINKS)) {
-                try { Os.chmod(f.getPath(), 0700); } catch (Exception ignored) { }
-                File[] kids = f.listFiles();
-                if (kids != null) for (File k : kids) deleteRecursive(k);
-            }
-            Files.deleteIfExists(p);
-        } catch (Exception ignored) { }
-    }
+    private static String gb(long n) { return String.format(java.util.Locale.ROOT, "%.1f", n / 1e9); }
 
     /* ---------------- Menyalakan desktop ---------------- */
 
@@ -297,7 +290,7 @@ public final class LinuxRuntime {
         runDir.mkdirs();
         shmDir.mkdirs();
         ptmp.mkdirs();
-        new File(runDir, "cmd.fifo").delete();
+        for (String n : new String[]{"cmd.fifo", "siap"}) new File(runDir, n).delete();
         new File(runDir, "windows.json").delete();
         logFile.delete();
         logLine("MhyOs, Android " + android.os.Build.VERSION.RELEASE + " (SDK " + android.os.Build.VERSION.SDK_INT + "), " + android.os.Build.MODEL + ", ABI " + android.os.Build.SUPPORTED_ABIS[0]);
@@ -330,7 +323,7 @@ public final class LinuxRuntime {
                 if (!p.isAlive()) break;
                 if (portOpen()) { up = true; break; }
                 progress = (int) Math.min(95, (System.currentTimeMillis() - t0) / 1500);
-                Thread.sleep(500);
+                Thread.sleep(150);
             }
             if (up) {
                 progress = 100;
@@ -343,7 +336,7 @@ public final class LinuxRuntime {
                 }, "linux-watch").start();
                 return;
             }
-            logLine("== desktop " + (p.isAlive() ? "masih jalan tapi port 6080 tidak terbuka" : "berhenti, kode " + p.exitValue())
+            logLine("== desktop " + (p.isAlive() ? "masih jalan tapi layar belum siap" : "berhenti, kode " + p.exitValue())
                     + "; server X " + (xp.isAlive() ? "jalan" : "berhenti, kode " + xp.exitValue()));
             p.destroy();
             xp.destroy();
@@ -400,9 +393,11 @@ public final class LinuxRuntime {
         if (noSeccomp) e.put("PROOT_NO_SECCOMP", "1");
     }
 
+    /** start-desktop menulis berkas siap setelah pengelola jendela jalan. */
     private boolean portOpen() {
+        if (!new File(runDir, "siap").exists()) return false;
         try (Socket s = new Socket()) {
-            s.connect(new InetSocketAddress("127.0.0.1", WS_PORT), 300);
+            s.connect(new InetSocketAddress("127.0.0.1", VNC_PORT), 300);
             return true;
         } catch (IOException e) {
             return false;

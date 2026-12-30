@@ -19,7 +19,7 @@ mkdir -p "$ANDROID_AVD_HOME"
   echo "device=$DEV"
   echo no | avdmanager create avd -n tab -k "$IMG" -d "$DEV" --force 2>&1 | tr '\r' '\n' | tail -5
   ls -la "$ANDROID_AVD_HOME" "$ANDROID_AVD_HOME/tab.avd" 2>&1 | head
-  printf 'hw.keyboard=yes\nhw.lcd.density=240\ndisk.dataPartition.size=2048M\nhw.ramSize=3072\n' >> "$ANDROID_AVD_HOME/tab.avd/config.ini"
+  printf 'hw.keyboard=yes\nhw.lcd.density=240\ndisk.dataPartition.size=6G\nhw.ramSize=3072\n' >> "$ANDROID_AVD_HOME/tab.avd/config.ini"
   df -h "$HOME" | tail -1
   emulator -list-avds
   emulator -version | head -2

@@ -14,7 +14,7 @@ import java.util.Base64;
 
 /**
  * Jembatan WebSocket ke VNC yang berjalan langsung di Android, menggantikan websockify (Python di dalam proot)
- * supaya gambar layar dan sentuhan lewat jalur yang lebih pendek. websockify di port 6080 tetap ada sebagai cadangan.
+ * supaya gambar layar dan sentuhan lewat jalur yang lebih pendek. Dipakai noVNC, yaitu mesin gambar cadangan bila DesktopView tidak bisa dipakai.
  */
 public final class WsBridge {
     public static final int PORT = 6081;

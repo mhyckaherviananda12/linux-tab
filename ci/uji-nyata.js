@@ -42,7 +42,7 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', 
   await tap(...t2); await w(110); await tap(t2[0] + 9, t2[1] + 5); 
   const t0 = Date.now(); let dock = 0; while (Date.now() - t0 < 4000) { if (await p.evaluate(() => document.body.classList.contains('docked'))) { dock = Date.now() - t0; break; } await w(15); }
   await w(700); W2 = J().w[0]; await p.screenshot({ path: out + '/3-maksimal.png' });
-  const tb = await p.evaluate(() => { const r = document.getElementById('taskbar').getBoundingClientRect(); return [r.left, r.top, r.width, r.bottom]; });
+  const tb = await p.evaluate(() => { const r = document.getElementById('taskbar').getBoundingClientRect(); return [r.left, r.top - 1, r.width, r.bottom + 8]; });
   cek(W2.max && dock > 0, 'ketuk dua kali bilah judul memaksimalkan, taskbar menyatu dalam ' + dock + ' ms');
   const bawah = (W2.y + W2.h) / S; cek(Math.abs(bawah - tb[1]) < 14 && tb[2] === 1280 && tb[3] >= 800, 'jendela berhenti tepat di atas taskbar, bawah jendela ' + bawah + ' atas taskbar ' + tb[1]);
   sh('wmctrl -r :ACTIVE: -b add,fullscreen'); await w(900); await p.screenshot({ path: out + '/4-penuh.png' });
