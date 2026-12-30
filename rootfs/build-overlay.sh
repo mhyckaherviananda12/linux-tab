@@ -37,6 +37,7 @@ mkdir -p "$L/usr/share/backgrounds" "$L/usr/local/lib"; cp /tmp/wallpapers/mhyos
 sudo cp -a "$L/usr" "$L/etc" "$R/"
 sudo chroot "$R" ldd /usr/local/bin/Xturbo /usr/bin/xournalpp /usr/bin/pulseaudio | tee ldd.txt; ! grep 'not found' ldd.txt
 sudo chroot "$R" python3 -c 'import gi; gi.require_foreign("cairo")'
+sudo chroot "$R" env PYTHONPATH=/usr/lib/python3/dist-packages:/usr/lib/mypaint python3 -c 'import numpy; print("numpy", numpy.__version__); from lib import mypaintlib; print("mypaintlib siap")'
 sudo chroot "$R" gcc -O2 -shared -fPIC -o /usr/local/lib/libserialshim.so /usr/local/src/serialshim.c -ldl
 sudo chroot "$R" gcc -O2 -shared -fPIC -o /usr/local/lib/mhyos-v4l2.so /usr/local/src/mhyos-v4l2.c -ldl -ljpeg -lpthread
 sudo chroot "$R" glib-compile-schemas /usr/share/glib-2.0/schemas

@@ -1,0 +1,3 @@
+#!/bin/sh
+# MyPaint bawaan Debian butuh NumPy 1 milik Debian, sedangkan Python MhyOs memakai NumPy 2 dari pip
+PYTHONPATH=/usr/lib/python3/dist-packages exec /usr/bin/mypaint "$@"

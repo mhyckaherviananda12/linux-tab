@@ -61,7 +61,7 @@ done
 [ $UP = 1 ] && lulus "desktop menyala dalam $(( $(date +%s) - T0 )) detik" || gagal "desktop tidak menyala"
 sleep 8
 # Pipa suara dibuat sisi Android sebelum desktop, di sini oleh uji
-grep -q "memakai Xtigervnc" "$SH/x.log" && gagal "X server pena tidak jalan, kembali ke Xtigervnc" || lulus "X server dengan dukungan pena jalan"
+grep -q "TurboVNC" "$SH/x.log" && ! grep -q "TigerVNC" "$SH/x.log" && lulus "X server dengan dukungan pena jalan" || gagal "X server pena tidak jalan, memakai Xtigervnc"
 snap() { P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o "/run/linuxtab/$1.png"; cp "$W/run/$1.png" "$SH/" 2>/dev/null && lulus "tangkapan $1" || gagal "tangkapan $1"; }
 snap 1-desktop
 PE() { P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin "$@"; }
@@ -177,13 +177,17 @@ for i, nama in ((0, 'depan'), (2, 'webcam USB')):
     c.release()
 " > "$SH/opencv-v4l2.log" 2>&1 </dev/null && lulus "OpenCV lewat /dev/video (V4L2) membaca kamera depan dan webcam USB" || gagal "OpenCV V4L2 gagal (lihat opencv-v4l2.log)"
 # Chromium dibuka sebagai jendela biasa di desktop, persis seperti saat dipakai di tablet
-PV env MHYOS_V4L2_LOG=/tmp/v4l2-chromium.log timeout 120 chromium --use-fake-ui-for-media-stream --autoplay-policy=no-user-gesture-required \
-  --enable-logging=stderr --v=0 --user-data-dir=/tmp/chr-webcam --window-size=900,700 http://127.0.0.1:8097/ > "$SH/chromium-webcam.err" 2>&1 </dev/null &
-CHW=$!
-for i in $(seq 1 100); do grep -qE "^(OK|ERR)" "$SH/hasil-webcam.log" 2>/dev/null && break; sleep 1; done
-sleep 2; snap webcam-chromium
+# Diulang bila Chromium gagal menyala karena proot uji tidak bisa memuat pustaka
+for coba in 1 2 3; do
+  PV env MHYOS_V4L2_LOG=/tmp/v4l2-chromium.log timeout 120 chromium --use-fake-ui-for-media-stream --autoplay-policy=no-user-gesture-required \
+    --enable-logging=stderr --v=0 --user-data-dir=/tmp/chr-webcam$coba --window-size=900,700 http://127.0.0.1:8097/ > "$SH/chromium-webcam.err" 2>&1 </dev/null &
+  CHW=$!
+  for i in $(seq 1 100); do grep -qE "^(OK|ERR)" "$SH/hasil-webcam.log" 2>/dev/null && break; kill -0 $CHW 2>/dev/null || break; sleep 1; done
+  sleep 2; grep -qE "^(OK|ERR)" "$SH/hasil-webcam.log" 2>/dev/null && snap webcam-chromium
+  kill $CHW 2>/dev/null; PE pkill -f '[c]hr-webcam' </dev/null
+  grep -qE "^(OK|ERR)" "$SH/hasil-webcam.log" 2>/dev/null && break; sleep 2
+done
 cp "$W/rootfs/tmp/v4l2-chromium.log" "$SH/" 2>/dev/null
-kill $CHW 2>/dev/null; PE pkill -f '[c]hr-webcam' </dev/null
 grep -q "^OK 640x480" "$SH/hasil-webcam.log" && lulus "Chromium getUserMedia memakai kamera tablet ($(grep ^OK "$SH/hasil-webcam.log"))" || gagal "Chromium tidak mendapat webcam ($(tr '\n' ' ' < "$SH/hasil-webcam.log" 2>/dev/null))"
 # Printer MhyOs: CUPS tanpa root meneruskan PDF ke sisi Android
 for i in $(seq 1 30); do PE env CUPS_SERVER=/tmp/mhyos-cups/cups.sock lpstat -p MhyOs > "$SH/lpstat.txt" 2>&1 </dev/null && break; sleep 2; done
