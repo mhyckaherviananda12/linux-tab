@@ -1,0 +1,5 @@
+# Suara MhyOs. Semua bunyi ditulis ke pipa yang dibaca Android (Suara.java). Pipa kosong saat hening.
+load-module module-native-protocol-unix auth-anonymous=1 socket=/tmp/mhyos-pulse.sock
+load-module module-pipe-sink sink_name=tablet file=/run/linuxtab/suara.pipa format=s16le rate=48000 channels=2 sink_properties=device.description=Speaker-tablet
+load-module module-suspend-on-idle timeout=2
+set-default-sink tablet

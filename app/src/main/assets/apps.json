@@ -139,6 +139,24 @@
    "svg": "calculator.svg"
   },
   {
+   "id": "xournal",
+   "name": "Catatan Tangan",
+   "cmd": "xournalpp",
+   "cls": "xournalpp",
+   "svg": "xournal.svg",
+   "start": true,
+   "test": "xournal"
+  },
+  {
+   "id": "mypaint",
+   "name": "Lukis",
+   "cmd": "mypaint",
+   "cls": "mypaint",
+   "svg": "mypaint.svg",
+   "start": true,
+   "test": "mypaint"
+  },
+  {
    "id": "paint",
    "name": "Gambar",
    "cmd": "drawing",
@@ -170,7 +188,8 @@
   {
    "id": "camera",
    "name": "Kamera",
-   "cmd": "@camera", "testcmd": "mhyos-kamera",
+   "cmd": "@camera",
+   "testcmd": "mhyos-kamera",
    "cls": "mhyos-kamera|kamera",
    "svg": "camera.svg",
    "start": true,

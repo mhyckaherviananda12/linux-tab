@@ -78,6 +78,8 @@ public final class LinuxRuntime {
         try (FileOutputStream o = new FileOutputStream(f)) { o.write(s.getBytes("UTF-8")); }
     }
 
+    File folderRun() { return runDir; }
+
     public boolean installed() {
         String have = isi(new File(rootfs, ".installed"));
         if (have.isEmpty()) return false;

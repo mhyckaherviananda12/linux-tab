@@ -13,6 +13,8 @@ for l in /usr/local/lib/libserialshim.so /usr/local/lib/mhyos-v4l2.so; do [ -f "
 export LD_PRELOAD="${PRE# }"
 # Printer MhyOs (CUPS tanpa root) meneruskan cetakan ke dialog Cetak Android
 export CUPS_SERVER=/tmp/mhyos-cups/cups.sock
+# Suara lewat PulseAudio ke speaker tablet
+export PULSE_SERVER=unix:/tmp/mhyos-pulse.sock
 export MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_SANDBOX=1 MOZ_DISABLE_SOCKET_PROCESS_SANDBOX=1 MOZ_FAKE_NO_SANDBOX=1
 GEOM=${GEOM:-1600x1000}
 DPI=${DPI:-120}
@@ -43,6 +45,9 @@ xfconf-query -c xfwm4 -p /general/margin_bottom -s $(( (60 * DPI + 48) / 96 )) 2
 # Tema dan wallpaper terakhir yang dipilih di Pengaturan
 [ -f "$HOME/.config/mhyos/tema" ] && /usr/local/bin/mhyos-tema "$(cat "$HOME/.config/mhyos/tema")" "$(cat "$HOME/.config/mhyos/wallpaper" 2>/dev/null)" > /tmp/tema.log 2>&1
 /usr/local/bin/winlist > /tmp/winlist.log 2>&1 &
+# Suara. Dinyalakan ulang otomatis bila berhenti
+( export PULSE_RUNTIME_PATH=/tmp/mhyos-pulse PULSE_STATE_PATH=/tmp/mhyos-pulse; mkdir -p /tmp/mhyos-pulse; chmod 700 /tmp/mhyos-pulse
+  while true; do rm -f /tmp/mhyos-pulse.sock /tmp/mhyos-pulse/pid; env -u LD_PRELOAD pulseaudio -n -F /etc/mhyos/suara.pa --daemonize=no --use-pid-file=no --disallow-exit >> /tmp/suara.log 2>&1; sleep 3; done ) &
 /usr/local/bin/mhyos-cetak > /tmp/cups-mulai.log 2>&1 &
 # Port serial virtual untuk papan USB dari Android (Arduino, ESP32)
 ( while true; do /usr/local/bin/serialbridge >> /tmp/serialbridge.log 2>&1; sleep 1; done ) &

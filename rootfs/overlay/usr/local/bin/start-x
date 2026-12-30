@@ -1,9 +1,19 @@
 #!/bin/bash
-# Dijalankan di proot dengan root palsu (-0) supaya Xtigervnc boleh memakai -nolock.
+# Dijalankan di proot dengan root palsu (-0) supaya X server boleh memakai -nolock.
 export HOME=/root LANG=C.UTF-8
 GEOM=${GEOM:-1600x1000}
 DPI=${DPI:-120}
 mkdir -p /tmp/.X11-unix; chmod 1777 /tmp/.X11-unix
 rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
+# TurboVNC punya perangkat pena sungguhan (tekanan dan kemiringan S Pen). Bila tidak bisa jalan, pakai TigerVNC.
+if [ -x /usr/local/bin/Xturbo ] && [ "$X_SERVER" != tiger ]; then
+  T0=$SECONDS
+  /usr/local/bin/Xturbo :1 -nolock -geometry "$GEOM" -depth 24 -securitytypes none -localhost -rfbport 5901 \
+    -alwaysshared -noreset -ac -dpi "$DPI" -desktop MhyOs -virtualtablet -deferupdate 2 -maxclipboard 4194304 2>&1
+  K=$?
+  [ $((SECONDS - T0)) -gt 10 ] && exit $K
+  echo "Xturbo berhenti dengan kode $K, memakai Xtigervnc"
+  rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
+fi
 exec Xtigervnc :1 -nolock -geometry "$GEOM" -depth 24 -SecurityTypes None -localhost -rfbport 5901 \
   -AlwaysShared -noreset -ac -dpi "$DPI" -desktop "MhyOs" +extension RANDR

@@ -299,3 +299,13 @@ body.showbar #tepi { display: none; }
 #camSw { width: 52px; height: 52px; background: var(--card); border: 1px solid var(--line2); }
 #camShot { width: 62px; height: 62px; background: var(--tx); border: 5px solid var(--glass-strong); box-shadow: 0 0 0 3px var(--tx); }
 #camTh { width: 58px; height: 58px; border-radius: 14px; background: var(--card) center/cover; border: 1px solid var(--line2); }
+
+/* Volume dan kemajuan paket */
+.qvol { display: flex; align-items: center; gap: 12px; padding: 12px 6px 2px; }
+.qvol svg { width: 20px; height: 20px; flex: none; }
+.qvol input { flex: 1; accent-color: var(--acc); height: 28px; margin: 0; }
+.prog { display: block; height: 4px; border-radius: 4px; background: var(--line2); margin-top: 7px; overflow: hidden; }
+.prog > span { display: block; height: 100%; background: var(--acc); border-radius: 4px; }
+#desk { touch-action: none; }
+.ujung { position: fixed; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff; background: rgba(10,108,255,.55); box-shadow: 0 0 0 1px rgba(0,0,0,.35); z-index: 37; pointer-events: none; opacity: 0; will-change: transform; }
+.ujung.ada { opacity: 1; }

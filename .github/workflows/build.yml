@@ -46,8 +46,12 @@ jobs:
         run: set -o pipefail; bash rootfs/ambil-dasar.sh 2>&1 | tee rootfs-build.log
       - name: Lapisan MhyOs
         run: set -o pipefail; bash rootfs/build-overlay.sh 2>&1 | tee -a rootfs-build.log
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
       - name: Uji desktop
-        timeout-minutes: 40
+        timeout-minutes: 80
         run: set -o pipefail; bash rootfs/test-desktop.sh 2>&1 | tee rootfs-test.log
       - uses: actions/upload-artifact@v4
         with:
@@ -55,6 +59,7 @@ jobs:
           path: |
             out/overlay.tar.xz
             out/base.json
+            out/paket.json
           compression-level: 0
           retention-days: 3
       - uses: actions/upload-artifact@v4
@@ -132,7 +137,7 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-          sudo apt-get update; sudo apt-get install -y tigervnc-standalone-server xfwm4 xterm wmctrl xdotool x11-xserver-utils python3-xlib python3-pil dbus-x11 xfconf ffmpeg
+          sudo apt-get update; sudo apt-get install -y tigervnc-standalone-server xfwm4 xterm wmctrl xdotool x11-xserver-utils python3-xlib python3-pil dbus-x11 xfconf ffmpeg xinput xclip
           npm i ws
       - name: Uji di emulator
         run: bash ci/run-emulator.sh

@@ -150,4 +150,23 @@ module.exports = async (page, catat, out) => {
     return { log: log.join(' '), ev: ev.join(), cur: cur.slice(0, 20), tembus, sisa: el.children.length, kelas: document.documentElement.className, lebar: Math.abs(b.width / b.height - 1.6) < .01 };
   });
   if (lay.log === 'mulai 400,300,1 500,300,1 500,300,0 400,300,16 400,300,0 400,300,16 400,300,0 k97true k97false' && lay.ev === 'sambung,putustrue' && lay.cur.startsWith('url(') && lay.tembus === 'rgba(0, 0, 0, 0)none' && !lay.sisa && !lay.kelas && lay.lebar) ok('mesin gambar cepat menerima mouse, gulir, papan ketik, dan kursor'); else gagal('layar ' + JSON.stringify(lay));
+
+  // S Pen, telapak tangan, buka berkas, dan paket tambahan
+  const pn = await page.evaluate(async () => {
+    const log = [], titik = [], el = document.getElementById('desk'); el.textContent = '';
+    const L = { layarMulai() { }, layarTutup() { }, titik: (x, y, m) => titik.push([x, y, m].join()), tombol() { }, pena: (s) => log.push(s) };
+    const r = new Layar(el, L, null); onLayar('sambung', 1600, 1000);
+    const b = el.querySelector('canvas').getBoundingClientRect(), k = 1600 / b.width;
+    const ev = (n, x, y, p, o) => el.dispatchEvent(new PointerEvent(n, Object.assign({ pointerType: 'pen', pointerId: 7, clientX: b.left + x / k, clientY: b.top + y / k, pressure: p, tiltX: 20, tiltY: -10, buttons: p ? 1 : 0, bubbles: true, cancelable: true }, o || {})));
+    ev('pointermove', 100, 100, 0); const melayang = !!document.querySelector('.ujung.ada');
+    ev('pointerdown', 200, 200, .25); ev('pointermove', 240, 220, .75);
+    const t = new Touch({ identifier: 1, target: el, clientX: 300, clientY: 300 });
+    el.dispatchEvent(new TouchEvent('touchstart', { touches: [t], changedTouches: [t], bubbles: true, cancelable: true }));
+    el.dispatchEvent(new MouseEvent('mousedown', { clientX: 300, clientY: 300, button: 0, bubbles: true }));
+    ev('pointerup', 240, 220, 0);
+    const hasil = { log, titik: titik.length, melayang, turun: !!document.querySelector('.ujung.ada') };
+    onLayar('putus', '');
+    return hasil;
+  });
+  if (pn.log.length === 4 && pn.log[1] === '200.00,200.00,0.2500,20,-10,1,0' && pn.log[2] === '240.00,220.00,0.7500,20,-10,1,0' && pn.log[3].endsWith(',0,0') && pn.titik === 0 && pn.melayang && !pn.turun) ok('S Pen mengirim tekanan dan kemiringan, telapak tangan diabaikan'); else gagal('pena ' + JSON.stringify(pn));
 };

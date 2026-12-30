@@ -34,6 +34,7 @@
 
     function start(e) {
       eat(e);
+      if (window.Layar && Layar.adaPena()) { endDrag(); clearTimeout(hold); mode = null; return; }
       if (!rfb() || !el.querySelector('canvas')) return;
       const t = e.touches;
       if (opt.onStart) opt.onStart();
@@ -52,6 +53,7 @@
     }
     function moveEv(e) {
       eat(e);
+      if (window.Layar && Layar.pena) { if (mode) { endDrag(); clearTimeout(hold); mode = null; } return; }
       const t = e.touches;
       if ((mode === 'two' || mode === 'scroll2' || mode === 'pinch') && t.length >= 2) {
         const m = mid(t), d = dist(t);

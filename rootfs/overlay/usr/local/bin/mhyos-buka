@@ -1,0 +1,19 @@
+#!/bin/bash
+# Membuka berkas dari Android dengan aplikasi yang sesuai. Pemakaian mhyos-buka <berkas>
+f=$1
+[ -e "$f" ] || { xmessage -center "Berkas tidak ditemukan
+$f" 2>/dev/null; exit 1; }
+case "$(printf %s "${f##*.}" | tr 'A-Z' 'a-z')" in
+  ino|pde) exec arduino-ide "$f" ;;
+  py|pyw) exec thonny "$f" ;;
+  doc|docx|odt|rtf|dotx|xls|xlsx|ods|csv|tsv|ppt|pptx|odp|ppsx) exec libreoffice "$f" ;;
+  pdf|xopp|xoj) exec xournalpp "$f" ;;
+  ora) exec mypaint "$f" ;;
+  png|jpg|jpeg|gif|bmp|webp|tif|tiff|ico) exec ristretto "$f" ;;
+  mp4|mkv|webm|mov|avi|3gp|m4v|ts|mp3|m4a|aac|ogg|opus|flac|wav|amr) exec celluloid "$f" ;;
+  html|htm|svg|mhtml) exec chromium "file://$f" ;;
+  txt|log|ini|cfg|conf|srt) exec mousepad "$f" ;;
+  c|h|cpp|hpp|cc|js|mjs|ts|jsx|tsx|css|json|java|kt|kts|xml|yml|yaml|toml|md|sh|sql|php|rb|go|rs|lua|r|m|gradle|properties) exec codium --new-window "$f" ;;
+esac
+# Jenis tidak dikenal. Teks dibuka di Catatan, selain itu tampilkan di File Explorer
+if LC_ALL=C grep -qI '' "$f" 2>/dev/null; then exec mousepad "$f"; else exec thunar "$(dirname "$f")"; fi

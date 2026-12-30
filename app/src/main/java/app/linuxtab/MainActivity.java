@@ -79,6 +79,7 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private DesktopView desk;
+    private Suara suara;
     private ValueCallback<Uri[]> chooserCallback;
     private PermissionRequest pendingPerm;
 
@@ -96,10 +97,23 @@ public class MainActivity extends Activity {
             WebView.setWebContentsDebuggingEnabled(true);
         }
         web = new WebView(this);
+        klip = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        klip.addPrimaryClipChangedListener(this::cekKlip);
         // Halaman tembus pandang di depan, layar Linux digambar GPU di belakangnya
         web.setBackgroundColor(0);
         desk = new DesktopView(this, new DesktopView.Events() {
-            @Override public void connected(int w, int h) { js("onLayar('sambung'," + w + "," + h + ")"); }
+            @Override public void connected(int w, int h) {
+                js("onLayar('sambung'," + w + "," + h + ")");
+                ui.postDelayed(() -> { klipWaktu = -1; cekKlip(); }, 1500);
+            }
+            @Override public void klip(String t) { ui.post(() -> klip.setPrimaryClip(ClipData.newPlainText(KLIP_LINUX, t))); }
+            @Override public String mintaKlip() {
+                try {
+                    ClipData d = klip.getPrimaryClip();
+                    CharSequence t = d == null || d.getItemCount() == 0 ? null : d.getItemAt(0).coerceToText(MainActivity.this);
+                    return t == null ? "" : t.toString();
+                } catch (Exception e) { return ""; }
+            }
             @Override public void closed(String why) { js("onLayar('putus'," + org.json.JSONObject.quote(why) + ")"); }
             @Override public void cursor(int w, int h, int hx, int hy, int[] a) {
                 if (w == 0 || h == 0) { js("onLayar('kursor','')"); return; }
@@ -135,6 +149,9 @@ public class MainActivity extends Activity {
         applyImmersive(true);
 
         WsBridge.start();
+        setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
+        suara = Suara.mulai(LinuxRuntime.get(this).folderRun());
+        PaketTambahan.get(this).pendengar = (m) -> ui.post(() -> { toast(m); callJs("window.onPaket && window.onPaket()"); });
         UsbBridge usb = UsbBridge.get(this);
         usb.setListener((m) -> ui.post(() -> toast(m)));
         usb.start();
@@ -270,19 +287,75 @@ public class MainActivity extends Activity {
 
     /* ---------------- Berkas ---------------- */
 
+    /** Berkas yang dibuka atau dibagikan dari aplikasi Android lain. Lokasinya diberikan ke halaman setelah desktop siap. */
+    private final java.util.ArrayDeque<String> antreBuka = new java.util.ArrayDeque<>();
+
     private void handleIntent(Intent intent) {
         if (intent == null) return;
-        Uri u = null;
-        if (Intent.ACTION_VIEW.equals(intent.getAction()) || Intent.ACTION_EDIT.equals(intent.getAction())) u = intent.getData();
-        if (Intent.ACTION_SEND.equals(intent.getAction())) u = intent.getParcelableExtra(Intent.EXTRA_STREAM);
-        if (u == null) return;
-        final Uri src = u;
+        String a = intent.getAction();
+        final List<Uri> l = new ArrayList<>();
+        if (Intent.ACTION_VIEW.equals(a) || Intent.ACTION_EDIT.equals(a)) { if (intent.getData() != null) l.add(intent.getData()); }
+        else if (Intent.ACTION_SEND.equals(a)) { Uri u = intent.getParcelableExtra(Intent.EXTRA_STREAM); if (u != null) l.add(u); }
+        else if (Intent.ACTION_SEND_MULTIPLE.equals(a)) { List<Uri> m = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM); if (m != null) l.addAll(m); }
+        if (l.isEmpty()) return;
+        intent.setAction(Intent.ACTION_MAIN); // supaya tidak dibuka dua kali bila aktivitas dibuat ulang
         io.execute(() -> {
-            String json = readAsJson(src);
-            if (json == null) return;
-            sharedIn = json;
-            ui.post(() -> callJs("window.onAndroidIncoming && window.onAndroidIncoming()"));
+            for (Uri u : l) {
+                String p = lokasiLinux(u);
+                if (p == null) { ui.post(() -> toast("Berkas tidak bisa dibuka")); continue; }
+                synchronized (antreBuka) { antreBuka.add(p); }
+            }
+            ui.post(() -> callJs("window.onBuka && window.onBuka()"));
         });
+    }
+
+    /** Lokasi asli bila ada, supaya hasil suntingan tersimpan di berkas yang sama. Bila tidak, disalin ke Download/MhyOs. */
+    private String lokasiLinux(Uri u) {
+        String asli = null;
+        if ("file".equals(u.getScheme())) asli = u.getPath();
+        else try (ParcelFileDescriptor f = getContentResolver().openFileDescriptor(u, "r")) {
+            if (f != null) asli = android.system.Os.readlink("/proc/self/fd/" + f.getFd());
+        } catch (Exception ignored) { }
+        if (asli != null) {
+            asli = asli.replaceFirst("^/(?:mnt/(?:user|pass_through|runtime/[a-z]+)/\\d+|storage)/emulated/", "/storage/emulated/").replaceFirst("^/data/media/", "/storage/emulated/");
+            if (asli.startsWith("/storage/") && new File(asli).canRead())
+                return asli.startsWith("/storage/emulated/0/") ? "/sdcard/" + asli.substring(20) : asli;
+        }
+        File d = new File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS), "MhyOs");
+        if (!d.isDirectory() && !d.mkdirs()) return null;
+        String n = nameOf(u).replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", "_");
+        File t = new File(d, n);
+        for (int i = 2; t.exists(); i++) {
+            int k = n.lastIndexOf('.');
+            t = new File(d, k > 0 ? n.substring(0, k) + " " + i + n.substring(k) : n + " " + i);
+        }
+        try (InputStream in = getContentResolver().openInputStream(u); OutputStream o = new java.io.FileOutputStream(t)) {
+            byte[] b = new byte[1 << 16];
+            int k;
+            while ((k = in.read(b)) > 0) o.write(b, 0, k);
+        } catch (Exception e) { t.delete(); return null; }
+        return "/sdcard/Download/MhyOs/" + t.getName();
+    }
+
+    /* ---------------- Papan klip bersama Linux ---------------- */
+
+    private static final String KLIP_LINUX = "MhyOs Linux";
+    private ClipboardManager klip;
+    private long klipWaktu = -1;
+
+    /** Hanya memberi tahu Linux bahwa ada isi baru. Isinya dibaca saat ditempel, jadi Android tidak menampilkan pemberitahuan terus. */
+    private void cekKlip() {
+        android.content.ClipDescription d = klip.getPrimaryClipDescription();
+        if (d == null || (d.getLabel() != null && KLIP_LINUX.contentEquals(d.getLabel()))) return;
+        if (!d.hasMimeType("text/*") || d.getTimestamp() == klipWaktu) return;
+        klipWaktu = d.getTimestamp();
+        io.execute(() -> desk.kabarKlip());
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean ada) {
+        super.onWindowFocusChanged(ada);
+        if (ada && klip != null) ui.postDelayed(this::cekKlip, 300);
     }
 
     @Override
@@ -525,6 +598,32 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void layarTutup() { ui.post(() -> desk.disconnect()); }
         @JavascriptInterface public void titik(int x, int y, int mask) { desk.pointer(x, y, mask); }
         @JavascriptInterface public void tombol(int sym, boolean down) { desk.key(sym, down); }
+        @JavascriptInterface public void pena(String titik) { desk.pena(titik); }
+        @JavascriptInterface public boolean adaPena() { return desk.adaPena(); }
+
+        /** Volume media tablet dalam persen. Nilai negatif hanya membaca. */
+        @JavascriptInterface public int volume(int v) {
+            android.media.AudioManager am = (android.media.AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            int max = am.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC);
+            if (v >= 0) am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, Math.round(Math.min(100, v) * max / 100f), 0);
+            return Math.round(am.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) * 100f / max);
+        }
+        @JavascriptInterface public String suaraInfo() { return "{\"bunyi\":" + suara.bunyi + ",\"byte\":" + suara.diputar + "}"; }
+
+        /** Berkas dari Android yang menunggu dibuka, berupa daftar lokasi di Linux. */
+        @JavascriptInterface public String ambilBuka() {
+            synchronized (antreBuka) {
+                org.json.JSONArray a = new org.json.JSONArray(antreBuka);
+                antreBuka.clear();
+                return a.toString();
+            }
+        }
+
+        @JavascriptInterface public String paket() { return PaketTambahan.get(MainActivity.this).json(); }
+        @JavascriptInterface public void paketPasang(String id) { PaketTambahan.get(MainActivity.this).pasang(id); }
+        @JavascriptInterface public void paketHapus(String id) { io.execute(() -> { PaketTambahan.get(MainActivity.this).hapus(id); ui.post(() -> callJs("window.onPaket && window.onPaket()")); }); }
+        @JavascriptInterface public void paketOtomatis() { io.execute(() -> PaketTambahan.get(MainActivity.this).otomatis()); }
+
         @JavascriptInterface public String layarInfo() {
             return "{\"gambar\":" + desk.frames + ",\"ms\":" + (desk.frames == 0 ? 0 : desk.drawNs / 1e6 / desk.frames) + "}";
         }

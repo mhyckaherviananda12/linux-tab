@@ -16,9 +16,31 @@
       on(window, 'resize', this.fit);
       const p = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
       const bit = (b) => [1, 2, 4, 128][b] || 0;
-      on(el, 'mousedown', (e) => { e.preventDefault(); this.focus(); this._handleMouseButton(...p(e), true, bit(e.button)); });
+      // S Pen. Memakai titik di antara bingkai (coalesced) supaya garis tetap halus saat digerakkan cepat.
+      const pen = (e, turun) => {
+        if (!this.ok) return;
+        const r = c.getBoundingClientRect(), l = turun && e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+        const s = (l.length ? l : [e]).map((q) => [((q.clientX - r.left) / this.s).toFixed(2), ((q.clientY - r.top) / this.s).toFixed(2), (q.pressure || 0).toFixed(4), q.tiltX || 0, q.tiltY || 0, turun ? 1 : 0, this.samping ? 1 : 0].join(','));
+        this.L.pena(s.join(';'));
+      };
+      const isPen = (e) => e.pointerType === 'pen' && !!L.pena;
+      // Titik kecil yang mengikuti S Pen saat melayang di atas layar
+      const dot = this.dot = document.createElement('div'); dot.className = 'ujung'; document.body.appendChild(dot);
+      const hover = (e, ada) => { dot.classList.toggle('ada', ada); if (ada) dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; };
+      on(el, 'pointerleave', (e) => { if (isPen(e)) hover(e, false); });
+      on(el, 'pointerdown', (e) => {
+        if (!isPen(e)) return;
+        e.preventDefault(); this.focus(); this.samping = !!(e.buttons & 2) || e.button === 2; Layar.pena = 1; Layar.penaT = performance.now();
+        try { el.setPointerCapture(e.pointerId); } catch (x) { }
+        hover(e, false);
+        if (this.onPena) this.onPena();
+        pen(e, true);
+      });
+      on(el, 'pointermove', (e) => { if (isPen(e)) { Layar.penaT = performance.now(); hover(e, !Layar.pena); pen(e, !!Layar.pena); } });
+      ['pointerup', 'pointercancel'].forEach((n) => on(el, n, (e) => { if (isPen(e) && Layar.pena) { Layar.pena = 0; Layar.penaT = performance.now(); pen(e, false); } }));
+      on(el, 'mousedown', (e) => { e.preventDefault(); if (Layar.adaPena()) return; this.focus(); this._handleMouseButton(...p(e), true, bit(e.button)); });
       on(window, 'mouseup', (e) => { if (this.mask) this._handleMouseButton(...p(e), false, bit(e.button)); });
-      on(window, 'mousemove', (e) => { if (this.mask || el.contains(e.target)) this._handleMouseMove(...p(e)); });
+      on(window, 'mousemove', (e) => { if (!Layar.adaPena() && (this.mask || el.contains(e.target))) this._handleMouseMove(...p(e)); });
       on(el, 'contextmenu', (e) => e.preventDefault());
       on(el, 'wheel', (e) => {
         e.preventDefault();
@@ -50,7 +72,7 @@
       if (now !== this) return;
       now = null; this.ok = false;
       this.on.forEach((f) => f()); if (this.kb) this.kb.ungrab();
-      this.canvas.remove(); document.documentElement.classList.remove('langsung');
+      this.canvas.remove(); this.dot.remove(); document.documentElement.classList.remove('langsung');
       this.dispatchEvent(new CustomEvent('disconnect', { detail: { why, seen: !!this.w } }));
     }
   }
@@ -67,5 +89,8 @@
     } else if (jenis === 'kursor') now.canvas.style.cursor = a ? 'url(' + a + ') ' + b + ' ' + c + ', default' : 'none';
     else if (jenis === 'putus') now.tutup(a);
   };
+  // Selama pena menulis atau baru saja diangkat, telapak tangan yang menempel di layar diabaikan
+  Layar.pena = 0; Layar.penaT = -1e9;
+  Layar.adaPena = () => !!Layar.pena || performance.now() - Layar.penaT < 350;
   window.Layar = Layar;
 })();

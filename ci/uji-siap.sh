@@ -26,9 +26,15 @@ tunggu_dasar uji-2 && [ "$(RA "cat files/rootfs/etc/isi" | tr -d '\r')" = dua ] 
 RA "test -e files/rootfs.tar.xz" && gagal "sisa unduhan tidak dihapus" || lulus "sisa unduhan dihapus"
 adb shell am force-stop $PKG
 
+# Paket tambahan kecil tiruan
+mkdir -p "$W/p/opt/arduino/hardware/esp32"; echo core > "$W/p/opt/arduino/hardware/esp32/isi"; tar -C "$W/p" -cf "$W/p.tar" . && xz -f -T2 "$W/p.tar"
+printf '[{"id":"esp32","nama":"ESP32","ket":"Uji","butuh":"","versi":"1","otomatis":true,"folder":["opt/arduino/hardware/esp32"],"url":"http://127.0.0.1:8099/p.tar.xz","size":%s,"sha256":"%s","terpasang":1000}]' "$(stat -c%s "$W/p.tar.xz")" "$(sha256sum "$W/p.tar.xz" | cut -d' ' -f1)" > "$W/paket.json"
+adb push "$W/paket.json" /data/local/tmp/uji-paket.json >/dev/null; adb shell chmod 644 /data/local/tmp/uji-paket.json; RA "cp /data/local/tmp/uji-paket.json files/uji-paket.json"
+
 # Server layar sungguhan di komputer uji
 sudo mkdir -p /run/linuxtab; sudo chmod 777 /run/linuxtab; export DISPLAY=:1
-(Xtigervnc :1 -geometry 1600x1000 -depth 24 -SecurityTypes None -localhost -rfbport 5901 -AlwaysShared -ac -dpi 120 > "$OUT/x.log" 2>&1 &); sleep 2
+curl -fsSL -o "$W/t.deb" https://github.com/TurboVNC/turbovnc/releases/download/3.2.1/turbovnc_3.2.1_amd64.deb && dpkg-deb -x "$W/t.deb" "$W/tv"
+("$W/tv/opt/TurboVNC/bin/Xvnc" :1 -geometry 1600x1000 -depth 24 -securitytypes none -localhost -rfbport 5901 -alwaysshared -ac -dpi 120 -virtualtablet -deferupdate 2 > "$OUT/x.log" 2>&1 &); sleep 2
 eval "$(dbus-launch --sh-syntax)"; xfconf-query -c xfwm4 -p /general/margin_bottom -n -t int -s 75
 (xfwm4 --compositor=off > /dev/null 2>&1 &); sleep 1; xsetroot -solid '#2060c0'
 (python3 rootfs/overlay/usr/local/bin/winlist > /dev/null 2>&1 &)

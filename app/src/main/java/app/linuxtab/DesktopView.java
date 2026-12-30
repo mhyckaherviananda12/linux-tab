@@ -21,6 +21,8 @@ final class DesktopView extends GLSurfaceView implements GLSurfaceView.Renderer,
         void connected(int w, int h);
         void closed(String why);
         void cursor(int w, int h, int hx, int hy, int[] argb);
+        void klip(String teks);
+        String mintaKlip();
     }
 
     private final Events ev;
@@ -62,6 +64,21 @@ final class DesktopView extends GLSurfaceView implements GLSurfaceView.Renderer,
 
     boolean isConnected() { return vnc != null && W > 0; }
     void pointer(int x, int y, int mask) { VncClient v = vnc; if (v != null) v.pointer(x, y, mask); }
+    /** Titik S Pen, dipisah titik koma, masing-masing x,y,tekan,miringX,miringY,turun,samping. */
+    void pena(String titik) {
+        VncClient v = vnc;
+        if (v == null) return;
+        for (String t : titik.split(";")) {
+            String[] a = t.split(",");
+            if (a.length < 7) continue;
+            float x = Float.parseFloat(a[0]), y = Float.parseFloat(a[1]);
+            boolean turun = a[5].equals("1"), samping = a[6].equals("1");
+            if (v.adaPena()) v.titikPena(x, y, Float.parseFloat(a[2]), (int) Float.parseFloat(a[3]), (int) Float.parseFloat(a[4]), turun, samping);
+            else v.pointer(Math.round(x), Math.round(y), turun ? (samping ? 4 : 1) : 0); // server tanpa pena, jadikan mouse
+        }
+    }
+    boolean adaPena() { VncClient v = vnc; return v != null && v.adaPena(); }
+    void kabarKlip() { VncClient v = vnc; if (v != null) v.kabarKlip(); }
     void key(int sym, boolean down) { VncClient v = vnc; if (v != null) v.key(sym, down); }
 
     @Override public void onPause() { VncClient v = vnc; if (v != null) v.setPaused(true); super.onPause(); }
@@ -101,6 +118,8 @@ final class DesktopView extends GLSurfaceView implements GLSurfaceView.Renderer,
     }
 
     @Override public void onFrame() { requestRender(); }
+    @Override public void onKlip(String t) { ev.klip(t); }
+    @Override public String mintaKlip() { return ev.mintaKlip(); }
     @Override public void onCursor(int w, int h, int hx, int hy, int[] a) { ev.cursor(w, h, hx, hy, a); }
     @Override public void onClosed(VncClient dari, String why) { if (dari == vnc) { vnc = null; ev.closed(why); } }
 

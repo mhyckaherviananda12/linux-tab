@@ -48,3 +48,55 @@ js "document.getElementById('bStart').click();'ok'" >/dev/null; sleep 3; layar 1
 periksa "Start terbuka" "(e=>getComputedStyle(e).opacity+getComputedStyle(e).visibility)(document.getElementById('start'))" '^1visible$'
 F=$(WARNA $OUT/17_start.png 560 560); python3 -c "import sys;r=list(map(int,'$F'.split()));sys.exit(0 if min(r)>200 else 1)" && lulus "Start tampil di atas layar Linux ($F)" || gagal "Start tidak tergambar ($F)"
 js "document.getElementById('bStart').click();'ok'" >/dev/null
+
+# Suara. PCM ditulis ke pipa seperti PulseAudio, pemutar Android harus memutarnya lalu tidur
+python3 -c "
+import math,struct
+open('/tmp/nada.pcm','wb').write(b''.join(struct.pack('<hh',*[int(9000*math.sin(i*.0576))]*2) for i in range(96000)))"
+adb push /tmp/nada.pcm /data/local/tmp/nada.pcm >/dev/null; adb shell chmod 644 /data/local/tmp/nada.pcm
+S0=$(js "JSON.parse(Linux.suaraInfo()).byte"); RA "cat /data/local/tmp/nada.pcm > files/run/suara.pipa"; S1=$(js "Linux.suaraInfo()"); sleep 3; S2=$(js "Linux.suaraInfo()")
+python3 -c "import json,sys; a,b=json.loads('$S1'),json.loads('$S2'); sys.exit(0 if b['byte']-int('$S0')>=380000 and not b['bunyi'] else 1)" && lulus "suara diputar AudioTrack lalu tidur ($S1 lalu $S2)" || gagal "suara ($S0, $S1, $S2)"
+periksa "volume bisa diatur" "(()=>{Linux.volume(100);const a=Linux.volume(-1);Linux.volume(40);const b=Linux.volume(-1);return a>b&&b>20})()" true
+
+# S Pen. Perangkat stylus Android sungguhan, di Linux harus datang dari perangkat pena dengan tekanan
+(timeout 14 xinput test-xi2 --root > $OUT/xinput.txt 2>&1 &); sleep 1
+jendela; X1=$(G x); Y1=$(G y)
+adb shell input stylus swipe $(PX $((X1 + 150)) $((Y1 + 150))) $(PX $((X1 + 450)) $((Y1 + 300))) 700; sleep 2
+periksa "server punya pena" "Linux.adaPena()" true
+python3 - $OUT/xinput.txt <<'PY' && lulus "S Pen sampai ke Linux sebagai pena dengan tekanan ($(cat /tmp/pena.txt))" || gagal "S Pen ($(cat /tmp/pena.txt))"
+import re, subprocess, sys
+i = re.search(r'stylus\s+id=(\d+)', subprocess.check_output(['xinput', 'list'], text=True))[1]
+b = [x for x in open(sys.argv[1]).read().split('EVENT type')[1:] if re.search(r'device: \d+ \(%s\)' % i, x)]
+g = [x for x in b if x.startswith(' 6 (Motion)')]; t = [x for x in b if x.startswith(' 4 (ButtonPress)')]
+p = [float(m[1]) for m in (re.search(r'\n\s+2: ([\d.]+)', x) for x in b) if m]
+open('/tmp/pena.txt', 'w').write('gerak %d, tekan %d, tekanan tertinggi %s' % (len(g), len(t), max(p or [0])))
+sys.exit(0 if len(g) > 4 and t and max(p or [0]) > 500 else 1)
+PY
+[ "$(G x)" = "$X1" ] && lulus "S Pen tidak menggeser jendela" || gagal "S Pen menggeser jendela"
+
+# Papan klip dua arah
+js "Android.copyText('dari Android \u03a9 dua');'ok'" >/dev/null; sleep 2
+K=$(timeout 6 xclip -selection clipboard -o -t UTF8_STRING); [ "$K" = "dari Android Ω dua" ] && lulus "teks Android ditempel di Linux ($K)" || gagal "teks Android ke Linux ($K)"
+printf 'dari Linux € satu' | xclip -selection clipboard; sleep 2
+js "(()=>{let t=document.getElementById('ujiklip')||document.createElement('textarea');t.id='ujiklip';t.style.cssText='position:fixed;left:20px;top:20px;z-index:99';document.body.appendChild(t);t.value='';t.focus();return 'ok'})()" >/dev/null; sleep 1; adb shell input keyevent 279; sleep 2
+periksa "teks Linux ditempel di Android" "document.getElementById('ujiklip').value" "dari Linux € satu"
+js "document.getElementById('ujiklip').remove();'ok'" >/dev/null
+
+# Buka berkas dari Android, dengan lokasi asli maupun lewat penyedia konten
+echo 'print(1)' > "/tmp/uji baru.py"; adb push "/tmp/uji baru.py" "/sdcard/Download/uji baru.py" >/dev/null; RA "rm -f files/run/cmd.fifo; touch files/run/cmd.fifo"
+adb shell "am start -a android.intent.action.VIEW -t text/plain -d 'file:///sdcard/Download/uji%20baru.py' -n $PKG/.MainActivity" >/dev/null; sleep 3
+B=$(RA "cat files/run/cmd.fifo" | tr -d '\r'); [ "$B" = "mhyos-buka '/sdcard/Download/uji baru.py'" ] && lulus "berkas Android dibuka di tempat aslinya ($B)" || gagal "buka berkas ($B)"
+adb shell "content insert --uri content://media/external/file --bind _data:s:'/storage/emulated/0/Download/uji baru.py'" >/dev/null 2>&1; adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Download/uji%20baru.py" >/dev/null 2>&1; sleep 2
+ID=$(adb shell "content query --uri content://media/external/file --projection _id:_data" | tr -d '\r' | grep "uji baru.py" | head -1 | sed 's/.*_id=\([0-9]*\).*/\1/'); RA "rm -f files/run/cmd.fifo; touch files/run/cmd.fifo"
+adb shell "am start -a android.intent.action.VIEW -t text/plain -d content://media/external/file/$ID -n $PKG/.MainActivity" >/dev/null; sleep 3
+B=$(RA "cat files/run/cmd.fifo" | tr -d '\r'); case "$B" in *"mhyos-buka '/sdcard/Download/"*"uji baru"*) lulus "berkas lewat penyedia konten terbuka ($B)";; *) gagal "penyedia konten ($ID, $B)";; esac
+adb shell "cmd package query-activities -a android.intent.action.VIEW -t application/pdf -d content://x/y" | grep -q "$PKG" && lulus "MhyOs muncul di pilihan Buka dengan" || gagal "MhyOs tidak muncul di Buka dengan"
+RA "rm -f files/run/cmd.fifo"
+
+# Paket tambahan
+js "Linux.paketPasang('esp32');'ok'" >/dev/null; sleep 4
+periksa "paket ESP32 terpasang" "JSON.parse(Linux.paket())[0].ada" true
+[ "$(RA "cat files/rootfs/opt/arduino/hardware/esp32/isi" | tr -d '\r')" = core ] && lulus "isi paket ada di Linux" || gagal "isi paket"
+js "document.getElementById('bSetFoot').click();document.querySelector('[data-p=aplikasi]').click();'ok'" >/dev/null; sleep 2; layar 18_paket
+js "Linux.paketHapus('esp32');document.getElementById('setClose').click();'ok'" >/dev/null; sleep 2
+periksa "paket bisa dihapus" "JSON.parse(Linux.paket())[0].ada" false

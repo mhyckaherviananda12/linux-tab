@@ -76,14 +76,20 @@ async function connect() {
   rfb.qualityLevel = 6;
   rfb.compressionLevel = 1;
   rfb.addEventListener('connect', () => {
-    retry = 0; $('boot').classList.add('gone'); rfb.focus();
+    retry = 0; $('boot').classList.add('gone'); rfb.focus(); desktopSiap();
     if (!themedOnce) { themedOnce = true; applyTheme(true); }
   });
+  rfb.addEventListener('clipboard', (e) => { if (window.Android && Android.copyText && e.detail.text) Android.copyText(e.detail.text); });
   rfb.addEventListener('disconnect', () => {
     rfb = null;
     if (userStopped) return;
     if (++retry > 8) setBoot('Terputus', 'Layar desktop terputus', 100, true);
   });
+}
+// Setelah desktop tampil, buka berkas yang menunggu dan pasang paket yang belum ada
+function desktopSiap() {
+  if (!bisaBuka) setTimeout(() => { if (L.paketOtomatis) L.paketOtomatis(); }, 12000);
+  setTimeout(() => { bisaBuka = true; window.onBuka(); }, 700);
 }
 async function connectCepat() {
   setBoot('Menghubungkan', 'Membuka layar desktop', 100);
@@ -92,7 +98,8 @@ async function connectCepat() {
   $('desk').textContent = '';
   rfb = new Layar($('desk'), L, Kb);
   rfb.addEventListener('connect', () => {
-    retry = 0; cepatGagal = 0; $('boot').classList.add('gone'); rfb.focus();
+    retry = 0; cepatGagal = 0; $('boot').classList.add('gone'); rfb.focus(); rfb.onPena = () => { document.body.classList.add('touchmode'); closeAll(); hideBar(); };
+    desktopSiap();
     if (!themedOnce) { themedOnce = true; applyTheme(true); }
   });
   rfb.addEventListener('disconnect', (e) => {
@@ -103,6 +110,7 @@ async function connectCepat() {
   });
 }
 function restartDesktop() {
+  bisaBuka = false;
   userStopped = false; retry = 0; L.stop();
   if (rfb) { rfb.disconnect(); rfb = null; }
   wantRunning = false; setTimeout(startLinux, 800);
@@ -160,7 +168,7 @@ document.body.classList.add('touchmode');
 
 let sentuh = store.get('sentuh', 'gulir'); // gulir atau tarik
 // Jari di isi jendela menggulir. Di bilah judul, tepi, bilah gulir, desktop, dan aplikasi gambar jari menarik seperti mouse.
-const DRAG_APPS = /drawing|gimp|inkscape|krita|scratch|kolourpaint|xournal/i;
+const DRAG_APPS = /drawing|gimp|inkscape|krita|scratch|kolourpaint/i; // Xournal++ dan MyPaint dipakai dengan pena, jarinya tetap menggulir
 function scrollAt(cx, cy) {
   if (sentuh === 'tarik') return false;
   const m = fbMap(); if (!m) return false;
@@ -400,12 +408,14 @@ function refreshQs() {
   setTile('tKbd', kbdOn, kbdOn ? 'Tampil' : 'Tersembunyi');
   setTile('tFull', full, full ? 'Nyala' : 'Mati');
   setTile('tUsb', usbInfo.attached, usbInfo.attached ? (usbInfo.open ? 'Dipakai ' + usbInfo.baud + ' baud' : 'Tersambung') : 'Tidak ada');
+  if (L.volume) $('qVol').value = L.volume(-1);
   setTile('tCam', camInfo.open, camInfo.open ? 'Sedang dipakai' : 'Tidak dipakai');
   $('qBat').textContent = battery ? 'Baterai ' + Math.round(battery.level * 100) + '%' + (battery.charging ? ', mengisi' : '') : '';
 }
 $('tDark').addEventListener('click', () => { theme = isDark() ? 'terang' : 'gelap'; store.set('tema', theme); applyTheme(true); refreshSettings(); });
 $('tKbd').addEventListener('click', () => { kbdOn = !kbdOn; L.keyboard(kbdOn); if (kbdOn) $('kbd').focus(); else if (rfb) rfb.focus(); refreshQs(); });
 $('tFull').addEventListener('click', () => { full = !full; L.immersive(full); refreshQs(); });
+$('qVol').addEventListener('input', () => { if (L.volume) L.volume(+$('qVol').value); });
 $('tUsb').addEventListener('click', () => { closeAll(); openSettings('perangkat'); });
 $('tCam').addEventListener('click', () => { closeAll(); openSettings('perangkat'); });
 $('tShot').addEventListener('click', () => {
@@ -413,7 +423,33 @@ $('tShot').addEventListener('click', () => {
   L.run('mkdir -p /sdcard/Pictures/MhyOs 2>/dev/null; scrot -o "/sdcard/Pictures/MhyOs/Layar_$(date +%Y%m%d_%H%M%S).png" || scrot -o "$HOME/Layar_$(date +%Y%m%d_%H%M%S).png"');
   toast('Tangkapan layar disimpan ke Pictures/MhyOs');
 });
-let storInfo = [], printInfo = {};
+let storInfo = [], printInfo = {}, paketInfo = [];
+/* ---------------- Paket tambahan (ESP32) ---------------- */
+function bacaPaket() { try { paketInfo = JSON.parse(L.paket ? L.paket() : '[]'); } catch (e) { paketInfo = []; } }
+window.onPaket = () => { bacaPaket(); if (!settings.classList.contains('hidden') && curPage === 'aplikasi') renderPage('aplikasi'); };
+function pollPaket() {
+  clearTimeout(pollPaket.t);
+  if (settings.classList.contains('hidden') || curPage !== 'aplikasi') return;
+  bacaPaket(); renderPage('aplikasi');
+  if (paketInfo.some((p) => p.aktif)) pollPaket.t = setTimeout(pollPaket, 800);
+}
+function kartuPaket() {
+  if (!paketInfo.length) return '';
+  const ik = SI('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>');
+  return '<h3>Papan untuk Arduino IDE</h3><div class="card">' + paketInfo.map((p) => row(ik, esc(p.nama),
+    p.aktif ? esc(p.pesan) + '<span class="prog"><span style="width:' + p.persen + '%"></span></span>' : p.galat ? 'Gagal. ' + esc(p.galat) : esc(p.ket) + (p.ada ? '' : '. Unduhan ' + p.mb + ' MB, terpasang ' + p.besar + ' MB'),
+    p.aktif ? '<span class="tag on">' + p.persen + '%</span>' : p.ada ? '<button class="btn" data-paket-hapus="' + esc(p.id) + '">Hapus</button>' : '<button class="btn" data-paket="' + esc(p.id) + '">Pasang</button>')).join('') + '</div>';
+}
+
+/* ---------------- Berkas dari Android ---------------- */
+let bisaBuka = false;
+window.onBuka = () => {
+  if (!bisaBuka || !L.ambilBuka) return;
+  let l = []; try { l = JSON.parse(L.ambilBuka()); } catch (e) { }
+  l.forEach((p) => { toast('Membuka ' + p.split('/').pop()); L.run("mhyos-buka '" + p.replace(/'/g, "'\\''") + "'"); });
+  if (l.length) { settings.classList.add('hidden'); if (Kamera.isOpen()) Kamera.close(); closeAll(); }
+};
+
 window.onStorageChange = () => { if (!$('settings').classList.contains('hidden') && curPage === 'perangkat') setTimeout(() => renderPage('perangkat'), 600); };
 function pollStatus() {
   const lihat = !settings.classList.contains('hidden') && curPage === 'perangkat', dekat = lihat || !qs.classList.contains('hidden');
@@ -461,9 +497,9 @@ $('calNext').addEventListener('click', () => { calOff++; renderCal(); });
 /* ---------------- Aplikasi Pengaturan ---------------- */
 let curPage = 'sistem';
 const settings = $('settings');
-function openSettings(p) { settings.classList.remove('hidden'); renderPage(p || curPage, true); if (curPage === 'perangkat') setTimeout(pollStatus, 220); }
+function openSettings(p) { settings.classList.remove('hidden'); renderPage(p || curPage, true); if (curPage === 'perangkat') setTimeout(pollStatus, 220); if (curPage === 'aplikasi') setTimeout(pollPaket, 220); }
 $('setClose').addEventListener('click', () => { settings.classList.add('hidden'); if (rfb) rfb.focus(); });
-$('setNav').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { renderPage(b.dataset.p, b.dataset.p !== curPage); if (curPage === 'perangkat') setTimeout(pollStatus, 220); } });
+$('setNav').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { renderPage(b.dataset.p, b.dataset.p !== curPage); if (curPage === 'perangkat') setTimeout(pollStatus, 220); if (curPage === 'aplikasi') setTimeout(pollPaket, 220); } });
 function row(iconSvg, title, sub, right) {
   return '<div class="row2">' + (iconSvg || '') + '<div class="rt"><b>' + title + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + '</div>' + (right || '') + '</div>';
 }
@@ -513,7 +549,7 @@ function renderPage(p, anim) {
   } else if (p === 'aplikasi') {
     h = '<h2>Aplikasi</h2><h3>Terpasang di MhyOs</h3><div class="card">' +
       APPS.filter((a) => a.start && a.cmd !== '@settings').map((a) => row(icon(a), esc(a.name), esc(a.cmd === '@camera' ? 'Kamera tablet' : a.cmd.split(' ')[0]), '<button class="btn" data-open="' + esc(a.cmd) + '">Buka</button>')).join('') + '</div>' +
-      '<h3>Tambah aplikasi</h3><div class="card">' + row(SI('<path d="M12 5v14M5 12h14"/>'), 'Pasang program Linux lain', 'Lewat Terminal, misalnya sudo apt install gimp', '<button class="btn" data-open="xfce4-terminal">Terminal</button>') + '</div>';
+      kartuPaket() + '<h3>Tambah aplikasi</h3><div class="card">' + row(SI('<path d="M12 5v14M5 12h14"/>'), 'Pasang program Linux lain', 'Lewat Terminal, misalnya sudo apt install gimp', '<button class="btn" data-open="xfce4-terminal">Terminal</button>') + '</div>';
   } else if (p === 'tentang') {
     let ver = '';
     try { ver = A.version ? A.version() : ''; } catch (e) { }
@@ -533,6 +569,8 @@ $('setMain').addEventListener('click', (e) => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.skala) { skala = t.dataset.skala; S = SCALES[skala]; store.set('skala', skala); renderPage('sistem'); toast('Ukuran tampilan diganti, desktop dinyalakan ulang'); restartDesktop(); }
   else if (t.dataset.mesin) { mesin = t.dataset.mesin; store.set('mesin', mesin); cepatGagal = 0; renderPage('sistem'); if (rfb) rfb.disconnect(); }
+  else if (t.dataset.paket) { L.paketPasang(t.dataset.paket); setTimeout(pollPaket, 150); }
+  else if (t.dataset.paketHapus) { L.paketHapus(t.dataset.paketHapus); }
   else if (t.dataset.sentuh) { sentuh = t.dataset.sentuh; store.set('sentuh', sentuh); renderPage('sistem'); }
   else if (t.dataset.tema) { theme = t.dataset.tema; store.set('tema', theme); applyTheme(true); renderPage('personal'); }
   else if (t.dataset.wall) { wall = t.dataset.wall; store.set('wallpaper', wall); applyTheme(true); renderPage('personal'); }
