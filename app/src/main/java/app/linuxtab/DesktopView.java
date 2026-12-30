@@ -161,6 +161,8 @@ final class DesktopView extends GLSurfaceView implements GLSurfaceView.Renderer,
             ((java.nio.Buffer) b).position((r[i + 1] * w + r[i]) * 4);
             GLES30.glTexSubImage2D(GLES30.GL_TEXTURE_2D, 0, r[i], r[i + 1], r[i + 2], r[i + 3], GLES30.GL_RGBA, GLES30.GL_UNSIGNED_BYTE, b);
         }
+        VncClient v = vnc;
+        if (v != null) v.lanjut();
         // Perbandingan sisi dijaga, sama seperti hitungan di layar.js
         float s = Math.min((float) vw / w, (float) vh / h);
         int dw = Math.round(w * s), dh = Math.round(h * s);

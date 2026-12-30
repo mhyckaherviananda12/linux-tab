@@ -1,4 +1,6 @@
 # Sebelum aplikasi dibuka. Pertama uji pemasangan sungguhan memakai Linux tiruan yang kecil, lalu siapkan server layar di komputer uji.
+# Layar kecil, karena GPU emulator dikerjakan prosesor
+adb shell wm size 1280x900; adb shell wm density 160; adb shell settings put global animator_duration_scale 1
 RA() { adb shell "run-as $PKG sh -c '$1'"; }
 W=$(mktemp -d); mkdir -p "$W/d/usr/bin" "$W/d/root/.config" "$W/d/etc" "$W/d/usr/lib/x"
 echo satu > "$W/d/etc/isi"; echo bawaan > "$W/d/root/.config/a"; head -c 40000000 /dev/urandom > "$W/d/usr/lib/x/besar"; ln "$W/d/etc/isi" "$W/d/usr/bin/keras"

@@ -19,7 +19,7 @@ final class VncClient {
         /** Ukuran layar diketahui atau berubah. fb berisi piksel B G R X, baris demi baris. */
         void onSize(VncClient dari, int w, int h, ByteBuffer fb);
         void onDirty(int x, int y, int w, int h);
-        /** Satu pembaruan selesai diterima. */
+        /** Satu pembaruan selesai diterima. Panggil lanjut() setelah gambarnya diambil, supaya tidak tercampur dengan yang berikutnya. */
         void onFrame();
         void onCursor(int w, int h, int hx, int hy, int[] argb);
         void onClosed(VncClient dari, String why);
@@ -29,7 +29,7 @@ final class VncClient {
     private final String host;
     private final int port;
     private volatile SocketChannel ch;
-    private volatile boolean closed, paused, asked;
+    private volatile boolean closed, paused, menunggu;
     private final ByteBuffer in = ByteBuffer.allocateDirect(64 << 10).order(ByteOrder.BIG_ENDIAN);
     private ByteBuffer stage = ByteBuffer.allocateDirect(1 << 20);
     private ByteBuffer fb;
@@ -59,6 +59,7 @@ final class VncClient {
     void setPaused(boolean p) {
         if (paused == p) return;
         paused = p;
+        menunggu = false;
         if (!p) try { request(false); } catch (IOException ignored) { }
     }
 
@@ -131,6 +132,7 @@ final class VncClient {
         for (int x : enc) e.putInt(x);
         send(e);
         resize(w, h);
+        pointer(w - 1, h - 1, 0); // tanpa ini server menggambar kursornya sendiri di layar sampai mouse pertama kali bergerak
 
         while (!closed) {
             int t = u8();
@@ -150,8 +152,7 @@ final class VncClient {
     }
 
     private void request(boolean incremental) throws IOException {
-        if (paused) { asked = false; return; }
-        asked = true;
+        if (paused) return;
         send(buf(10).put((byte) 3).put((byte) (incremental ? 1 : 0)).putShort((short) 0).putShort((short) 0)
                 .putShort((short) W).putShort((short) H));
     }
@@ -159,8 +160,6 @@ final class VncClient {
     private void update() throws IOException {
         skip(1);
         int n = u16();
-        // Minta pembaruan berikutnya sekarang juga, supaya server bisa menyiapkannya sambil yang ini diterima
-        request(true);
         boolean drew = false;
         for (int i = 0; i < n; i++) {
             int x = u16(), y = u16(), w = u16(), h = u16(), enc = s32();
@@ -170,7 +169,14 @@ final class VncClient {
             else if (enc == -223) { resize(w, h); drew = true; }
             else throw new IOException("sandi layar tidak dikenal " + enc);
         }
-        if (drew) l.onFrame();
+        if (drew) { menunggu = true; l.onFrame(); } else request(true);
+    }
+
+    /** Gambar terakhir sudah dipakai, minta yang berikutnya. Server mengirim semua perubahan yang terkumpul sejak itu. */
+    void lanjut() {
+        if (!menunggu) return;
+        menunggu = false;
+        try { request(true); } catch (IOException ignored) { }
     }
 
     private void check(int x, int y, int w, int h) throws IOException {

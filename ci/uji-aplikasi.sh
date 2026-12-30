@@ -33,17 +33,18 @@ wmctrl -r :ACTIVE: -b remove,maximized_vert,maximized_horz; sleep 1; jendela
 (ffplay -v quiet -f lavfi -i "testsrc2=size=1200x700:rate=60,scroll=horizontal=0.01" -left 100 -top 80 > /dev/null 2>&1 &); sleep 3
 HAL='(async()=>{const a=JSON.parse(Linux.layarInfo()),t0=performance.now();let l=t0,n=0,lama=0;await new Promise(r=>{let k=0;const f=t=>{const d=performance.now()-l;l=performance.now();n++;if(d>50)lama++;if(++k%20===1)document.getElementById("bStart").click();if(l-t0<4000)requestAnimationFrame(f);else r();};requestAnimationFrame(f);});const b=JSON.parse(Linux.layarInfo()),s=(performance.now()-t0)/1000;return JSON.stringify({halaman:Math.round(n/s),patah:lama,layar:Math.round((b.gambar-a.gambar)/s),gpu_ms:+((b.ms*b.gambar-a.ms*a.gambar)/Math.max(1,b.gambar-a.gambar)).toFixed(1)})})()'
 C=$(js "$HAL"); catat "INFO   mesin cepat $C"; layar 14_beban
-js "store_uji=localStorage.setItem('mhyos.mesin','\"cadangan\"');'ok'" >/dev/null
-adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 6; sambung_devtools
+MESIN() { js "document.getElementById('bSetFoot').click();document.querySelector('[data-mesin=$1]').click();document.getElementById('setClose').click();'ok'" >/dev/null; sleep 3; }
+MESIN cadangan
 tunggu_js "!!document.querySelector('#desk canvas') && !document.documentElement.classList.contains('langsung')" 30 && lulus "mesin gambar cadangan (noVNC) tetap jalan" || gagal "mesin gambar cadangan"
 sleep 2; D=$(js "$HAL"); catat "INFO   mesin lama $D"; layar 15_cadangan
 pkill ffplay
-js "localStorage.setItem('mhyos.mesin','\"cepat\"');'ok'" >/dev/null
-adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 6; sambung_devtools
+MESIN cepat
 tunggu_js "document.documentElement.classList.contains('langsung')" 30 && lulus "kembali ke mesin cepat" || gagal "kembali ke mesin cepat"
 
 # Pindah aplikasi lalu kembali, layar harus tampil lagi
 adb shell input keyevent KEYCODE_HOME; sleep 3; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 4; layar 16_kembali
 E=$(WARNA $OUT/16_kembali.png 60 60); [ "$E" = "32 96 192" ] && lulus "layar tampil lagi setelah pindah aplikasi" || gagal "layar hilang setelah pindah aplikasi ($E)"
-js "document.getElementById('bStart').click();'ok'" >/dev/null; sleep 1; layar 17_start
+js "document.getElementById('bStart').click();'ok'" >/dev/null; sleep 3; layar 17_start
+periksa "Start terbuka" "(e=>getComputedStyle(e).opacity+getComputedStyle(e).visibility)(document.getElementById('start'))" '^1visible$'
+F=$(WARNA $OUT/17_start.png 560 560); python3 -c "import sys;r=list(map(int,'$F'.split()));sys.exit(0 if min(r)>200 else 1)" && lulus "Start tampil di atas layar Linux ($F)" || gagal "Start tidak tergambar ($F)"
 js "document.getElementById('bStart').click();'ok'" >/dev/null

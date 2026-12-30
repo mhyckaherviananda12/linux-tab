@@ -186,7 +186,10 @@ echo "mhyos-tema terang aurora" > "$W/run/cmd.fifo"; sleep 3
 echo "xfce4-appfinder" > "$W/run/cmd.fifo"; sleep 6; snap program-lain; PE pkill -f '[x]fce4-appfinder' </dev/null
 # Aplikasi Kamera memotret dengan tombol spasi, foto tersimpan di ~/Gambar
 echo "mhyos-kamera" > "$W/run/cmd.fifo"; sleep 8
+for coba in 1 2 3; do
 PE bash -c 'xdotool search --class mhyos-kamera | head -1 | xargs -I{} xdotool windowactivate --sync {} key space; sleep 2; ls -la /sdcard/DCIM/MhyOs /root/Gambar' > "$SH/foto.log" 2>&1 </dev/null
+grep -q "cannot stat shared object" "$SH/foto.log" || break
+done
 ls "$W/rootfs/sdcard/DCIM/MhyOs"/Foto_*.jpg "$W/rootfs/root/Gambar"/Foto_*.jpg 2>/dev/null | grep -q Foto_ && lulus "Kamera memotret dan menyimpan foto" || gagal "Kamera tidak menyimpan foto (lihat foto.log)"
 PE pkill -f '[m]hyos-kamera' </dev/null
 PE python3 -c "import tkinter, sys; print('python', sys.version.split()[0])" >> "$HASIL" 2>&1 && lulus "Python dan tkinter tersedia" || gagal "Python atau tkinter bermasalah"
