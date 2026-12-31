@@ -1,0 +1,793 @@
++++ dirname rootfs/ambil-dasar.sh
+++ cd rootfs
+++ pwd
++ HERE=/home/runner/work/linux-tab/linux-tab/rootfs
++ export OUT=/home/runner/work/linux-tab/linux-tab/out
++ OUT=/home/runner/work/linux-tab/linux-tab/out
++ mkdir -p /home/runner/work/linux-tab/linux-tab/out
+++ python3 -c 'import json;print(json.load(open('\''/home/runner/work/linux-tab/linux-tab/rootfs/dasar.json'\''))['\''versi'\''])'
++ V=2
++ TAG=dasar-2
++ gh release view dasar-2 --json assets --jq '.assets[].name'
++ grep -q '^dasar.json$'
++ gh release download dasar-2 -D /home/runner/work/linux-tab/linux-tab/out --clobber
++ python3 - /home/runner/work/linux-tab/linux-tab/out
++++ dirname rootfs/build-overlay.sh
+++ cd rootfs
+++ pwd
++ HERE=/home/runner/work/linux-tab/linux-tab/rootfs
++ OUT=/home/runner/work/linux-tab/linux-tab/out
++ R=/home/runner/work/linux-tab/linux-tab/rootfs-build
++ L=/home/runner/work/linux-tab/linux-tab/lapisan
++ sudo rm -rf /home/runner/work/linux-tab/linux-tab/rootfs-build /home/runner/work/linux-tab/linux-tab/lapisan
++ mkdir -p /home/runner/work/linux-tab/linux-tab/rootfs-build /home/runner/work/linux-tab/linux-tab/lapisan
++ sudo tar --numeric-owner '--exclude=./dev/*' -xJf /home/runner/work/linux-tab/linux-tab/out/rootfs.tar.xz -C /home/runner/work/linux-tab/linux-tab/rootfs-build
++ sudo mkdir -p /home/runner/work/linux-tab/linux-tab/rootfs-build/dev
++ sudo mount --bind /dev /home/runner/work/linux-tab/linux-tab/rootfs-build/dev
++ sudo mount -t proc proc /home/runner/work/linux-tab/linux-tab/rootfs-build/proc
++ cp -a /home/runner/work/linux-tab/linux-tab/rootfs/overlay/. /home/runner/work/linux-tab/linux-tab/lapisan/
++ sudo cp /etc/resolv.conf /home/runner/work/linux-tab/linux-tab/rootfs-build/etc/resolv.conf
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build bash -c 'apt-get update -q && rm -f /var/cache/apt/archives/*.deb && apt-get install -y -q --no-install-recommends --download-only pulseaudio pulseaudio-utils libasound2-plugins xournalpp mypaint'
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+Get:3 http://deb.debian.org/debian bookworm/main Translation-en [6107 kB]
+Fetched 14.9 MB in 1s (13.5 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libfftw3-single3 libjson-c5 liblua5.3-0 libmypaint-1.5-1 libmypaint-common
+  libportaudio2 libportaudiocpp0 libpulsedsp librsvg2-bin libspeexdsp1 libtdb1
+  libwrap0 libzip4 mypaint-brushes mypaint-data
+Suggested packages:
+  libfftw3-bin libfftw3-dev pavumeter pavucontrol paprefs avahi-daemon
+  texlive-base texlive-latex-extra
+Recommended packages:
+  mypaint-data-extras rtkit default-logind | logind dbus-user-session lua-lgi
+The following NEW packages will be installed:
+  libasound2-plugins libfftw3-single3 libjson-c5 liblua5.3-0 libmypaint-1.5-1
+  libmypaint-common libportaudio2 libportaudiocpp0 libpulsedsp librsvg2-bin
+  libspeexdsp1 libtdb1 libwrap0 libzip4 mypaint mypaint-brushes mypaint-data
+  pulseaudio pulseaudio-utils xournalpp
+0 upgraded, 20 newly installed, 0 to remove and 0 not upgraded.
+Need to get 7731 kB of archives.
+After this operation, 40.5 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian bookworm/main arm64 libfftw3-single3 arm64 3.3.10-1 [494 kB]
+Get:2 http://deb.debian.org/debian bookworm/main arm64 libspeexdsp1 arm64 1.2.1-1 [35.8 kB]
+Get:3 http://deb.debian.org/debian bookworm/main arm64 libtdb1 arm64 1.4.8-2 [43.6 kB]
+Get:4 http://deb.debian.org/debian bookworm/main arm64 libwrap0 arm64 7.6.q-32 [54.7 kB]
+Get:5 http://deb.debian.org/debian bookworm/main arm64 libasound2-plugins arm64 1.2.7.1-1 [72.0 kB]
+Get:6 http://deb.debian.org/debian bookworm/main arm64 libpulsedsp arm64 16.1+dfsg1-2+b1 [35.4 kB]
+Get:7 http://deb.debian.org/debian bookworm/main arm64 pulseaudio-utils arm64 16.1+dfsg1-2+b1 [83.3 kB]
+Get:8 http://deb.debian.org/debian bookworm/main arm64 pulseaudio arm64 16.1+dfsg1-2+b1 [1045 kB]
+Get:9 http://deb.debian.org/debian bookworm/main arm64 libjson-c5 arm64 0.16-2 [42.9 kB]
+Get:10 http://deb.debian.org/debian bookworm/main arm64 liblua5.3-0 arm64 5.3.6-2 [110 kB]
+Get:11 http://deb.debian.org/debian bookworm/main arm64 libmypaint-common all 1.6.0-2 [140 kB]
+Get:12 http://deb.debian.org/debian bookworm/main arm64 libmypaint-1.5-1 arm64 1.6.0-2 [44.2 kB]
+Get:13 http://deb.debian.org/debian bookworm/main arm64 libportaudio2 arm64 19.6.0-1.2 [61.2 kB]
+Get:14 http://deb.debian.org/debian bookworm/main arm64 libportaudiocpp0 arm64 19.6.0-1.2 [18.4 kB]
+Get:15 http://deb.debian.org/debian bookworm/main arm64 librsvg2-bin arm64 2.54.7+dfsg-1~deb12u1 [1409 kB]
+Get:16 http://deb.debian.org/debian bookworm/main arm64 libzip4 arm64 1.7.3-1+b1 [53.2 kB]
+Get:17 http://deb.debian.org/debian bookworm/main arm64 mypaint-data all 2.0.1-9 [742 kB]
+Get:18 http://deb.debian.org/debian bookworm/main arm64 mypaint-brushes all 2.0.2+ds1-1 [1500 kB]
+Get:19 http://deb.debian.org/debian bookworm/main arm64 mypaint arm64 2.0.1-9 [673 kB]
+Get:20 http://deb.debian.org/debian bookworm/main arm64 xournalpp arm64 1.1.3-1 [1074 kB]
+Fetched 7731 kB in 1s (10.9 MB/s)
+Download complete and in download only mode
++ mkdir -p debs
++ cp /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libasound2-plugins_1.2.7.1-1_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libfftw3-single3_3.3.10-1_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libjson-c5_0.16-2_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/liblua5.3-0_5.3.6-2_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libmypaint-1.5-1_1.6.0-2_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libmypaint-common_1.6.0-2_all.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libportaudio2_19.6.0-1.2_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libportaudiocpp0_19.6.0-1.2_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libpulsedsp_16.1+dfsg1-2+b1_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/librsvg2-bin_2.54.7+dfsg-1~deb12u1_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libspeexdsp1_1.2.1-1_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libtdb1_1.4.8-2_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libwrap0_7.6.q-32_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/libzip4_1.7.3-1+b1_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/mypaint-brushes_2.0.2+ds1-1_all.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/mypaint-data_2.0.1-9_all.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/mypaint_2.0.1-9_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/pulseaudio-utils_16.1+dfsg1-2+b1_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/pulseaudio_16.1+dfsg1-2+b1_arm64.deb /home/runner/work/linux-tab/linux-tab/rootfs-build/var/cache/apt/archives/xournalpp_1.1.3-1_arm64.deb debs/
++ ls -la debs
+total 7600
+drwxr-xr-x  2 runner runner    4096 Dec 30 23:21 .
+drwxr-xr-x 11 runner runner    4096 Dec 30 23:21 ..
+-rw-r--r--  1 runner runner   71968 Dec 30 23:21 libasound2-plugins_1.2.7.1-1_arm64.deb
+-rw-r--r--  1 runner runner  493552 Dec 30 23:21 libfftw3-single3_3.3.10-1_arm64.deb
+-rw-r--r--  1 runner runner   42896 Dec 30 23:21 libjson-c5_0.16-2_arm64.deb
+-rw-r--r--  1 runner runner  110160 Dec 30 23:21 liblua5.3-0_5.3.6-2_arm64.deb
+-rw-r--r--  1 runner runner   44164 Dec 30 23:21 libmypaint-1.5-1_1.6.0-2_arm64.deb
+-rw-r--r--  1 runner runner  140436 Dec 30 23:21 libmypaint-common_1.6.0-2_all.deb
+-rw-r--r--  1 runner runner   61188 Dec 30 23:21 libportaudio2_19.6.0-1.2_arm64.deb
+-rw-r--r--  1 runner runner   18444 Dec 30 23:21 libportaudiocpp0_19.6.0-1.2_arm64.deb
+-rw-r--r--  1 runner runner   35436 Dec 30 23:21 libpulsedsp_16.1+dfsg1-2+b1_arm64.deb
+-rw-r--r--  1 runner runner 1409468 Dec 30 23:21 librsvg2-bin_2.54.7+dfsg-1~deb12u1_arm64.deb
+-rw-r--r--  1 runner runner   35776 Dec 30 23:21 libspeexdsp1_1.2.1-1_arm64.deb
+-rw-r--r--  1 runner runner   43604 Dec 30 23:21 libtdb1_1.4.8-2_arm64.deb
+-rw-r--r--  1 runner runner   54652 Dec 30 23:21 libwrap0_7.6.q-32_arm64.deb
+-rw-r--r--  1 runner runner   53156 Dec 30 23:21 libzip4_1.7.3-1+b1_arm64.deb
+-rw-r--r--  1 runner runner 1499880 Dec 30 23:21 mypaint-brushes_2.0.2+ds1-1_all.deb
+-rw-r--r--  1 runner runner  741500 Dec 30 23:21 mypaint-data_2.0.1-9_all.deb
+-rw-r--r--  1 runner runner  672600 Dec 30 23:21 mypaint_2.0.1-9_arm64.deb
+-rw-r--r--  1 runner runner   83340 Dec 30 23:21 pulseaudio-utils_16.1+dfsg1-2+b1_arm64.deb
+-rw-r--r--  1 runner runner 1044576 Dec 30 23:21 pulseaudio_16.1+dfsg1-2+b1_arm64.deb
+-rw-r--r--  1 runner runner 1074148 Dec 30 23:21 xournalpp_1.1.3-1_arm64.deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libasound2-plugins_1.2.7.1-1_arm64.deb Package
++ n=libasound2-plugins
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libasound2-plugins
++ grep -q 'ok installed'
++ dpkg-deb -x debs/libasound2-plugins_1.2.7.1-1_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libfftw3-single3_3.3.10-1_arm64.deb Package
++ n=libfftw3-single3
++ grep -q 'ok installed'
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libfftw3-single3
++ dpkg-deb -x debs/libfftw3-single3_3.3.10-1_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libjson-c5_0.16-2_arm64.deb Package
++ n=libjson-c5
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libjson-c5
++ grep -q 'ok installed'
++ dpkg-deb -x debs/libjson-c5_0.16-2_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/liblua5.3-0_5.3.6-2_arm64.deb Package
++ n=liblua5.3-0
++ grep -q 'ok installed'
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' liblua5.3-0
++ dpkg-deb -x debs/liblua5.3-0_5.3.6-2_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libmypaint-1.5-1_1.6.0-2_arm64.deb Package
++ n=libmypaint-1.5-1
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libmypaint-1.5-1
++ grep -q 'ok installed'
++ dpkg-deb -x debs/libmypaint-1.5-1_1.6.0-2_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libmypaint-common_1.6.0-2_all.deb Package
++ n=libmypaint-common
++ grep -q 'ok installed'
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libmypaint-common
++ dpkg-deb -x debs/libmypaint-common_1.6.0-2_all.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libportaudio2_19.6.0-1.2_arm64.deb Package
++ n=libportaudio2
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libportaudio2
++ grep -q 'ok installed'
++ dpkg-deb -x debs/libportaudio2_19.6.0-1.2_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libportaudiocpp0_19.6.0-1.2_arm64.deb Package
++ n=libportaudiocpp0
++ grep -q 'ok installed'
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libportaudiocpp0
++ dpkg-deb -x debs/libportaudiocpp0_19.6.0-1.2_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libpulsedsp_16.1+dfsg1-2+b1_arm64.deb Package
++ n=libpulsedsp
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libpulsedsp
++ grep -q 'ok installed'
++ dpkg-deb -x debs/libpulsedsp_16.1+dfsg1-2+b1_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/librsvg2-bin_2.54.7+dfsg-1~deb12u1_arm64.deb Package
++ n=librsvg2-bin
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' librsvg2-bin
++ grep -q 'ok installed'
++ dpkg-deb -x debs/librsvg2-bin_2.54.7+dfsg-1~deb12u1_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libspeexdsp1_1.2.1-1_arm64.deb Package
++ n=libspeexdsp1
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libspeexdsp1
++ grep -q 'ok installed'
++ dpkg-deb -x debs/libspeexdsp1_1.2.1-1_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libtdb1_1.4.8-2_arm64.deb Package
++ n=libtdb1
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libtdb1
++ grep -q 'ok installed'
++ dpkg-deb -x debs/libtdb1_1.4.8-2_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libwrap0_7.6.q-32_arm64.deb Package
++ n=libwrap0
++ grep -q 'ok installed'
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libwrap0
++ dpkg-deb -x debs/libwrap0_7.6.q-32_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/libzip4_1.7.3-1+b1_arm64.deb Package
++ n=libzip4
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' libzip4
++ grep -q 'ok installed'
++ dpkg-deb -x debs/libzip4_1.7.3-1+b1_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/mypaint-brushes_2.0.2+ds1-1_all.deb Package
++ n=mypaint-brushes
++ grep -q 'ok installed'
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' mypaint-brushes
++ dpkg-deb -x debs/mypaint-brushes_2.0.2+ds1-1_all.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/mypaint-data_2.0.1-9_all.deb Package
++ n=mypaint-data
++ grep -q 'ok installed'
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' mypaint-data
++ dpkg-deb -x debs/mypaint-data_2.0.1-9_all.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/mypaint_2.0.1-9_arm64.deb Package
++ n=mypaint
++ grep -q 'ok installed'
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' mypaint
++ dpkg-deb -x debs/mypaint_2.0.1-9_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/pulseaudio-utils_16.1+dfsg1-2+b1_arm64.deb Package
++ n=pulseaudio-utils
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' pulseaudio-utils
++ grep -q 'ok installed'
++ dpkg-deb -x debs/pulseaudio-utils_16.1+dfsg1-2+b1_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/pulseaudio_16.1+dfsg1-2+b1_arm64.deb Package
++ n=pulseaudio
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' pulseaudio
++ grep -q 'ok installed'
++ dpkg-deb -x debs/pulseaudio_16.1+dfsg1-2+b1_arm64.deb isi-deb
++ for d in debs/*.deb
+++ dpkg-deb -f debs/xournalpp_1.1.3-1_arm64.deb Package
++ n=xournalpp
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build dpkg-query -W '-f=${Status}' xournalpp
++ grep -q 'ok installed'
++ dpkg-deb -x debs/xournalpp_1.1.3-1_arm64.deb isi-deb
++ rm -rf isi-deb/usr/share/doc isi-deb/usr/share/man isi-deb/usr/share/info isi-deb/usr/share/lintian isi-deb/usr/share/bash-completion isi-deb/usr/share/zsh isi-deb/usr/share/help isi-deb/usr/share/metainfo isi-deb/etc/init.d isi-deb/etc/xdg isi-deb/etc/dbus-1 isi-deb/etc/apparmor.d isi-deb/lib/systemd isi-deb/usr/lib/systemd isi-deb/lib/udev
++ find isi-deb/usr/share/locale -mindepth 1 -maxdepth 1 '!' -name id '!' -name 'en*' -exec rm -rf '{}' +
++ rm -rf 'isi-deb/usr/share/mypaint-data/*/backgrounds/01_kevin*' 'isi-deb/usr/share/mypaint-data/*/backgrounds/02_check1.png*'
++ for f in lib bin sbin
++ '[' -d isi-deb/lib ']'
++ mkdir -p isi-deb/usr/lib
++ cp -a isi-deb/lib/. isi-deb/usr/lib/
++ rm -rf isi-deb/lib
++ for f in lib bin sbin
++ '[' -d isi-deb/bin ']'
++ for f in lib bin sbin
++ '[' -d isi-deb/sbin ']'
++ rm -rf isi-deb/usr/lib/systemd isi-deb/usr/lib/udev isi-deb/var
++ cp -a -n isi-deb/. /home/runner/work/linux-tab/linux-tab/lapisan/
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
++ ls /home/runner/work/linux-tab/linux-tab/lapisan
+etc
+root
+usr
++ du -sh isi-deb
+33M	isi-deb
++ TV=3.2.1
++ curl -fsSL -o turbo.deb https://github.com/TurboVNC/turbovnc/releases/download/3.2.1/turbovnc_3.2.1_arm64.deb
++ dpkg-deb -x turbo.deb isi-turbo
++ install -m 755 isi-turbo/opt/TurboVNC/bin/Xvnc /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/Xturbo
++ mkdir -p /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/share/lisensi
++ cp isi-turbo/usr/share/doc/turbovnc-3.2.1/LICENSE.txt /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/share/lisensi/turbovnc.txt
++ strip /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/Xturbo
++ chmod +x /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/Xturbo /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/arduino-ide /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/codium /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/groups /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/mhyos-buka /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/mhyos-cetak /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/mhyos-kamera /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/mhyos-tema /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/mhyos-uji-cetak /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/mypaint /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/serialbridge /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/start-desktop /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/start-x /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/bin/winlist
++ chmod 755 /home/runner/work/linux-tab/linux-tab/lapisan/usr/lib/cups/backend/mhyos
++ . /home/runner/work/linux-tab/linux-tab/rootfs-build/etc/linuxtab-tema
+++ GTK=Fluent-round-Light
+++ GTK_DARK=Fluent-round-Dark
+++ ICON=Fluent
+++ ICON_DARK=Fluent-dark
+++ CURSOR=Fluent-cursors
+++ grep -rl '@GTK@\|@ICON@\|@CURSOR@' /home/runner/work/linux-tab/linux-tab/lapisan/root
++ for f in $(grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$L/root")
++ sed -i 's/@GTK@/Fluent-round-Light/g; s/@ICON@/Fluent/g; s/@CURSOR@/Fluent-cursors/g' /home/runner/work/linux-tab/linux-tab/lapisan/root/.icons/default/index.theme
++ for f in $(grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$L/root")
++ sed -i 's/@GTK@/Fluent-round-Light/g; s/@ICON@/Fluent/g; s/@CURSOR@/Fluent-cursors/g' /home/runner/work/linux-tab/linux-tab/lapisan/root/.config/gtk-3.0/settings.ini
++ for f in $(grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$L/root")
++ sed -i 's/@GTK@/Fluent-round-Light/g; s/@ICON@/Fluent/g; s/@CURSOR@/Fluent-cursors/g' /home/runner/work/linux-tab/linux-tab/lapisan/root/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml
++ for f in $(grep -rl '@GTK@\|@ICON@\|@CURSOR@' "$L/root")
++ sed -i 's/@GTK@/Fluent-round-Light/g; s/@ICON@/Fluent/g; s/@CURSOR@/Fluent-cursors/g' /home/runner/work/linux-tab/linux-tab/lapisan/root/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
++ python3 -c 'import numpy, PIL'
++ sudo apt-get install -y python3-numpy python3-pil
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libblas3 libimagequant0 liblapack3 libraqm0 python3-olefile
+Suggested packages:
+  python3-pytest python-pil-doc
+The following NEW packages will be installed:
+  libblas3 libimagequant0 liblapack3 libraqm0 python3-numpy python3-olefile
+  python3-pil
+0 upgraded, 7 newly installed, 0 to remove and 1 not upgraded.
+Need to get 6483 kB of archives.
+After this operation, 27.7 MB of additional disk space will be used.
+Get:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libblas3 arm64 3.12.0-3build1.1 [144 kB]
+Get:2 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libimagequant0 arm64 2.18.0-1build1 [37.1 kB]
+Get:3 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 liblapack3 arm64 3.12.0-3build1.1 [2241 kB]
+Get:4 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libraqm0 arm64 0.10.1-1build1 [14.7 kB]
+Get:5 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 python3-numpy arm64 1:1.26.4+ds-6ubuntu1 [3565 kB]
+Get:6 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 python3-olefile all 0.46-3 [33.8 kB]
+Get:7 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3-pil arm64 10.2.0-1ubuntu1.5 [447 kB]
+Fetched 6483 kB in 1s (5337 kB/s)
+Selecting previously unselected package libblas3:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 220464 files and directories currently installed.)
+Preparing to unpack .../0-libblas3_3.12.0-3build1.1_arm64.deb ...
+Unpacking libblas3:arm64 (3.12.0-3build1.1) ...
+Selecting previously unselected package libimagequant0:arm64.
+Preparing to unpack .../1-libimagequant0_2.18.0-1build1_arm64.deb ...
+Unpacking libimagequant0:arm64 (2.18.0-1build1) ...
+Selecting previously unselected package liblapack3:arm64.
+Preparing to unpack .../2-liblapack3_3.12.0-3build1.1_arm64.deb ...
+Unpacking liblapack3:arm64 (3.12.0-3build1.1) ...
+Selecting previously unselected package libraqm0:arm64.
+Preparing to unpack .../3-libraqm0_0.10.1-1build1_arm64.deb ...
+Unpacking libraqm0:arm64 (0.10.1-1build1) ...
+Selecting previously unselected package python3-numpy.
+Preparing to unpack .../4-python3-numpy_1%3a1.26.4+ds-6ubuntu1_arm64.deb ...
+Unpacking python3-numpy (1:1.26.4+ds-6ubuntu1) ...
+Selecting previously unselected package python3-olefile.
+Preparing to unpack .../5-python3-olefile_0.46-3_all.deb ...
+Unpacking python3-olefile (0.46-3) ...
+Selecting previously unselected package python3-pil:arm64.
+Preparing to unpack .../6-python3-pil_10.2.0-1ubuntu1.5_arm64.deb ...
+Unpacking python3-pil:arm64 (10.2.0-1ubuntu1.5) ...
+Setting up python3-olefile (0.46-3) ...
+Setting up libblas3:arm64 (3.12.0-3build1.1) ...
+update-alternatives: using /usr/lib/aarch64-linux-gnu/blas/libblas.so.3 to provide /usr/lib/aarch64-linux-gnu/libblas.so.3 (libblas.so.3-aarch64-linux-gnu) in auto mode
+Setting up libraqm0:arm64 (0.10.1-1build1) ...
+Setting up libimagequant0:arm64 (2.18.0-1build1) ...
+Setting up liblapack3:arm64 (3.12.0-3build1.1) ...
+update-alternatives: using /usr/lib/aarch64-linux-gnu/lapack/liblapack.so.3 to provide /usr/lib/aarch64-linux-gnu/liblapack.so.3 (liblapack.so.3-aarch64-linux-gnu) in auto mode
+Setting up python3-pil:arm64 (10.2.0-1ubuntu1.5) ...
+Setting up python3-numpy (1:1.26.4+ds-6ubuntu1) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Not building database; man-db/auto-update is not 'true'.
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ python3 /home/runner/work/linux-tab/linux-tab/rootfs/make-wallpaper.py /tmp/wallpapers 2560 1600
+wallpaper aurora
+wallpaper senja
+wallpaper laut
+wallpaper malam
++ mkdir -p /home/runner/work/linux-tab/linux-tab/lapisan/usr/share/backgrounds /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/lib
++ cp /tmp/wallpapers/mhyos-aurora-kecil.jpg /tmp/wallpapers/mhyos-aurora.jpg /tmp/wallpapers/mhyos-laut-kecil.jpg /tmp/wallpapers/mhyos-laut.jpg /tmp/wallpapers/mhyos-malam-kecil.jpg /tmp/wallpapers/mhyos-malam.jpg /tmp/wallpapers/mhyos-senja-kecil.jpg /tmp/wallpapers/mhyos-senja.jpg /home/runner/work/linux-tab/linux-tab/lapisan/usr/share/backgrounds/
++ ln -sf mhyos-aurora.jpg /home/runner/work/linux-tab/linux-tab/lapisan/usr/share/backgrounds/linuxtab.png
++ sudo cp -a /home/runner/work/linux-tab/linux-tab/lapisan/usr /home/runner/work/linux-tab/linux-tab/lapisan/etc /home/runner/work/linux-tab/linux-tab/rootfs-build/
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build ldd /usr/local/bin/Xturbo /usr/bin/xournalpp /usr/bin/pulseaudio
++ tee ldd.txt
+/usr/local/bin/Xturbo:
+	linux-vdso.so.1 (0x0000fff1baa8c000)
+	libXau.so.6 => /lib/aarch64-linux-gnu/libXau.so.6 (0x0000fff1baa30000)
+	libXdmcp.so.6 => /lib/aarch64-linux-gnu/libXdmcp.so.6 (0x0000fff1baa10000)
+	libXfont2.so.2 => /lib/aarch64-linux-gnu/libXfont2.so.2 (0x0000fff1ba9c0000)
+	libpixman-1.so.0 => /lib/aarch64-linux-gnu/libpixman-1.so.0 (0x0000fff1ba900000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000fff1ba850000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000fff1ba820000)
+	libpam.so.0 => /lib/aarch64-linux-gnu/libpam.so.0 (0x0000fff1ba7f0000)
+	libxshmfence.so.1 => /lib/aarch64-linux-gnu/libxshmfence.so.1 (0x0000fff1ba7d0000)
+	libgbm.so.1 => /lib/aarch64-linux-gnu/libgbm.so.1 (0x0000fff1ba7a0000)
+	librt.so.1 => /lib/aarch64-linux-gnu/librt.so.1 (0x0000fff1ba770000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000fff1ba740000)
+	libGL.so.1 => /lib/aarch64-linux-gnu/libGL.so.1 (0x0000fff1ba640000)
+	libSM.so.6 => /lib/aarch64-linux-gnu/libSM.so.6 (0x0000fff1ba620000)
+	libICE.so.6 => /lib/aarch64-linux-gnu/libICE.so.6 (0x0000fff1ba5f0000)
+	libX11.so.6 => /lib/aarch64-linux-gnu/libX11.so.6 (0x0000fff1ba490000)
+	libXext.so.6 => /lib/aarch64-linux-gnu/libXext.so.6 (0x0000fff1ba450000)
+	libdrm.so.2 => /lib/aarch64-linux-gnu/libdrm.so.2 (0x0000fff1ba410000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000fff1ba260000)
+	/lib/ld-linux-aarch64.so.1 (0x0000fff1baa50000)
+	libbsd.so.0 => /lib/aarch64-linux-gnu/libbsd.so.0 (0x0000fff1ba220000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000fff1ba1e0000)
+	libbz2.so.1.0 => /lib/aarch64-linux-gnu/libbz2.so.1.0 (0x0000fff1ba1b0000)
+	libfontenc.so.1 => /lib/aarch64-linux-gnu/libfontenc.so.1 (0x0000fff1ba190000)
+	libfreetype.so.6 => /lib/aarch64-linux-gnu/libfreetype.so.6 (0x0000fff1ba0b0000)
+	libaudit.so.1 => /lib/aarch64-linux-gnu/libaudit.so.1 (0x0000fff1ba060000)
+	libwayland-server.so.0 => /lib/aarch64-linux-gnu/libwayland-server.so.0 (0x0000fff1ba020000)
+	libexpat.so.1 => /lib/aarch64-linux-gnu/libexpat.so.1 (0x0000fff1b9fd0000)
+	libGLdispatch.so.0 => /lib/aarch64-linux-gnu/libGLdispatch.so.0 (0x0000fff1b9e40000)
+	libGLX.so.0 => /lib/aarch64-linux-gnu/libGLX.so.0 (0x0000fff1b9de0000)
+	libuuid.so.1 => /lib/aarch64-linux-gnu/libuuid.so.1 (0x0000fff1b9db0000)
+	libxcb.so.1 => /lib/aarch64-linux-gnu/libxcb.so.1 (0x0000fff1b9d60000)
+	libmd.so.0 => /lib/aarch64-linux-gnu/libmd.so.0 (0x0000fff1b9d30000)
+	libpng16.so.16 => /lib/aarch64-linux-gnu/libpng16.so.16 (0x0000fff1b9cd0000)
+	libbrotlidec.so.1 => /lib/aarch64-linux-gnu/libbrotlidec.so.1 (0x0000fff1b9ca0000)
+	libcap-ng.so.0 => /lib/aarch64-linux-gnu/libcap-ng.so.0 (0x0000fff1b9c70000)
+	libffi.so.8 => /lib/aarch64-linux-gnu/libffi.so.8 (0x0000fff1b9c40000)
+	libbrotlicommon.so.1 => /lib/aarch64-linux-gnu/libbrotlicommon.so.1 (0x0000fff1b9c00000)
+/usr/bin/xournalpp:
+	linux-vdso.so.1 (0x0000ff6bd6d5d000)
+	libX11.so.6 => /lib/aarch64-linux-gnu/libX11.so.6 (0x0000ff6bd6950000)
+	libXi.so.6 => /lib/aarch64-linux-gnu/libXi.so.6 (0x0000ff6bd6920000)
+	libglib-2.0.so.0 => /lib/aarch64-linux-gnu/libglib-2.0.so.0 (0x0000ff6bd67c0000)
+	libgtk-3.so.0 => /lib/aarch64-linux-gnu/libgtk-3.so.0 (0x0000ff6bd5f60000)
+	libgdk-3.so.0 => /lib/aarch64-linux-gnu/libgdk-3.so.0 (0x0000ff6bd5e30000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000ff6bd5df0000)
+	libpangocairo-1.0.so.0 => /lib/aarch64-linux-gnu/libpangocairo-1.0.so.0 (0x0000ff6bd5dc0000)
+	libpango-1.0.so.0 => /lib/aarch64-linux-gnu/libpango-1.0.so.0 (0x0000ff6bd5d30000)
+	libcairo.so.2 => /lib/aarch64-linux-gnu/libcairo.so.2 (0x0000ff6bd5c00000)
+	libgdk_pixbuf-2.0.so.0 => /lib/aarch64-linux-gnu/libgdk_pixbuf-2.0.so.0 (0x0000ff6bd5bb0000)
+	libgio-2.0.so.0 => /lib/aarch64-linux-gnu/libgio-2.0.so.0 (0x0000ff6bd59a0000)
+	libgobject-2.0.so.0 => /lib/aarch64-linux-gnu/libgobject-2.0.so.0 (0x0000ff6bd5920000)
+	libxml2.so.2 => /lib/aarch64-linux-gnu/libxml2.so.2 (0x0000ff6bd5760000)
+	libpoppler-glib.so.8 => /lib/aarch64-linux-gnu/libpoppler-glib.so.8 (0x0000ff6bd56d0000)
+	libzip.so.4 => /lib/aarch64-linux-gnu/libzip.so.4 (0x0000ff6bd56a0000)
+	libportaudiocpp.so.0 => /lib/aarch64-linux-gnu/libportaudiocpp.so.0 (0x0000ff6bd5680000)
+	libportaudio.so.2 => /lib/aarch64-linux-gnu/libportaudio.so.2 (0x0000ff6bd5640000)
+	libsndfile.so.1 => /lib/aarch64-linux-gnu/libsndfile.so.1 (0x0000ff6bd5590000)
+	liblua5.3.so.0 => /lib/aarch64-linux-gnu/liblua5.3.so.0 (0x0000ff6bd5530000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ff6bd5480000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ff6bd5260000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ff6bd5220000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ff6bd5070000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ff6bd6d10000)
+	libxcb.so.1 => /lib/aarch64-linux-gnu/libxcb.so.1 (0x0000ff6bd5020000)
+	libXext.so.6 => /lib/aarch64-linux-gnu/libXext.so.6 (0x0000ff6bd4fe0000)
+	libpcre2-8.so.0 => /lib/aarch64-linux-gnu/libpcre2-8.so.0 (0x0000ff6bd4f30000)
+	libgmodule-2.0.so.0 => /lib/aarch64-linux-gnu/libgmodule-2.0.so.0 (0x0000ff6bd4f00000)
+	libharfbuzz.so.0 => /lib/aarch64-linux-gnu/libharfbuzz.so.0 (0x0000ff6bd4de0000)
+	libpangoft2-1.0.so.0 => /lib/aarch64-linux-gnu/libpangoft2-1.0.so.0 (0x0000ff6bd4da0000)
+	libfontconfig.so.1 => /lib/aarch64-linux-gnu/libfontconfig.so.1 (0x0000ff6bd4d30000)
+	libfribidi.so.0 => /lib/aarch64-linux-gnu/libfribidi.so.0 (0x0000ff6bd4d00000)
+	libcairo-gobject.so.2 => /lib/aarch64-linux-gnu/libcairo-gobject.so.2 (0x0000ff6bd4cd0000)
+	libatk-1.0.so.0 => /lib/aarch64-linux-gnu/libatk-1.0.so.0 (0x0000ff6bd4c80000)
+	libepoxy.so.0 => /lib/aarch64-linux-gnu/libepoxy.so.0 (0x0000ff6bd4b20000)
+	libatk-bridge-2.0.so.0 => /lib/aarch64-linux-gnu/libatk-bridge-2.0.so.0 (0x0000ff6bd4ac0000)
+	libXfixes.so.3 => /lib/aarch64-linux-gnu/libXfixes.so.3 (0x0000ff6bd4a90000)
+	libxkbcommon.so.0 => /lib/aarch64-linux-gnu/libxkbcommon.so.0 (0x0000ff6bd4a20000)
+	libwayland-client.so.0 => /lib/aarch64-linux-gnu/libwayland-client.so.0 (0x0000ff6bd49f0000)
+	libwayland-cursor.so.0 => /lib/aarch64-linux-gnu/libwayland-cursor.so.0 (0x0000ff6bd49c0000)
+	libwayland-egl.so.1 => /lib/aarch64-linux-gnu/libwayland-egl.so.1 (0x0000ff6bd4990000)
+	libXcursor.so.1 => /lib/aarch64-linux-gnu/libXcursor.so.1 (0x0000ff6bd4970000)
+	libXdamage.so.1 => /lib/aarch64-linux-gnu/libXdamage.so.1 (0x0000ff6bd4940000)
+	libXcomposite.so.1 => /lib/aarch64-linux-gnu/libXcomposite.so.1 (0x0000ff6bd4920000)
+	libXrandr.so.2 => /lib/aarch64-linux-gnu/libXrandr.so.2 (0x0000ff6bd4900000)
+	libXinerama.so.1 => /lib/aarch64-linux-gnu/libXinerama.so.1 (0x0000ff6bd48e0000)
+	libthai.so.0 => /lib/aarch64-linux-gnu/libthai.so.0 (0x0000ff6bd48c0000)
+	libpixman-1.so.0 => /lib/aarch64-linux-gnu/libpixman-1.so.0 (0x0000ff6bd4800000)
+	libfreetype.so.6 => /lib/aarch64-linux-gnu/libfreetype.so.6 (0x0000ff6bd4720000)
+	libpng16.so.16 => /lib/aarch64-linux-gnu/libpng16.so.16 (0x0000ff6bd46c0000)
+	libxcb-shm.so.0 => /lib/aarch64-linux-gnu/libxcb-shm.so.0 (0x0000ff6bd4690000)
+	libxcb-render.so.0 => /lib/aarch64-linux-gnu/libxcb-render.so.0 (0x0000ff6bd4660000)
+	libXrender.so.1 => /lib/aarch64-linux-gnu/libXrender.so.1 (0x0000ff6bd4640000)
+	libjpeg.so.62 => /lib/aarch64-linux-gnu/libjpeg.so.62 (0x0000ff6bd45c0000)
+	libmount.so.1 => /lib/aarch64-linux-gnu/libmount.so.1 (0x0000ff6bd4530000)
+	libselinux.so.1 => /lib/aarch64-linux-gnu/libselinux.so.1 (0x0000ff6bd44e0000)
+	libffi.so.8 => /lib/aarch64-linux-gnu/libffi.so.8 (0x0000ff6bd44b0000)
+	libicuuc.so.72 => /lib/aarch64-linux-gnu/libicuuc.so.72 (0x0000ff6bd4290000)
+	liblzma.so.5 => /lib/aarch64-linux-gnu/liblzma.so.5 (0x0000ff6bd4240000)
+	libpoppler.so.126 => /lib/aarch64-linux-gnu/libpoppler.so.126 (0x0000ff6bd3eb0000)
+	libbz2.so.1.0 => /lib/aarch64-linux-gnu/libbz2.so.1.0 (0x0000ff6bd3e80000)
+	libcrypto.so.3 => /lib/aarch64-linux-gnu/libcrypto.so.3 (0x0000ff6bd3a20000)
+	libasound.so.2 => /lib/aarch64-linux-gnu/libasound.so.2 (0x0000ff6bd3900000)
+	libjack.so.0 => /lib/aarch64-linux-gnu/libjack.so.0 (0x0000ff6bd3890000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ff6bd3860000)
+	libFLAC.so.12 => /lib/aarch64-linux-gnu/libFLAC.so.12 (0x0000ff6bd37f0000)
+	libvorbis.so.0 => /lib/aarch64-linux-gnu/libvorbis.so.0 (0x0000ff6bd37b0000)
+	libvorbisenc.so.2 => /lib/aarch64-linux-gnu/libvorbisenc.so.2 (0x0000ff6bd36f0000)
+	libopus.so.0 => /lib/aarch64-linux-gnu/libopus.so.0 (0x0000ff6bd3670000)
+	libogg.so.0 => /lib/aarch64-linux-gnu/libogg.so.0 (0x0000ff6bd3640000)
+	libmpg123.so.0 => /lib/aarch64-linux-gnu/libmpg123.so.0 (0x0000ff6bd35d0000)
+	libmp3lame.so.0 => /lib/aarch64-linux-gnu/libmp3lame.so.0 (0x0000ff6bd3540000)
+	libXau.so.6 => /lib/aarch64-linux-gnu/libXau.so.6 (0x0000ff6bd3520000)
+	libXdmcp.so.6 => /lib/aarch64-linux-gnu/libXdmcp.so.6 (0x0000ff6bd3500000)
+	libgraphite2.so.3 => /lib/aarch64-linux-gnu/libgraphite2.so.3 (0x0000ff6bd34c0000)
+	libexpat.so.1 => /lib/aarch64-linux-gnu/libexpat.so.1 (0x0000ff6bd3470000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ff6bd3440000)
+	libatspi.so.0 => /lib/aarch64-linux-gnu/libatspi.so.0 (0x0000ff6bd33e0000)
+	libdbus-1.so.3 => /lib/aarch64-linux-gnu/libdbus-1.so.3 (0x0000ff6bd3360000)
+	libdatrie.so.1 => /lib/aarch64-linux-gnu/libdatrie.so.1 (0x0000ff6bd3330000)
+	libbrotlidec.so.1 => /lib/aarch64-linux-gnu/libbrotlidec.so.1 (0x0000ff6bd3300000)
+	libblkid.so.1 => /lib/aarch64-linux-gnu/libblkid.so.1 (0x0000ff6bd3280000)
+	libicudata.so.72 => /lib/aarch64-linux-gnu/libicudata.so.72 (0x0000ff6bd1490000)
+	libopenjp2.so.7 => /lib/aarch64-linux-gnu/libopenjp2.so.7 (0x0000ff6bd1410000)
+	liblcms2.so.2 => /lib/aarch64-linux-gnu/liblcms2.so.2 (0x0000ff6bd1390000)
+	libtiff.so.6 => /lib/aarch64-linux-gnu/libtiff.so.6 (0x0000ff6bd12e0000)
+	libnss3.so => /lib/aarch64-linux-gnu/libnss3.so (0x0000ff6bd1180000)
+	libsmime3.so => /lib/aarch64-linux-gnu/libsmime3.so (0x0000ff6bd1130000)
+	libplc4.so => /lib/aarch64-linux-gnu/libplc4.so (0x0000ff6bd1100000)
+	libnspr4.so => /lib/aarch64-linux-gnu/libnspr4.so (0x0000ff6bd10a0000)
+	libdb-5.3.so => /lib/aarch64-linux-gnu/libdb-5.3.so (0x0000ff6bd0ee0000)
+	libbsd.so.0 => /lib/aarch64-linux-gnu/libbsd.so.0 (0x0000ff6bd0ea0000)
+	libsystemd.so.0 => /lib/aarch64-linux-gnu/libsystemd.so.0 (0x0000ff6bd0db0000)
+	libbrotlicommon.so.1 => /lib/aarch64-linux-gnu/libbrotlicommon.so.1 (0x0000ff6bd0d70000)
+	libwebp.so.7 => /lib/aarch64-linux-gnu/libwebp.so.7 (0x0000ff6bd0cf0000)
+	libzstd.so.1 => /lib/aarch64-linux-gnu/libzstd.so.1 (0x0000ff6bd0c30000)
+	libLerc.so.4 => /lib/aarch64-linux-gnu/libLerc.so.4 (0x0000ff6bd0b80000)
+	libjbig.so.0 => /lib/aarch64-linux-gnu/libjbig.so.0 (0x0000ff6bd0b50000)
+	libdeflate.so.0 => /lib/aarch64-linux-gnu/libdeflate.so.0 (0x0000ff6bd0b10000)
+	libnssutil3.so => /lib/aarch64-linux-gnu/libnssutil3.so (0x0000ff6bd0ac0000)
+	libplds4.so => /lib/aarch64-linux-gnu/libplds4.so (0x0000ff6bd0a90000)
+	libmd.so.0 => /lib/aarch64-linux-gnu/libmd.so.0 (0x0000ff6bd0a60000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000ff6bd0a30000)
+	libgcrypt.so.20 => /lib/aarch64-linux-gnu/libgcrypt.so.20 (0x0000ff6bd0930000)
+	liblz4.so.1 => /lib/aarch64-linux-gnu/liblz4.so.1 (0x0000ff6bd08e0000)
+	libgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000ff6bd0890000)
+/usr/bin/pulseaudio:
+	linux-vdso.so.1 (0x0000ffa84169c000)
+	libpulsecore-16.1.so => /usr/lib/aarch64-linux-gnu/pulseaudio/libpulsecore-16.1.so (0x0000ffa841550000)
+	libpulsecommon-16.1.so => /usr/lib/aarch64-linux-gnu/pulseaudio/libpulsecommon-16.1.so (0x0000ffa8414b0000)
+	libpulse.so.0 => /lib/aarch64-linux-gnu/libpulse.so.0 (0x0000ffa841440000)
+	libltdl.so.7 => /lib/aarch64-linux-gnu/libltdl.so.7 (0x0000ffa841410000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000ffa8413e0000)
+	libdbus-1.so.3 => /lib/aarch64-linux-gnu/libdbus-1.so.3 (0x0000ffa841360000)
+	libsystemd.so.0 => /lib/aarch64-linux-gnu/libsystemd.so.0 (0x0000ffa841270000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffa8410c0000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffa841660000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffa841010000)
+	libsndfile.so.1 => /lib/aarch64-linux-gnu/libsndfile.so.1 (0x0000ffa840f60000)
+	libtdb.so.1 => /lib/aarch64-linux-gnu/libtdb.so.1 (0x0000ffa840f20000)
+	liborc-0.4.so.0 => /lib/aarch64-linux-gnu/liborc-0.4.so.0 (0x0000ffa840e60000)
+	libsoxr.so.0 => /lib/aarch64-linux-gnu/libsoxr.so.0 (0x0000ffa840df0000)
+	libspeexdsp.so.1 => /lib/aarch64-linux-gnu/libspeexdsp.so.1 (0x0000ffa840dc0000)
+	libX11-xcb.so.1 => /lib/aarch64-linux-gnu/libX11-xcb.so.1 (0x0000ffa840d90000)
+	libX11.so.6 => /lib/aarch64-linux-gnu/libX11.so.6 (0x0000ffa840c30000)
+	libxcb.so.1 => /lib/aarch64-linux-gnu/libxcb.so.1 (0x0000ffa840be0000)
+	libwrap.so.0 => /lib/aarch64-linux-gnu/libwrap.so.0 (0x0000ffa840bb0000)
+	libasyncns.so.0 => /lib/aarch64-linux-gnu/libasyncns.so.0 (0x0000ffa840b80000)
+	libgcrypt.so.20 => /lib/aarch64-linux-gnu/libgcrypt.so.20 (0x0000ffa840a80000)
+	liblzma.so.5 => /lib/aarch64-linux-gnu/liblzma.so.5 (0x0000ffa840a30000)
+	libzstd.so.1 => /lib/aarch64-linux-gnu/libzstd.so.1 (0x0000ffa840970000)
+	liblz4.so.1 => /lib/aarch64-linux-gnu/liblz4.so.1 (0x0000ffa840920000)
+	libFLAC.so.12 => /lib/aarch64-linux-gnu/libFLAC.so.12 (0x0000ffa8408b0000)
+	libvorbis.so.0 => /lib/aarch64-linux-gnu/libvorbis.so.0 (0x0000ffa840870000)
+	libvorbisenc.so.2 => /lib/aarch64-linux-gnu/libvorbisenc.so.2 (0x0000ffa8407b0000)
+	libopus.so.0 => /lib/aarch64-linux-gnu/libopus.so.0 (0x0000ffa840730000)
+	libogg.so.0 => /lib/aarch64-linux-gnu/libogg.so.0 (0x0000ffa840700000)
+	libmpg123.so.0 => /lib/aarch64-linux-gnu/libmpg123.so.0 (0x0000ffa840690000)
+	libmp3lame.so.0 => /lib/aarch64-linux-gnu/libmp3lame.so.0 (0x0000ffa840600000)
+	libgomp.so.1 => /lib/aarch64-linux-gnu/libgomp.so.1 (0x0000ffa840590000)
+	libXau.so.6 => /lib/aarch64-linux-gnu/libXau.so.6 (0x0000ffa840570000)
+	libXdmcp.so.6 => /lib/aarch64-linux-gnu/libXdmcp.so.6 (0x0000ffa840550000)
+	libnsl.so.2 => /lib/aarch64-linux-gnu/libnsl.so.2 (0x0000ffa840520000)
+	libgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000ffa8404d0000)
+	libbsd.so.0 => /lib/aarch64-linux-gnu/libbsd.so.0 (0x0000ffa840490000)
+	libtirpc.so.3 => /lib/aarch64-linux-gnu/libtirpc.so.3 (0x0000ffa840440000)
+	libmd.so.0 => /lib/aarch64-linux-gnu/libmd.so.0 (0x0000ffa840410000)
+	libgssapi_krb5.so.2 => /lib/aarch64-linux-gnu/libgssapi_krb5.so.2 (0x0000ffa8403a0000)
+	libkrb5.so.3 => /lib/aarch64-linux-gnu/libkrb5.so.3 (0x0000ffa8402b0000)
+	libk5crypto.so.3 => /lib/aarch64-linux-gnu/libk5crypto.so.3 (0x0000ffa840260000)
+	libcom_err.so.2 => /lib/aarch64-linux-gnu/libcom_err.so.2 (0x0000ffa840230000)
+	libkrb5support.so.0 => /lib/aarch64-linux-gnu/libkrb5support.so.0 (0x0000ffa840200000)
+	libkeyutils.so.1 => /lib/aarch64-linux-gnu/libkeyutils.so.1 (0x0000ffa8401d0000)
+	libresolv.so.2 => /lib/aarch64-linux-gnu/libresolv.so.2 (0x0000ffa8401a0000)
++ grep 'not found' ldd.txt
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build python3 -c 'import gi; gi.require_foreign("cairo")'
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build env PYTHONPATH=/usr/lib/python3/dist-packages:/usr/lib/mypaint python3 -c 'import numpy; print("numpy", numpy.__version__); from lib import mypaintlib; print("mypaintlib siap")'
+numpy 1.24.2
+mypaintlib siap
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build gcc -O2 -shared -fPIC -o /usr/local/lib/libserialshim.so /usr/local/src/serialshim.c -ldl
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build gcc -O2 -shared -fPIC -o /usr/local/lib/mhyos-v4l2.so /usr/local/src/mhyos-v4l2.c -ldl -ljpeg -lpthread
++ sudo chroot /home/runner/work/linux-tab/linux-tab/rootfs-build glib-compile-schemas /usr/share/glib-2.0/schemas
++ sudo cp /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/lib/libserialshim.so /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/local/lib/mhyos-v4l2.so /home/runner/work/linux-tab/linux-tab/lapisan/usr/local/lib/
++ sudo cp /home/runner/work/linux-tab/linux-tab/rootfs-build/usr/share/glib-2.0/schemas/gschemas.compiled /home/runner/work/linux-tab/linux-tab/lapisan/usr/share/glib-2.0/schemas/
+++ id -u
+++ id -g
++ sudo chown -R 1001:1001 /home/runner/work/linux-tab/linux-tab/lapisan
++ python3 /home/runner/work/linux-tab/linux-tab/rootfs/export-icons.py /home/runner/work/linux-tab/linux-tab/rootfs-build /home/runner/work/linux-tab/linux-tab/rootfs/../app/src/main/assets/apps.json /home/runner/work/linux-tab/linux-tab/out/icons Fluent
+IKON chromium <- /usr/share/icons/hicolor/256x256/apps/chromium.png
+IKON codium <- /usr/share/pixmaps/vscodium.png
+IKON arduino <- /opt/arduino/lib/icons/256x256/apps/arduino.png
+IKON writer <- /usr/share/icons/hicolor/scalable/apps/libreoffice-writer.svg
+IKON calc <- /usr/share/icons/hicolor/scalable/apps/libreoffice-calc.svg
+IKON impress <- /usr/share/icons/hicolor/scalable/apps/libreoffice-impress.svg
++ sudo umount /home/runner/work/linux-tab/linux-tab/rootfs-build/proc /home/runner/work/linux-tab/linux-tab/rootfs-build/dev
++ sudo rm -rf /home/runner/work/linux-tab/linux-tab/rootfs-build
++ tar --numeric-owner --owner=0 --group=0 -C /home/runner/work/linux-tab/linux-tab/lapisan -cf - .
++ xz -6
++ python3 - /home/runner/work/linux-tab/linux-tab/out /home/runner/work/linux-tab/linux-tab/rootfs/dasar.json
++ bash /home/runner/work/linux-tab/linux-tab/rootfs/ambil-paket.sh
++++ dirname /home/runner/work/linux-tab/linux-tab/rootfs/ambil-paket.sh
+++ cd /home/runner/work/linux-tab/linux-tab/rootfs
+++ pwd
++ HERE=/home/runner/work/linux-tab/linux-tab/rootfs
++ export OUT=/home/runner/work/linux-tab/linux-tab/out
++ OUT=/home/runner/work/linux-tab/linux-tab/out
++ mkdir -p /home/runner/work/linux-tab/linux-tab/out/paket
+++ python3 -c 'import json;print(json.load(open('\''/home/runner/work/linux-tab/linux-tab/rootfs/paket.json'\''))['\''versi'\''])'
++ V=1
++ TAG=paket-1
++ grep -q '^paket.json$'
++ gh release view paket-1 --json assets --jq '.assets[].name'
++ gh release download paket-1 -D /home/runner/work/linux-tab/linux-tab/out/paket --clobber
++ cp /home/runner/work/linux-tab/linux-tab/out/paket/paket.json /home/runner/work/linux-tab/linux-tab/out/paket.json
++ ls -la /home/runner/work/linux-tab/linux-tab/out
+total 750980
+drwxr-xr-x  4 runner runner      4096 Dec 30 23:22 .
+drwxr-xr-x 12 runner runner      4096 Dec 30 23:22 ..
+-rw-r--r--  1 runner runner       365 Dec 30 23:22 base.json
+-rw-r--r--  1 runner runner       246 Dec 30 23:20 dasar.json
+drwxr-xr-x  2 runner runner      4096 Dec 30 23:22 icons
+-rw-r--r--  1 runner runner   9204364 Dec 30 23:22 overlay.tar.xz
+drwxr-xr-x  2 runner runner      4096 Dec 30 23:22 paket
+-rw-r--r--  1 runner runner      1491 Dec 30 23:22 paket.json
+-rw-r--r--  1 runner runner    938848 Dec 30 23:20 proot
+-rw-r--r--  1 runner runner 758820376 Dec 30 23:21 rootfs.tar.xz
++ echo 'LULUS tangkapan program-lain'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS tangkapan program-lain
++ PE pkill -f '[x]fce4-appfinder'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-appfinder'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-appfinder'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-appfinder'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ echo mhyos-kamera
++ sleep 8
++ for coba in 1 2 3
++ PE bash -c 'xdotool search --class mhyos-kamera | head -1 | xargs -I{} xdotool windowactivate --sync {} key space; sleep 2; ls -la /sdcard/DCIM/MhyOs /root/Gambar'
++ grep -q 'cannot stat shared object' /home/runner/work/linux-tab/linux-tab/shots/foto.log
++ break
++ ls /home/runner/work/linux-tab/linux-tab/work/rootfs/sdcard/DCIM/MhyOs/Foto_20261230_235537.jpg '/home/runner/work/linux-tab/linux-tab/work/rootfs/root/Gambar/Foto_*.jpg'
++ grep -q Foto_
++ lulus 'Kamera memotret dan menyimpan foto'
++ echo 'LULUS Kamera memotret dan menyimpan foto'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Kamera memotret dan menyimpan foto
++ PE pkill -f '[m]hyos-kamera'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[m]hyos-kamera'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[m]hyos-kamera'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[m]hyos-kamera'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ command -v javac
++ cat
++ chmod +x /home/runner/work/linux-tab/linux-tab/work/klip.sh
++ echo xournalpp
++ sleep 9
++ PE bash -c 'wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ sleep 2
++ snap catatan-tangan
++ P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/catatan-tangan.png
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/catatan-tangan.png
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/catatan-tangan.png
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cp /home/runner/work/linux-tab/linux-tab/work/run/catatan-tangan.png /home/runner/work/linux-tab/linux-tab/shots/
++ lulus 'tangkapan catatan-tangan'
++ echo 'LULUS tangkapan catatan-tangan'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS tangkapan catatan-tangan
++ mkdir -p /home/runner/work/linux-tab/linux-tab/work/jv
++ LC_ALL=C.UTF-8
++ javac -encoding UTF-8 -d /home/runner/work/linux-tab/linux-tab/work/jv app/src/main/java/app/linuxtab/VncClient.java ci/java/UjiLayar.java
++ LC_ALL=C.UTF-8
++ java -Djava.awt.headless=true -cp /home/runner/work/linux-tab/linux-tab/work/jv app.linuxtab.UjiLayar 560 330 600 /home/runner/work/linux-tab/linux-tab/shots/s-pen.png /home/runner/work/linux-tab/linux-tab/work/klip.sh
++ grep '^LULUS\|^GAGAL' /home/runner/work/linux-tab/linux-tab/shots/s-pen.log
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS X server punya perangkat S Pen
+LULUS garis menebal mengikuti tekanan S Pen (1 lalu 4 piksel)
+LULUS teks dari Android ditempel di Linux [dari Android → Ω / baris dua]
+LULUS teks yang disalin di Linux sampai ke Android [dari Linux €]
++ grep -q '^LULUS X server punya' /home/runner/work/linux-tab/linux-tab/shots/s-pen.log
++ PE pkill -f '[x]ournalpp'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]ournalpp'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]ournalpp'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]ournalpp'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ PE bash -c 'mkdir -p "/tmp/dari android"; printf "print(1)\n" > "/tmp/dari android/coba kita.py"'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p "/tmp/dari android"; printf "print(1)\n" > "/tmp/dari android/coba kita.py"'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p "/tmp/dari android"; printf "print(1)\n" > "/tmp/dari android/coba kita.py"'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p "/tmp/dari android"; printf "print(1)\n" > "/tmp/dari android/coba kita.py"'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ echo 'mhyos-buka '\''/tmp/dari android/coba kita.py'\'''
++ sleep 12
++ snap buka-berkas
++ P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/buka-berkas.png
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/buka-berkas.png
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/buka-berkas.png
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cp /home/runner/work/linux-tab/linux-tab/work/run/buka-berkas.png /home/runner/work/linux-tab/linux-tab/shots/
++ lulus 'tangkapan buka-berkas'
++ echo 'LULUS tangkapan buka-berkas'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS tangkapan buka-berkas
++ grep -q 'coba kita.py' /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+grep: /home/runner/work/linux-tab/linux-tab/work/run/windows.json: No such file or directory
+++ cut -c1-300 /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+cut: /home/runner/work/linux-tab/linux-tab/work/run/windows.json: No such file or directory
++ gagal 'berkas Android tidak terbuka ()'
++ echo 'GAGAL berkas Android tidak terbuka ()'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+GAGAL berkas Android tidak terbuka ()
++ PE pkill -f '[t]honny'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[t]honny'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[t]honny'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[t]honny'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ '[' -f out/paket/esp32.tar.xz ']'
++ for k in esp32 esp32s3 esp32c3
++ tar --no-same-owner -xJf out/paket/esp32.tar.xz -C /home/runner/work/linux-tab/linux-tab/work/rootfs
++ for k in esp32 esp32s3 esp32c3
++ tar --no-same-owner -xJf out/paket/esp32s3.tar.xz -C /home/runner/work/linux-tab/linux-tab/work/rootfs
++ for k in esp32 esp32s3 esp32c3
++ tar --no-same-owner -xJf out/paket/esp32c3.tar.xz -C /home/runner/work/linux-tab/linux-tab/work/rootfs
++ esp esp32 ESP32
+++ date +%s
++ local t0=1798674983
++ PE bash -c 'mkdir -p /tmp/esp-$0 /tmp/WifiUji; printf "#include <WiFi.h>\n#include <Wire.h>\nvoid setup(){ Serial.begin(115200); WiFi.begin(\"a\",\"b\"); Wire.begin(); ledcAttach(2, 5000, 8); }\nvoid loop(){ ledcWrite(2, millis() %% 255); delay(10); }\n" > /tmp/WifiUji/WifiUji.ino
+    timeout 900 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn esp32:esp32:$0 -build-path /tmp/esp-$0 /tmp/WifiUji/WifiUji.ino && ls -la /tmp/esp-$0/*.bin' esp32
++ grep -q WifiUji.ino.bin /home/runner/work/linux-tab/linux-tab/shots/esp-esp32.log
+++ date +%s
++ lulus 'ESP32 mengompilasi sketsa WiFi dalam 107 detik'
++ echo 'LULUS ESP32 mengompilasi sketsa WiFi dalam 107 detik'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS ESP32 mengompilasi sketsa WiFi dalam 107 detik
++ esp esp32s3 ESP32-S3
+++ date +%s
++ local t0=1798675090
++ PE bash -c 'mkdir -p /tmp/esp-$0 /tmp/WifiUji; printf "#include <WiFi.h>\n#include <Wire.h>\nvoid setup(){ Serial.begin(115200); WiFi.begin(\"a\",\"b\"); Wire.begin(); ledcAttach(2, 5000, 8); }\nvoid loop(){ ledcWrite(2, millis() %% 255); delay(10); }\n" > /tmp/WifiUji/WifiUji.ino
+    timeout 900 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn esp32:esp32:$0 -build-path /tmp/esp-$0 /tmp/WifiUji/WifiUji.ino && ls -la /tmp/esp-$0/*.bin' esp32s3
++ grep -q WifiUji.ino.bin /home/runner/work/linux-tab/linux-tab/shots/esp-esp32s3.log
+++ date +%s
++ lulus 'ESP32-S3 mengompilasi sketsa WiFi dalam 135 detik'
++ echo 'LULUS ESP32-S3 mengompilasi sketsa WiFi dalam 135 detik'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS ESP32-S3 mengompilasi sketsa WiFi dalam 135 detik
++ esp esp32c3 ESP32-C3
+++ date +%s
++ local t0=1798675225
++ PE bash -c 'mkdir -p /tmp/esp-$0 /tmp/WifiUji; printf "#include <WiFi.h>\n#include <Wire.h>\nvoid setup(){ Serial.begin(115200); WiFi.begin(\"a\",\"b\"); Wire.begin(); ledcAttach(2, 5000, 8); }\nvoid loop(){ ledcWrite(2, millis() %% 255); delay(10); }\n" > /tmp/WifiUji/WifiUji.ino
+    timeout 900 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn esp32:esp32:$0 -build-path /tmp/esp-$0 /tmp/WifiUji/WifiUji.ino && ls -la /tmp/esp-$0/*.bin' esp32c3
++ grep -q WifiUji.ino.bin /home/runner/work/linux-tab/linux-tab/shots/esp-esp32c3.log
+++ date +%s
++ lulus 'ESP32-C3 mengompilasi sketsa WiFi dalam 112 detik'
++ echo 'LULUS ESP32-C3 mengompilasi sketsa WiFi dalam 112 detik'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS ESP32-C3 mengompilasi sketsa WiFi dalam 112 detik
++ PE bash -c '/opt/arduino/hardware/esp32/esp32/tools/esptool/esptool version; cd /tmp/esp-esp32 && /opt/arduino/hardware/esp32/esp32/tools/esptool/esptool --chip esp32 image-info WifiUji.ino.bin'
++ grep -qi 'checksum.*valid' /home/runner/work/linux-tab/linux-tab/shots/esptool.log
++ lulus 'esptool membaca hasil kompilasi ESP32 dan checksumnya sah'
++ echo 'LULUS esptool membaca hasil kompilasi ESP32 dan checksumnya sah'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS esptool membaca hasil kompilasi ESP32 dan checksumnya sah
++ PE python3 -c 'import tkinter, sys; print('\''python'\'', sys.version.split()[0])'
++ lulus 'Python dan tkinter tersedia'
++ echo 'LULUS Python dan tkinter tersedia'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Python dan tkinter tersedia
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/serialbridge.log /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/xfwm4.log /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/cmd.log /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/winlist.log /home/runner/work/linux-tab/linux-tab/work/rootfs/etc/linuxtab-aplikasi /home/runner/work/linux-tab/linux-tab/shots/
++ cp -r /home/runner/work/linux-tab/linux-tab/out/icons /home/runner/work/linux-tab/linux-tab/shots/icons
++ P /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons
++ grep -qi fluent /home/runner/work/linux-tab/linux-tab/shots/tema.txt
++ lulus 'tema Fluent terpasang'
++ echo 'LULUS tema Fluent terpasang'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS tema Fluent terpasang
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/etc/linuxtab-tema /home/runner/work/linux-tab/linux-tab/shots/
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/dbus.log /home/runner/work/linux-tab/linux-tab/shots/
++ echo 'RINGKASAN selesai'
++ kill 2848 2849 2850 2851
++ kill 2913
++ pkill -f start-x
++ pkill -f Xtigervnc
++ pkill -f Xturbo
++ python3 - /home/runner/work/linux-tab/linux-tab
+tanpa logo []
++ lulus 'semua aplikasi punya logo'
++ echo 'LULUS semua aplikasi punya logo'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS semua aplikasi punya logo
++ grep -qE '^GAGAL (desktop|suara|ESP32|garis|teks|X server|logo|daftar jendela|taskbar)' /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
++ exit 1
