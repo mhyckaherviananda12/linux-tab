@@ -1,0 +1,11 @@
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin timeout 60 codium --version
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin timeout 60 codium --version
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin timeout 60 codium --version
+1.143.17232
+c072cf642cbbadabefa22f39c58cc902a8b7427f
+arm64
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0

@@ -1,0 +1,18 @@
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p /tmp/esp-$0 /tmp/WifiUji; printf "#include <WiFi.h>\n#include <Wire.h>\nvoid setup(){ Serial.begin(115200); WiFi.begin(\"a\",\"b\"); Wire.begin(); ledcAttach(2, 5000, 8); }\nvoid loop(){ ledcWrite(2, millis() %% 255); delay(10); }\n" > /tmp/WifiUji/WifiUji.ino
+    timeout 900 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn esp32:esp32:$0 -build-path /tmp/esp-$0 /tmp/WifiUji/WifiUji.ino && ls -la /tmp/esp-$0/*.bin' esp32s3
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p /tmp/esp-$0 /tmp/WifiUji; printf "#include <WiFi.h>\n#include <Wire.h>\nvoid setup(){ Serial.begin(115200); WiFi.begin(\"a\",\"b\"); Wire.begin(); ledcAttach(2, 5000, 8); }\nvoid loop(){ ledcWrite(2, millis() %% 255); delay(10); }\n" > /tmp/WifiUji/WifiUji.ino
+    timeout 900 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn esp32:esp32:$0 -build-path /tmp/esp-$0 /tmp/WifiUji/WifiUji.ino && ls -la /tmp/esp-$0/*.bin' esp32s3
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p /tmp/esp-$0 /tmp/WifiUji; printf "#include <WiFi.h>\n#include <Wire.h>\nvoid setup(){ Serial.begin(115200); WiFi.begin(\"a\",\"b\"); Wire.begin(); ledcAttach(2, 5000, 8); }\nvoid loop(){ ledcWrite(2, millis() %% 255); delay(10); }\n" > /tmp/WifiUji/WifiUji.ino
+    timeout 900 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn esp32:esp32:$0 -build-path /tmp/esp-$0 /tmp/WifiUji/WifiUji.ino && ls -la /tmp/esp-$0/*.bin' esp32s3
+Sketch uses 880915 bytes (67%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 46436 bytes (14%) of dynamic memory, leaving 281244 bytes for local variables. Maximum is 327680 bytes.
+-rw-r--r-- 1 user user  881056 Dec 31 00:43 /tmp/esp-esp32s3/WifiUji.ino.bin
+-rw-r--r-- 1 user user   20000 Dec 31 00:41 /tmp/esp-esp32s3/WifiUji.ino.bootloader.bin
+-rw-r--r-- 1 user user 4194304 Dec 31 00:43 /tmp/esp-esp32s3/WifiUji.ino.merged.bin
+-rw-r--r-- 1 user user    3072 Dec 31 00:43 /tmp/esp-esp32s3/WifiUji.ino.partitions.bin
+-rw-r--r-- 1 user user    8192 Dec 31 00:43 /tmp/esp-esp32s3/boot_app0.bin
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0

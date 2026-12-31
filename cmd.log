@@ -1,0 +1,287 @@
+== 00:33:52 chromium
+[3103:3131:1231/003352.619387:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[3103:3131:1231/003352.939520:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[3103:3131:1231/003352.939633:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[3103:3131:1231/003353.089982:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[3103:3131:1231/003353.090022:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory
+[3103:3103:1231/003353.097980:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.Properties.GetAll: object_path= /org/freedesktop/UPower/devices/DisplayDevice: unknown error type: 
+[3103:3132:1231/003355.606071:ERROR:google_apis/gcm/engine/registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[3103:3103:1231/003359.632743:ERROR:chrome/browser/ui/webui/ntp/new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+== 00:34:05 codium --new-window
+== 00:34:19 arduino-ide
+Picked up JAVA_TOOL_OPTIONS: 
+Picked up _JAVA_OPTIONS: -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true
+== 00:34:34 libreoffice --writer
+Warning: failed to launch javaldx - java may not function correctly
+== 00:34:48 libreoffice --calc
+Warning: failed to launch javaldx - java may not function correctly
+== 00:35:01 libreoffice --impress
+Warning: failed to launch javaldx - java may not function correctly
+== 00:35:14 thunar
+== 00:35:27 xfce4-terminal
+Failed to connect to session manager: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+== 00:35:42 mousepad
+== 00:35:55 galculator
+[galculator] configuration file: couldn't open configuration file /root/.config/galculator/galculator.conf for reading. Nothing to worry about if you are starting galculator for the first time. Using defaults.
+== 00:36:08 xournalpp
+** Message: 00:36:08.659: TEXTDOMAINDIR = (null), Platform-specific locale dir = /usr/share/xournalpp/../locale, chosen directory = /usr/share/xournalpp/../locale
+
+** (xournalpp:4121): WARNING **: 00:36:08.661: configfile does not exist /root/.config/xournalpp/settings.xml
+
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5703:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM sysdefault
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5703:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM sysdefault
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.front
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.rear
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.center_lfe
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround21
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround21
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround40
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround41
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround50
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround51
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround71
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.iec958
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.iec958
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.iec958
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.hdmi
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.hdmi
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.modem
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.modem
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.phoneline
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.phoneline
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+Cannot connect to server socket err = No such file or directory
+Cannot connect to server request channel
+jack server is not running or cannot be started
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+Cannot connect to server socket err = No such file or directory
+Cannot connect to server request channel
+jack server is not running or cannot be started
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+ALSA lib pcm_oss.c:397:(_snd_pcm_oss_open) Cannot open device /dev/dsp
+ALSA lib pcm_oss.c:397:(_snd_pcm_oss_open) Cannot open device /dev/dsp
+ALSA lib pcm_a52.c:1001:(_snd_pcm_a52_open) a52 is only for playback
+ALSA lib conf.c:5670:(snd_config_expand) Unknown parameters {AES0 0x6 AES1 0x82 AES2 0x0 AES3 0x2 CARD 0}
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM iec958:{AES0 0x6 AES1 0x82 AES2 0x0 AES3 0x2 CARD 0}
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:160:(snd_config_get_card) Invalid field card
+ALSA lib pcm_usb_stream.c:482:(_snd_pcm_usb_stream_open) Invalid card 'card'
+ALSA lib confmisc.c:160:(snd_config_get_card) Invalid field card
+ALSA lib pcm_usb_stream.c:482:(_snd_pcm_usb_stream_open) Invalid card 'card'
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5703:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM dmix
+Cannot connect to server socket err = No such file or directory
+Cannot connect to server request channel
+jack server is not running or cannot be started
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+** Message: 00:36:08.704: Plugin "MigrateFontSizes" UI initialized
+** Message: 00:36:08.704: Using default latex template in /usr/share/xournalpp/resources/default_template.tex
+
+** (xournalpp:4121): WARNING **: 00:36:08.755: No device found. Is Xournal++ running in debugger / Eclipse...?
+Probably this is the reason for not finding devices!
+
+
+** (xournalpp:4121): WARNING **: 00:36:08.761: Failed to load "colornames.ini" (/root/.config/xournalpp/colornames.ini): No such file or directory
+
+
+** (xournalpp:4121): WARNING **: 00:36:08.764: No device found. Is Xournal++ running in debugger / Eclipse...?
+Probably this is the reason for not finding devices!
+
+== 00:36:21 mypaint
+INFO: mypaint: Installation layout: conventional POSIX-like structure with prefix '/usr'
+WARNING: gui.userconfig: Failed to load settings file: /root/.config/mypaint/settings.json
+WARNING: gui.userconfig: Failed to load settings: using defaults
+INFO: gui.main: No locale setting found, using system locale
+INFO: lib.i18n: POSIX: LANG='C.UTF-8'
+INFO: lib.i18n: POSIX: LANGUAGE=None
+INFO: gui.application: Created basedir '/root/.config/mypaint'
+INFO: gui.application: Created basedir '/root/.local/share/mypaint'
+INFO: gui.application: Created data subdir '/root/.local/share/mypaint/backgrounds'
+INFO: gui.application: Created data subdir '/root/.local/share/mypaint/brushes'
+INFO: gui.application: Created data subdir '/root/.local/share/mypaint/scratchpads'
+WARNING: gui.userconfig: Failed to load settings file: /root/.config/mypaint/settings.json
+WARNING: gui.userconfig: Failed to load settings: using defaults
+INFO: gui.compatibility: Setting mode to 2.x (standard)
+INFO: gui.compatibility: Setting default layer type to Pigment
+INFO: gui.brushmanager: Merging upstream brush changes into your collection.
+INFO: gui.device: New device 'TurboVNC virtual tablet pad' (GDK_SOURCE_TABLET_PAD, axes:6, class=X11DeviceXI2, vendor=None, product=None)
+INFO: gui.device: New device 'TurboVNC virtual tablet eraser' (GDK_SOURCE_ERASER, axes:6, class=X11DeviceXI2, vendor=None, product=None)
+INFO: gui.device: New device 'TurboVNC virtual tablet stylus' (GDK_SOURCE_PEN, axes:6, class=X11DeviceXI2, vendor=None, product=None)
+INFO: gui.device: New device 'TurboVNC virtual tablet touch' (GDK_SOURCE_TOUCHSCREEN, axes:6, class=X11DeviceXI2, vendor=None, product=None)
+INFO: gui.device: New device 'TurboVNC pointer' (GDK_SOURCE_MOUSE, axes:2, class=X11DeviceXI2, vendor=None, product=None)
+INFO: gui.device: New device 'Virtual core XTEST pointer' (GDK_SOURCE_MOUSE, axes:2, class=X11DeviceXI2, vendor=None, product=None)
+ERROR: gui.backgroundwindow: Failed to load background '/usr/share/mypaint/backgrounds/mrmamurk/mamurk_e_1.png': g-file-error-quark: Failed to open file “/usr/share/mypaint/backgrounds/mrmamurk/mamurk_e_1.png”: No such file or directory (4)
+WARNING: gui.document: Failed to load fallback background image '/usr/share/mypaint/backgrounds/mrmamurk/mamurk_e_1.png'
+WARNING: gui.document: warning: 'Gdk-Pixbuf couldn\'t load "/usr/share/mypaint/backgrounds/mrmamurk/mamurk_e_1.png", and reported "GLib.Error(\'Failed to open file “/usr/share/mypaint/backgrounds/mrmamurk/mamurk_e_1.png”: No such file or directory\', \'g-file-error-quark\', 4)"'
+INFO: gui.document: Initialized background to (168, 164, 152)
+WARNING: gui.keyboard: Ignoring keybinding for '<Actions>/BrushModifierActions/BlendModeMenu'
+INFO: gui.brushmanager: Switching default pigment setting to On
+INFO: gui.compatibility: Setting default layer type to Pigment
+INFO: lib.document: save_ora: '/root/.local/share/mypaint/scratchpads/.tmpsave.autosave.ora' (None, {'save_srgb_chunks': True, 'progress': <Progress 0.0/None>})
+INFO: lib.document: 0.011s save_ora total
+INFO: gui.filehandling: IO succeeded: Saved “autosave.ora” successfully.
+== 00:36:35 drawing
+== 00:36:49 ristretto
+== 00:37:02 mhyos-kamera
+== 00:37:15 celluloid
+
+(io.github.celluloid_player.Celluloid:4447): GVFS-RemoteVolumeMonitor-WARNING **: 00:37:15.836: remote volume monitor with dbus name org.gtk.vfs.UDisks2VolumeMonitor is not supported
+Failed to open VDPAU backend libvdpau_nvidia.so: cannot open shared object file: No such file or directory
+== 00:37:28 thonny
+00:37:28.955 INFO    thonny: Thonny version: 4.0.1
+00:37:28.955 INFO    thonny: cwd: /root
+00:37:28.955 INFO    thonny: original argv: ['/usr/bin/python3', '/usr/bin/thonny']
+00:37:28.955 INFO    thonny: sys.executable: /usr/bin/python3
+00:37:28.956 INFO    thonny: sys.argv: ['/usr/bin/thonny']
+00:37:28.956 INFO    thonny: sys.path: ['/usr/bin', '/usr/lib/python311.zip', '/usr/lib/python3.11', '/usr/lib/python3.11/lib-dynload', '/usr/local/lib/python3.11/dist-packages', '/usr/lib/python3/dist-packages', '/usr/lib/python3.11/dist-packages']
+00:37:28.956 INFO    thonny: sys.flags: sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=-1)
+00:37:29.216 INFO    thonny.plugins.cpython_frontend.cp_front: Creating LocalCPythonProxy
+00:37:29.216 INFO    thonny.running: Starting the backend: ['/usr/bin/python3', '-u', '-B', '-m', 'thonny.plugins.cpython_backend.cp_launcher', '/root'] /root
+00:37:36.031 INFO    thonny.running: Killing backend process
+00:37:36.031 INFO    thonny.shell: BaseShellText._on_backend_terminated
+00:37:36.032 INFO    thonny.running: Reader got EOF
+== 00:37:42 xfce4-taskmanager
+== 00:37:55 xfce4-settings-manager
+== 00:38:24 mhyos-tema gelap malam
+tema gelap (Fluent-round-Dark, Fluent-dark), wallpaper malam
+== 00:38:28 xfce4-terminal
+Failed to connect to session manager: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+== 00:38:34 mhyos-tema terang aurora
+tema terang (Fluent-round-Light, Fluent), wallpaper aurora
+== 00:38:37 xfce4-appfinder
+== 00:38:44 mhyos-kamera
+== 00:38:54 xournalpp
+** Message: 00:38:54.257: TEXTDOMAINDIR = (null), Platform-specific locale dir = /usr/share/xournalpp/../locale, chosen directory = /usr/share/xournalpp/../locale
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5703:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM sysdefault
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5703:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM sysdefault
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.front
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.rear
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.center_lfe
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround21
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround21
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround40
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround41
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround50
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround51
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.surround71
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.iec958
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.iec958
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.iec958
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.hdmi
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.hdmi
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.modem
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.modem
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.phoneline
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.phoneline
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+Cannot connect to server socket err = No such file or directory
+Cannot connect to server request channel
+jack server is not running or cannot be started
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+Cannot connect to server socket err = No such file or directory
+Cannot connect to server request channel
+jack server is not running or cannot be started
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+ALSA lib pcm_oss.c:397:(_snd_pcm_oss_open) Cannot open device /dev/dsp
+ALSA lib pcm_oss.c:397:(_snd_pcm_oss_open) Cannot open device /dev/dsp
+ALSA lib pcm_a52.c:1001:(_snd_pcm_a52_open) a52 is only for playback
+ALSA lib conf.c:5670:(snd_config_expand) Unknown parameters {AES0 0x6 AES1 0x82 AES2 0x0 AES3 0x2 CARD 0}
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM iec958:{AES0 0x6 AES1 0x82 AES2 0x0 AES3 0x2 CARD 0}
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:165:(snd_config_get_card) Cannot get card index for 0
+ALSA lib confmisc.c:160:(snd_config_get_card) Invalid field card
+ALSA lib pcm_usb_stream.c:482:(_snd_pcm_usb_stream_open) Invalid card 'card'
+ALSA lib confmisc.c:160:(snd_config_get_card) Invalid field card
+ALSA lib pcm_usb_stream.c:482:(_snd_pcm_usb_stream_open) Invalid card 'card'
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_card_id returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5703:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM dmix
+Cannot connect to server socket err = No such file or directory
+Cannot connect to server request channel
+jack server is not running or cannot be started
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+JackShmReadWritePtr::~JackShmReadWritePtr - Init not done for -1, skipping unlock
+** Message: 00:38:54.301: Plugin "MigrateFontSizes" UI initialized
+
+** (xournalpp:5529): WARNING **: 00:38:54.353: No device found. Is Xournal++ running in debugger / Eclipse...?
+Probably this is the reason for not finding devices!
+
+
+** (xournalpp:5529): WARNING **: 00:38:54.361: No device found. Is Xournal++ running in debugger / Eclipse...?
+Probably this is the reason for not finding devices!
+
+== 00:39:16 mhyos-buka '/tmp/dari android/coba kita.py'
+00:39:16.206 INFO    thonny: Thonny version: 4.0.1
+00:39:16.206 INFO    thonny: cwd: /root
+00:39:16.206 INFO    thonny: original argv: ['/usr/bin/python3', '/usr/bin/thonny', '/tmp/dari android/coba kita.py']
+00:39:16.206 INFO    thonny: sys.executable: /usr/bin/python3
+00:39:16.206 INFO    thonny: sys.argv: ['/usr/bin/thonny', '/tmp/dari android/coba kita.py']
+00:39:16.206 INFO    thonny: sys.path: ['/usr/bin', '/usr/lib/python311.zip', '/usr/lib/python3.11', '/usr/lib/python3.11/lib-dynload', '/usr/local/lib/python3.11/dist-packages', '/usr/lib/python3/dist-packages', '/usr/lib/python3.11/dist-packages']
+00:39:16.206 INFO    thonny: sys.flags: sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=-1)
+00:39:16.475 INFO    thonny.plugins.cpython_frontend.cp_front: Creating LocalCPythonProxy
+00:39:16.476 INFO    thonny.running: Starting the backend: ['/usr/bin/python3', '-u', '-B', '-m', 'thonny.plugins.cpython_backend.cp_launcher', '/root'] /root

@@ -1,0 +1,35 @@
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin timeout 90 python3 -X faulthandler -c '
+import cv2
+for i in (0, 1):
+    c = cv2.VideoCapture(i); ok, f = c.read()
+    print('\''kamera'\'', i, ok, None if f is None else f.shape)
+    assert ok and f.shape[0] > 100
+    c.release()
+print('\''opencv'\'', cv2.__version__)
+'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin timeout 90 python3 -X faulthandler -c '
+import cv2
+for i in (0, 1):
+    c = cv2.VideoCapture(i); ok, f = c.read()
+    print('\''kamera'\'', i, ok, None if f is None else f.shape)
+    assert ok and f.shape[0] > 100
+    c.release()
+print('\''opencv'\'', cv2.__version__)
+'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin timeout 90 python3 -X faulthandler -c '
+import cv2
+for i in (0, 1):
+    c = cv2.VideoCapture(i); ok, f = c.read()
+    print('\''kamera'\'', i, ok, None if f is None else f.shape)
+    assert ok and f.shape[0] > 100
+    c.release()
+print('\''opencv'\'', cv2.__version__)
+'
+kamera 0 True (480, 640, 3)
+kamera 1 True (480, 640, 3)
+opencv 5.1.0
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0

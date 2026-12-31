@@ -1,0 +1,11 @@
+GET /video?cam=front&w=640&h=480
+GET /video?cam=front&w=640&h=480
+GET /video?cam=back&w=640&h=480
+GET /info
+GET /info
+GET /info
+GET /video?cam=front&w=640&h=480
+GET /video?cam=external&w=640&h=480
+GET /info
+GET /video?cam=front&w=640&h=480
+GET /video?cam=front&w=640&h=480

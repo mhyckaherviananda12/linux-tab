@@ -1,0 +1,1459 @@
+⎡ Virtual core pointer                    	id=2	[master pointer  (3)]
+⎜   ↳ Virtual core XTEST pointer              	id=4	[slave  pointer  (2)]
+⎜   ↳ TurboVNC pointer                        	id=6	[slave  pointer  (2)]
+⎜   ↳ TurboVNC virtual tablet touch           	id=8	[slave  pointer  (2)]
+⎜   ↳ TurboVNC virtual tablet stylus          	id=9	[slave  pointer  (2)]
+⎜   ↳ TurboVNC virtual tablet eraser          	id=10	[slave  pointer  (2)]
+⎜   ↳ TurboVNC virtual tablet pad             	id=11	[slave  pointer  (2)]
+⎣ Virtual core keyboard                   	id=3	[master keyboard (2)]
+    ↳ Virtual core XTEST keyboard             	id=5	[slave  keyboard (3)]
+    ↳ TurboVNC keyboard                       	id=7	[slave  keyboard (3)]
+EVENT type 1 (DeviceChanged)
+    device: 2 (9)
+    time: 502742
+    reason: SlaveSwitch
+	Reporting 7 classes:
+		Class originated from: 9. Type: XIButtonClass
+		Buttons supported: 16
+		Button labels: "Button 1" "Button 2" "Button 3" "Button 4" "Button 5" "Button 6" "Button 7" "Button 8" "Button 9" "Button 10" "Button 11" "Button 12" "Button 13" "Button 14" "Button 15" "Button 16"
+		Button state:
+		Class originated from: 9. Type: XIValuatorClass
+		Detail for Valuator 0:
+		  Label: Abs X
+		  Range: 0.000000 - 31496.000000
+		  Resolution: 200000 units/m
+		  Mode: absolute
+		  Current value: 0.000000
+		Class originated from: 9. Type: XIValuatorClass
+		Detail for Valuator 1:
+		  Label: Abs Y
+		  Range: 0.000000 - 19685.000000
+		  Resolution: 200000 units/m
+		  Mode: absolute
+		  Current value: 0.000000
+		Class originated from: 9. Type: XIValuatorClass
+		Detail for Valuator 2:
+		  Label: Abs Pressure
+		  Range: 0.000000 - 2048.000000
+		  Resolution: 1 units/m
+		  Mode: absolute
+		  Current value: 0.000000
+		Class originated from: 9. Type: XIValuatorClass
+		Detail for Valuator 3:
+		  Label: Abs Tilt X
+		  Range: -64.000000 - 63.000000
+		  Resolution: 57 units/m
+		  Mode: absolute
+		  Current value: 0.000000
+		Class originated from: 9. Type: XIValuatorClass
+		Detail for Valuator 4:
+		  Label: Abs Tilt Y
+		  Range: -64.000000 - 63.000000
+		  Resolution: 57 units/m
+		  Mode: absolute
+		  Current value: 0.000000
+		Class originated from: 9. Type: XIValuatorClass
+		Detail for Valuator 5:
+		  Label: Abs Wheel
+		  Range: -900.000000 - 899.000000
+		  Resolution: 1 units/m
+		  Mode: absolute
+		  Current value: 0.000000
+
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502742
+    detail: 0
+    flags: 
+    valuators:
+          0: 12943.00 (12943.00)
+          1: 10433.00 (10433.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502742
+    detail: 0
+    flags: 
+    root: 1599.48/999.97
+    event: 1599.48/999.97
+    buttons:
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 12943.00
+        1: 10433.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x0
+EVENT type 8 (Leave)
+    device: 2 (9)
+    time:   502742
+    windows: root 0x6a event 0x6a child 0x0
+    mode: NotifyNormal (detail NotifyInferior)
+    flags:  [same screen]
+    buttons:
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    root x/y:  657.00 / 529.00
+    event x/y: 657.00 / 529.00
+EVENT type 15 (RawButtonPress)
+    device: 2 (9)
+    time:   502743
+    detail: 1
+    flags: 
+    valuators:
+          0: 12943.00 (12943.00)
+          1: 10433.00 (10433.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 4 (ButtonPress)
+    device: 9 (9)
+    time: 502743
+    detail: 1
+    flags: 
+    root: 657.48/529.97
+    event: 657.48/529.97
+    buttons:
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 12943.00
+        1: 10433.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 7 (Enter)
+    device: 9 (9)
+    time:   502743
+    windows: root 0x6a event 0x6a child 0x0
+    mode: NotifyGrab (detail NotifyInferior)
+    flags:  [same screen]
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    root x/y:  657.00 / 529.00
+    event x/y: 657.00 / 529.00
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502753
+    detail: 0
+    flags: 
+    valuators:
+          0: 12960.00 (12960.00)
+          1: 10442.00 (10442.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502753
+    detail: 0
+    flags: 
+    root: 657.35/529.43
+    event: 657.35/529.43
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 12960.00
+        1: 10442.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502769
+    detail: 0
+    flags: 
+    valuators:
+          0: 13070.00 (13070.00)
+          1: 10496.00 (10496.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502769
+    detail: 0
+    flags: 
+    root: 658.94/530.17
+    event: 658.94/530.17
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 13070.00
+        1: 10496.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502802
+    detail: 0
+    flags: 
+    valuators:
+          0: 13205.00 (13205.00)
+          1: 10563.00 (10563.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502802
+    detail: 0
+    flags: 
+    root: 663.79/533.57
+    event: 663.79/533.57
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 13205.00
+        1: 10563.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502802
+    detail: 0
+    flags: 
+    valuators:
+          0: 13348.00 (13348.00)
+          1: 10636.00 (10636.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502802
+    detail: 0
+    flags: 
+    root: 670.06/536.28
+    event: 670.06/536.28
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 13348.00
+        1: 10636.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502842
+    detail: 0
+    flags: 
+    valuators:
+          0: 13492.00 (13492.00)
+          1: 10707.00 (10707.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502842
+    detail: 0
+    flags: 
+    root: 678.37/540.89
+    event: 678.37/540.89
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 13492.00
+        1: 10707.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502842
+    detail: 0
+    flags: 
+    valuators:
+          0: 13634.00 (13634.00)
+          1: 10779.00 (10779.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502842
+    detail: 0
+    flags: 
+    root: 685.59/543.55
+    event: 685.59/543.55
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 13634.00
+        1: 10779.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502871
+    detail: 0
+    flags: 
+    valuators:
+          0: 13770.00 (13770.00)
+          1: 10846.00 (10846.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502871
+    detail: 0
+    flags: 
+    root: 692.50/547.95
+    event: 692.50/547.95
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 13770.00
+        1: 10846.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502871
+    detail: 0
+    flags: 
+    valuators:
+          0: 13914.00 (13914.00)
+          1: 10918.00 (10918.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502871
+    detail: 0
+    flags: 
+    root: 699.81/550.61
+    event: 699.81/550.61
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 13914.00
+        1: 10918.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502909
+    detail: 0
+    flags: 
+    valuators:
+          0: 14056.00 (14056.00)
+          1: 10990.00 (10990.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502909
+    detail: 0
+    flags: 
+    root: 706.02/554.26
+    event: 706.02/554.26
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 14056.00
+        1: 10990.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502909
+    detail: 0
+    flags: 
+    valuators:
+          0: 14192.00 (14192.00)
+          1: 11057.00 (11057.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502909
+    detail: 0
+    flags: 
+    root: 714.93/558.67
+    event: 714.93/558.67
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 14192.00
+        1: 11057.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502937
+    detail: 0
+    flags: 
+    valuators:
+          0: 14334.00 (14334.00)
+          1: 11129.00 (11129.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502937
+    detail: 0
+    flags: 
+    root: 720.15/561.33
+    event: 720.15/561.33
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 14334.00
+        1: 11129.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502937
+    detail: 0
+    flags: 
+    valuators:
+          0: 14478.00 (14478.00)
+          1: 11201.00 (11201.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502937
+    detail: 0
+    flags: 
+    root: 728.46/565.98
+    event: 728.46/565.98
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 14478.00
+        1: 11201.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502978
+    detail: 0
+    flags: 
+    valuators:
+          0: 14622.00 (14622.00)
+          1: 11272.00 (11272.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502978
+    detail: 0
+    flags: 
+    root: 735.78/568.59
+    event: 735.78/568.59
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 14622.00
+        1: 11272.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   502978
+    detail: 0
+    flags: 
+    valuators:
+          0: 14774.00 (14774.00)
+          1: 11348.00 (11348.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 502978
+    detail: 0
+    flags: 
+    root: 742.50/572.45
+    event: 742.50/572.45
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 14774.00
+        1: 11348.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503005
+    detail: 0
+    flags: 
+    valuators:
+          0: 14925.00 (14925.00)
+          1: 11425.00 (11425.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503005
+    detail: 0
+    flags: 
+    root: 750.17/576.36
+    event: 750.17/576.36
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 14925.00
+        1: 11425.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503006
+    detail: 0
+    flags: 
+    valuators:
+          0: 15036.00 (15036.00)
+          1: 11479.00 (11479.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503006
+    detail: 0
+    flags: 
+    root: 758.81/580.10
+    event: 758.81/580.10
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 15036.00
+        1: 11479.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503055
+    detail: 0
+    flags: 
+    valuators:
+          0: 15196.00 (15196.00)
+          1: 11559.00 (11559.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503055
+    detail: 0
+    flags: 
+    root: 763.93/583.17
+    event: 763.93/583.17
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 15196.00
+        1: 11559.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503057
+    detail: 0
+    flags: 
+    valuators:
+          0: 15314.00 (15314.00)
+          1: 11618.00 (11618.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503057
+    detail: 0
+    flags: 
+    root: 771.93/587.17
+    event: 771.93/587.17
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 15314.00
+        1: 11618.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503086
+    detail: 0
+    flags: 
+    valuators:
+          0: 15583.00 (15583.00)
+          1: 11753.00 (11753.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503086
+    detail: 0
+    flags: 
+    root: 777.59/590.02
+    event: 777.59/590.02
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 15583.00
+        1: 11753.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503087
+    detail: 0
+    flags: 
+    valuators:
+          0: 15744.00 (15744.00)
+          1: 11833.00 (11833.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503087
+    detail: 0
+    flags: 
+    root: 791.77/597.09
+    event: 791.77/597.09
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 15744.00
+        1: 11833.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503127
+    detail: 0
+    flags: 
+    valuators:
+          0: 15878.00 (15878.00)
+          1: 11901.00 (11901.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503127
+    detail: 0
+    flags: 
+    root: 799.58/601.54
+    event: 799.58/601.54
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 15878.00
+        1: 11901.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503128
+    detail: 0
+    flags: 
+    valuators:
+          0: 16014.00 (16014.00)
+          1: 11968.00 (11968.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503128
+    detail: 0
+    flags: 
+    root: 806.49/604.94
+    event: 806.49/604.94
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 16014.00
+        1: 11968.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503162
+    detail: 0
+    flags: 
+    valuators:
+          0: 16191.00 (16191.00)
+          1: 12057.00 (12057.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503162
+    detail: 0
+    flags: 
+    root: 813.48/607.47
+    event: 813.48/607.47
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 16191.00
+        1: 12057.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503162
+    detail: 0
+    flags: 
+    valuators:
+          0: 16300.00 (16300.00)
+          1: 12112.00 (12112.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503162
+    detail: 0
+    flags: 
+    root: 822.02/612.26
+    event: 822.02/612.26
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 16300.00
+        1: 12112.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503188
+    detail: 0
+    flags: 
+    valuators:
+          0: 16478.00 (16478.00)
+          1: 12201.00 (12201.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503188
+    detail: 0
+    flags: 
+    root: 828.06/615.78
+    event: 828.06/615.78
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 16478.00
+        1: 12201.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503188
+    detail: 0
+    flags: 
+    valuators:
+          0: 16604.00 (16604.00)
+          1: 12264.00 (12264.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503188
+    detail: 0
+    flags: 
+    root: 837.46/619.98
+    event: 837.46/619.98
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 16604.00
+        1: 12264.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503240
+    detail: 0
+    flags: 
+    valuators:
+          0: 16731.00 (16731.00)
+          1: 12327.00 (12327.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503240
+    detail: 0
+    flags: 
+    root: 843.91/622.18
+    event: 843.91/622.18
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 16731.00
+        1: 12327.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503247
+    detail: 0
+    flags: 
+    valuators:
+          0: 16874.00 (16874.00)
+          1: 12399.00 (12399.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503247
+    detail: 0
+    flags: 
+    root: 849.17/626.84
+    event: 849.17/626.84
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 16874.00
+        1: 12399.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503284
+    detail: 0
+    flags: 
+    valuators:
+          0: 17110.00 (17110.00)
+          1: 12517.00 (12517.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503284
+    detail: 0
+    flags: 
+    root: 857.16/629.83
+    event: 857.16/629.83
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 17110.00
+        1: 12517.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503286
+    detail: 0
+    flags: 
+    valuators:
+          0: 17313.00 (17313.00)
+          1: 12618.00 (12618.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503286
+    detail: 0
+    flags: 
+    root: 869.47/635.96
+    event: 869.47/635.96
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 17313.00
+        1: 12618.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503310
+    detail: 0
+    flags: 
+    valuators:
+          0: 17448.00 (17448.00)
+          1: 12686.00 (12686.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503310
+    detail: 0
+    flags: 
+    root: 879.33/640.42
+    event: 879.33/640.42
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 17448.00
+        1: 12686.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503318
+    detail: 0
+    flags: 
+    valuators:
+          0: 17575.00 (17575.00)
+          1: 12748.00 (12748.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503318
+    detail: 0
+    flags: 
+    root: 886.78/644.57
+    event: 886.78/644.57
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 17575.00
+        1: 12748.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503342
+    detail: 0
+    flags: 
+    valuators:
+          0: 17777.00 (17777.00)
+          1: 12851.00 (12851.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503342
+    detail: 0
+    flags: 
+    root: 892.04/647.80
+    event: 892.04/647.80
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 17777.00
+        1: 12851.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503342
+    detail: 0
+    flags: 
+    valuators:
+          0: 17904.00 (17904.00)
+          1: 12913.00 (12913.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503342
+    detail: 0
+    flags: 
+    root: 903.50/652.95
+    event: 903.50/652.95
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 17904.00
+        1: 12913.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503373
+    detail: 0
+    flags: 
+    valuators:
+          0: 18039.00 (18039.00)
+          1: 12981.00 (12981.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503373
+    detail: 0
+    flags: 
+    root: 909.35/655.40
+    event: 909.35/655.40
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 18039.00
+        1: 12981.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503376
+    detail: 0
+    flags: 
+    valuators:
+          0: 18140.00 (18140.00)
+          1: 13031.00 (13031.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503376
+    detail: 0
+    flags: 
+    root: 916.48/659.94
+    event: 916.48/659.94
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 18140.00
+        1: 13031.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503411
+    detail: 0
+    flags: 
+    valuators:
+          0: 18284.00 (18284.00)
+          1: 13103.00 (13103.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503411
+    detail: 0
+    flags: 
+    root: 921.80/661.60
+    event: 921.80/661.60
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 18284.00
+        1: 13103.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503411
+    detail: 0
+    flags: 
+    valuators:
+          0: 18461.00 (18461.00)
+          1: 13191.00 (13191.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503411
+    detail: 0
+    flags: 
+    root: 928.79/665.07
+    event: 928.79/665.07
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 18461.00
+        1: 13191.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503438
+    detail: 0
+    flags: 
+    valuators:
+          0: 18579.00 (18579.00)
+          1: 13250.00 (13250.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503438
+    detail: 0
+    flags: 
+    root: 937.79/670.07
+    event: 937.79/670.07
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 18579.00
+        1: 13250.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503450
+    detail: 0
+    flags: 
+    valuators:
+          0: 18748.00 (18748.00)
+          1: 13335.00 (13335.00)
+          2: 2048.00 (2048.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503450
+    detail: 0
+    flags: 
+    root: 943.37/673.38
+    event: 943.37/673.38
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 18748.00
+        1: 13335.00
+        2: 2048.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 17 (RawMotion)
+    device: 2 (9)
+    time:   503450
+    detail: 0
+    flags: 
+    valuators:
+          0: 18848.00 (18848.00)
+          1: 13386.00 (13386.00)
+          2: 0.00 (0.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 6 (Motion)
+    device: 9 (9)
+    time: 503450
+    detail: 0
+    flags: 
+    root: 952.45/677.98
+    event: 952.45/677.98
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 18848.00
+        1: 13386.00
+        2: 0.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 16 (RawButtonRelease)
+    device: 2 (9)
+    time:   503450
+    detail: 1
+    flags: 
+    valuators:
+          0: 18848.00 (18848.00)
+          1: 13386.00 (13386.00)
+          2: 0.00 (0.00)
+          3: 0.00 (0.00)
+          4: 0.00 (0.00)
+          5: 0.00 (0.00)
+
+EVENT type 5 (ButtonRelease)
+    device: 9 (9)
+    time: 503450
+    detail: 1
+    flags: 
+    root: 957.45/679.98
+    event: 957.45/679.98
+    buttons: 1
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    valuators:
+        0: 18848.00
+        1: 13386.00
+        2: 0.00
+        3: 0.00
+        4: 0.00
+        5: 0.00
+    windows: root 0x6a event 0x6a child 0x2018ed
+EVENT type 8 (Leave)
+    device: 9 (9)
+    time:   503450
+    windows: root 0x6a event 0x6a child 0x0
+    mode: NotifyUngrab (detail NotifyInferior)
+    flags:  [same screen]
+    buttons:
+    modifiers: locked 0 latched 0 base 0 effective: 0
+    group: locked 0 latched 0 base 0 effective: 0
+    root x/y:  957.00 / 679.00
+    event x/y: 957.00 / 679.00

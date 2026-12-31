@@ -1,0 +1,109 @@
+LULUS desktop menyala dalam 2 detik
+LULUS X server dengan dukungan pena jalan
+LULUS tangkapan 1-desktop
+LULUS daftar jendela (winlist) berjalan
+LULUS suara Linux sampai ke Android (byte 645600 frekuensi 440 Hz, hening sejak 8.7 detik)
+LULUS tangkapan app-chromium
+LULUS aplikasi chromium terbuka dalam 1 detik
+LULUS tangkapan app-codium
+LULUS aplikasi codium terbuka dalam 1 detik
+LULUS tangkapan app-arduino
+LULUS aplikasi arduino terbuka dalam 2 detik
+LULUS tangkapan app-writer
+LULUS aplikasi writer terbuka dalam 1 detik
+LULUS tangkapan app-calc
+LULUS aplikasi calc terbuka dalam 1 detik
+LULUS tangkapan app-impress
+LULUS aplikasi impress terbuka dalam 1 detik
+LULUS tangkapan app-files
+LULUS aplikasi files terbuka dalam 1 detik
+LULUS tangkapan app-terminal
+LULUS aplikasi terminal terbuka dalam 1 detik
+LULUS tangkapan app-notepad
+LULUS aplikasi notepad terbuka dalam 1 detik
+LULUS tangkapan app-calculator
+LULUS aplikasi calculator terbuka dalam 1 detik
+LULUS tangkapan app-xournal
+LULUS aplikasi xournal terbuka dalam 1 detik
+LULUS tangkapan app-mypaint
+LULUS aplikasi mypaint terbuka dalam 1 detik
+LULUS tangkapan app-paint
+LULUS aplikasi paint terbuka dalam 1 detik
+LULUS tangkapan app-photos
+LULUS aplikasi photos terbuka dalam 1 detik
+LULUS tangkapan app-camera
+LULUS aplikasi camera terbuka dalam 1 detik
+LULUS tangkapan app-video
+LULUS aplikasi video terbuka dalam 1 detik
+LULUS tangkapan app-thonny
+LULUS aplikasi thonny terbuka dalam 1 detik
+LULUS tangkapan app-taskmgr
+LULUS aplikasi taskmgr terbuka dalam 1 detik
+LULUS tangkapan app-xfsettings
+LULUS aplikasi xfsettings terbuka dalam 1 detik
+LULUS LibreOffice membuat docx dan pdf
+LULUS Chromium merender halaman
+LULUS VSCodium versi 1.143.17232
+LULUS Arduino mengompilasi Blink untuk Uno
+LULUS port USB virtual /run/linuxtab/ttyUSB0 muncul
+LULUS Upload Blink lewat jembatan USB berhasil dan terverifikasi
+LULUS Sinyal DTR untuk reset otomatis sampai ke papan
+LULUS Baud 115200 sampai ke papan
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import serial, esptool; print('\''pyserial'\'', serial.__version__, '\''esptool'\'', esptool.__version__)'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import serial, esptool; print('\''pyserial'\'', serial.__version__, '\''esptool'\'', esptool.__version__)'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import serial, esptool; print('\''pyserial'\'', serial.__version__, '\''esptool'\'', esptool.__version__)'
+pyserial 3.5 esptool 5.7.0
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
+LULUS pyserial dan esptool tersedia
+LULUS OpenCV cv2.VideoCapture(0) dan (1) membaca kamera print('\''opencv'\'', cv2.__version__)
+print('\''opencv'\'', cv2.__version__)
+print('\''opencv'\'', cv2.__version__)
+opencv 5.1.0
+LULUS pustaka kamera virtual terpasang
+LULUS v4l2-ctl melihat /dev/video0, video1, dan webcam USB video2
+LULUS OpenCV lewat /dev/video (V4L2) membaca kamera depan dan webcam USB
+LULUS tangkapan webcam-chromium
+LULUS Chromium getUserMedia memakai kamera tablet (OK 640x480 warna=15,86,209 kamera=Kamera depan MhyOs|Kamera belakang MhyOs|Webcam USB MhyOs)
+LULUS printer MhyOs terpasang di CUPS (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env CUPS_SERVER=/tmp/mhyos-cups/cups.sock lpstat -p MhyOs)
+LULUS Halaman uji tercetak sebagai PDF ke jembatan Android
+LULUS LibreOffice mencetak ke printer MhyOs dan sampai sebagai PDF
+LULUS tangkapan tema-gelap
+LULUS Mode gelap berlaku di Linux (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
+Fluent-round-Dark
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0)
+LULUS tangkapan program-lain
+LULUS Kamera memotret dan menyimpan foto
+LULUS tangkapan catatan-tangan
+LULUS X server punya perangkat S Pen
+LULUS garis menebal mengikuti tekanan S Pen (1 lalu 4 piksel)
+LULUS teks dari Android ditempel di Linux [dari Android → Ω / baris dua]
+LULUS teks yang disalin di Linux sampai ke Android [dari Linux €]
+LULUS tangkapan buka-berkas
+LULUS berkas Android terbuka di aplikasi yang sesuai
+LULUS ESP32 mengompilasi sketsa WiFi dalam 106 detik
+LULUS ESP32-S3 mengompilasi sketsa WiFi dalam 134 detik
+LULUS ESP32-C3 mengompilasi sketsa WiFi dalam 109 detik
+LULUS esptool membaca hasil kompilasi ESP32 dan checksumnya sah
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import tkinter, sys; print('\''python'\'', sys.version.split()[0])'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import tkinter, sys; print('\''python'\'', sys.version.split()[0])'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin python3 -c 'import tkinter, sys; print('\''python'\'', sys.version.split()[0])'
+python 3.11.2
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
+LULUS Python dan tkinter tersedia
+LULUS tema Fluent terpasang
+RINGKASAN selesai
+LULUS semua aplikasi punya logo

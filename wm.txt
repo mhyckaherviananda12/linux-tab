@@ -1,0 +1,326 @@
++ echo '== chromium'
+== chromium
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01000003  0 chromium.Chromium     runnervm0bzw9 New Tab - Chromium
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x1000003", "w": [{"id": "0x1000003", "cls": "chromium.Chromium", "title": "New Tab - Chromium", "min": false, "act": true, "max": false, "full": false, "x": 12, "y": 12, "w": 1313, "h": 976}]}+ echo
+
++ echo '== codium'
+== codium
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01000003  0 com.visualstudio.codeoss.com.visualstudio.CodeOSS  runnervm0bzw9 VSCodium
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x1000003", "w": [{"id": "0x1000003", "cls": "com.visualstudio.codeoss.com.visualstudio.CodeOSS", "title": "VSCodium", "min": false, "act": true, "max": true, "full": false, "x": 0, "y": 0, "w": 1600, "h": 925}]}+ echo
+
++ echo '== arduino'
+== arduino
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x0120000c  0 sun-awt-X11-XFramePeer.processing-app-Base  runnervm0bzw9 sketch_dec31a | Arduino 1.8.19
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x120000c", "w": [{"id": "0x120000c", "cls": "sun-awt-X11-XFramePeer.processing-app-Base", "title": "sketch_dec31a | Arduino 1.8.19", "min": false, "act": true, "max": false, "full": false, "x": 552, "y": 234, "w": 496, "h": 564}]}+ echo
+
++ echo '== writer'
+== writer
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01200023  0 libreoffice.libreoffice-writer  runnervm0bzw9 Untitled 1 - LibreOffice Writer
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x1200023", "w": [{"id": "0x1200023", "cls": "libreoffice.libreoffice-writer", "title": "Untitled 1 - LibreOffice Writer", "min": false, "act": true, "max": true, "full": false, "x": 0, "y": 34, "w": 1600, "h": 891}]}+ echo
+
++ echo '== calc'
+== calc
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01200023  0 libreoffice.libreoffice-calc  runnervm0bzw9 Untitled 1 - LibreOffice Calc
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x1200023", "w": [{"id": "0x1200023", "cls": "libreoffice.libreoffice-calc", "title": "Untitled 1 - LibreOffice Calc", "min": false, "act": true, "max": true, "full": false, "x": 0, "y": 34, "w": 1600, "h": 891}]}+ echo
+
++ echo '== impress'
+== impress
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x01200023  0 libreoffice.libreoffice-impress  runnervm0bzw9 Untitled 1 - LibreOffice Impress
+0x01200161  0 soffice.Soffice       runnervm0bzw9 Select a Template
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x1200161", "w": [{"id": "0x1200023", "cls": "libreoffice.libreoffice-impress", "title": "Untitled 1 - LibreOffice Impress", "min": false, "act": false, "max": true, "full": false, "x": 0, "y": 34, "w": 1600, "h": 891}, {"id": "0x1200161", "cls": "soffice.Soffice", "title": "Select a Template", "min": false, "act": true, "max": false, "full": false, "x": 337, "y": 221, "w": 929, "h": 626}]}+ echo
+
++ echo '== files'
+== files
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00800006  0 thunar.Thunar         runnervm0bzw9 root - Thunar
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x800006", "w": [{"id": "0x800006", "cls": "thunar.Thunar", "title": "root - Thunar", "min": false, "act": true, "max": false, "full": false, "x": 2, "y": 34, "w": 640, "h": 480}]}+ echo
+
++ echo '== terminal'
+== terminal
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+/usr/bin/env: error while loading shared libraries: libc.so.6: cannot stat shared object: Operation not permitted
++ rc=127
++ '[' 127 '!=' 127 ']'
++ sleep 1
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00800003  0 xfce4-terminal.Xfce4-terminal  runnervm0bzw9 Terminal - 
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x800003", "w": [{"id": "0x800003", "cls": "xfce4-terminal.Xfce4-terminal", "title": "Terminal - ", "min": false, "act": true, "max": false, "full": false, "x": 2, "y": 34, "w": 1102, "h": 676}]}+ echo
+
++ echo '== notepad'
+== notepad
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x0080000c  0 mousepad.Mousepad     runnervm0bzw9 Untitled 1 - Mousepad
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x80000c", "w": [{"id": "0x80000c", "cls": "mousepad.Mousepad", "title": "Untitled 1 - Mousepad", "min": false, "act": true, "max": false, "full": false, "x": 2, "y": 34, "w": 640, "h": 480}]}+ echo
+
++ echo '== calculator'
+== calculator
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00800002  0 galculator.Galculator  runnervm0bzw9 galculator
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x800002", "w": [{"id": "0x800002", "cls": "galculator.Galculator", "title": "galculator", "min": false, "act": true, "max": false, "full": false, "x": 617, "y": 299, "w": 366, "h": 358}]}+ echo
+
++ echo '== xournal'
+== xournal
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00800009  0 xournalpp.Xournalpp   runnervm0bzw9 Unsaved Document - Xournal++
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x800009", "w": [{"id": "0x800009", "cls": "xournalpp.Xournalpp", "title": "Unsaved Document - Xournal++", "min": false, "act": true, "max": false, "full": false, "x": 2, "y": 34, "w": 800, "h": 600}]}+ echo
+
++ echo '== mypaint'
+== mypaint
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x0080001b  0 mypaint.MyPaint       runnervm0bzw9 MyPaint
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x80001b", "w": [{"id": "0x80001b", "cls": "mypaint.MyPaint", "title": "MyPaint", "min": false, "act": true, "max": false, "full": false, "x": 52, "y": 66, "w": 1500, "h": 868}]}+ echo
+
++ echo '== paint'
+== paint
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+/usr/bin/env: error while loading shared libraries: libc.so.6: cannot stat shared object: Operation not permitted
++ rc=127
++ '[' 127 '!=' 127 ']'
++ sleep 1
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00800006  0 com.github.maoschanz.drawing.Drawing  runnervm0bzw9 Unsaved file ~ Pencil - Press <Alt> to toggle the 'outline' option
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x800006", "w": [{"id": "0x800006", "cls": "com.github.maoschanz.drawing.Drawing", "title": "Unsaved file ~ Pencil - Press <Alt> to toggle the 'outline' option", "min": false, "act": true, "max": false, "full": false, "x": 2, "y": 34, "w": 900, "h": 500}]}+ echo
+
++ echo '== photos'
+== photos
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00800006  0 ristretto.Ristretto   runnervm0bzw9 Image Viewer
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x800006", "w": [{"id": "0x800006", "cls": "ristretto.Ristretto", "title": "Image Viewer", "min": false, "act": true, "max": false, "full": false, "x": 500, "y": 258, "w": 600, "h": 440}]}+ echo
+
++ echo '== camera'
+== camera
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x0080002d  0 mhyos-kamera.Mhyos-kamera            N/A Kamera
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x80002d", "w": [{"id": "0x80002d", "cls": "mhyos-kamera.Mhyos-kamera", "title": "Kamera", "min": false, "act": true, "max": false, "full": false, "x": 2, "y": 34, "w": 1040, "h": 660}]}+ echo
+
++ echo '== video'
+== video
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00800002  0 io.github.celluloid_player.Celluloid.Io.github.celluloid_player.Celluloid  runnervm0bzw9 Celluloid
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x800002", "w": [{"id": "0x800002", "cls": "io.github.celluloid_player.Celluloid.Io.github.celluloid_player.Celluloid", "title": "Celluloid", "min": false, "act": true, "max": false, "full": false, "x": 0, "y": 0, "w": 646, "h": 530}]}+ echo
+
++ echo '== thonny'
+== thonny
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00800021  0 thonny.Thonny                   N/A Thonny  -  <untitled>  @  1 : 1
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x800021", "w": [{"id": "0x800021", "cls": "thonny.Thonny", "title": "Thonny  -  <untitled>  @  1 : 1", "min": false, "act": true, "max": false, "full": false, "x": 152, "y": 84, "w": 800, "h": 683}]}+ echo
+
++ echo '== taskmgr'
+== taskmgr
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00800006  0 xfce4-taskmanager.Xfce4-taskmanager  runnervm0bzw9 Task Manager
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x800006", "w": [{"id": "0x800006", "cls": "xfce4-taskmanager.Xfce4-taskmanager", "title": "Task Manager", "min": false, "act": true, "max": false, "full": false, "x": 569, "y": 178, "w": 461, "h": 600}]}+ echo
+
++ echo '== xfsettings'
+== xfsettings
++ PE wmctrl -lx
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+/usr/bin/env: error while loading shared libraries: libc.so.6: cannot stat shared object: Operation not permitted
++ rc=127
++ '[' 127 '!=' 127 ']'
++ sleep 1
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin wmctrl -lx
+0x00400048 -1 xfdesktop.Xfdesktop   runnervm0bzw9 Desktop
+0x00800006  0 xfce4-settings-manager.Xfce4-settings-manager  runnervm0bzw9 Settings
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cat /home/runner/work/linux-tab/linux-tab/work/run/windows.json
+{"active": "0x800006", "w": [{"id": "0x800006", "cls": "xfce4-settings-manager.Xfce4-settings-manager", "title": "Settings", "min": false, "act": true, "max": false, "full": false, "x": 480, "y": 250, "w": 640, "h": 500}]}+ echo
+

@@ -1,0 +1,9 @@
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env CUPS_SERVER=/tmp/mhyos-cups/cups.sock timeout 120 soffice --headless --norestore -env:UserInstallation=file:///tmp/lo-cetak --pt MhyOs /tmp/cetak.txt
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env CUPS_SERVER=/tmp/mhyos-cups/cups.sock timeout 120 soffice --headless --norestore -env:UserInstallation=file:///tmp/lo-cetak --pt MhyOs /tmp/cetak.txt
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin env CUPS_SERVER=/tmp/mhyos-cups/cups.sock timeout 120 soffice --headless --norestore -env:UserInstallation=file:///tmp/lo-cetak --pt MhyOs /tmp/cetak.txt
+Warning: failed to launch javaldx - java may not function correctly
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0

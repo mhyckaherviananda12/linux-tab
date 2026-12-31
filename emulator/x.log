@@ -1,0 +1,107 @@
+TurboVNC Server (Xvnc) 64-bit v3.2.1 (build 20251007)
+Copyright (C) 1999-2025 The VirtualGL Project and many others (see README.md)
+Visit http://www.TurboVNC.org for more information on TurboVNC
+
+31/12/2026 00:52:25 Enabled security type 'none'
+31/12/2026 00:52:25 Desktop name 'x11' (ip-10-0-139-108:1)
+31/12/2026 00:52:25 Protocol versions supported: 3.3, 3.7, 3.8, 3.7t, 3.8t
+31/12/2026 00:52:25 Listening for VNC connections on TCP port 5901
+31/12/2026 00:52:25   Interface 127.0.0.1
+31/12/2026 00:52:25 Framebuffer: BGRX 8/8/8/8
+31/12/2026 00:52:25 New desktop size: 1600 x 1000
+31/12/2026 00:52:25 New screen layout:
+31/12/2026 00:52:25   0x00000040 (output 0x00000040): 1600x1000+0+0
+31/12/2026 00:52:25 Maximum clipboard transfer size: 1048576 bytes
+31/12/2026 00:52:25 VNC extension running!
+
+31/12/2026 00:52:36 [1] Got connection from 127.0.0.1 on port 41907
+31/12/2026 00:52:37 [1] Normal socket connection
+31/12/2026 00:52:37 [1] Using protocol version 3.8
+31/12/2026 00:52:37 [1] rfbSendSecurityTypeList: advertise sectype tight
+31/12/2026 00:52:37 Number of connected clients: 1
+31/12/2026 00:52:37 [1] Pixel format:
+31/12/2026 00:52:37 [1]   32 bpp, depth 24, little endian
+31/12/2026 00:52:37 [1]   true colour: max r 255 g 255 b 255, shift r 16 g 8 b 0
+31/12/2026 00:52:37 [1]   no translation needed
+31/12/2026 00:52:37 [1] Using raw encoding
+31/12/2026 00:52:37 [1] Enabling CopyRect encoding
+31/12/2026 00:52:37 [1] Enabling full-color cursor updates
+31/12/2026 00:52:37 [1] Enabling Desktop Size protocol extension
+31/12/2026 00:52:37 [1] Enabling Extended Clipboard protocol extension
+31/12/2026 00:52:37 [1] Enabling GII protocol extension
+31/12/2026 00:52:37 [1] Client clipboard capabilities:
+31/12/2026 00:52:37 [1] - Plain text (limit = 0 bytes)
+31/12/2026 00:52:37 [1] Client supports GII version 1
+31/12/2026 00:52:37 [1] GII Device Create: MhyOs stylus
+31/12/2026 00:52:37 [1] GII device ID = 1
+31/12/2026 00:53:06 [1] Client gone
+31/12/2026 00:53:06 [1] Statistics:
+31/12/2026 00:53:06 [1]   key events received 0, pointer events 42
+31/12/2026 00:53:06 [1]   framebuffer updates 77, rectangles 291, bytes 191080612
+31/12/2026 00:53:06 [1]     cursor shape updates 10, bytes 12056
+31/12/2026 00:53:06 [1]     Raw rectangles 237, bytes 191067852
+31/12/2026 00:53:06 [1]     CopyRect rectangles 44, bytes 704
+31/12/2026 00:53:06 [1]   raw equivalent 191.067852 Mbytes, compression ratio 1.000000
+31/12/2026 00:53:06 Device 'MhyOs stylus' no longer used by any clients.  Deleting.
+31/12/2026 00:53:06 Number of connected clients: 0
+
+31/12/2026 00:53:08 [2] Got connection from 127.0.0.1 on port 60885
+31/12/2026 00:53:08 [2] Normal socket connection
+31/12/2026 00:53:08 [2] Using protocol version 3.8
+31/12/2026 00:53:08 [2] rfbSendSecurityTypeList: advertise sectype tight
+31/12/2026 00:53:08 Number of connected clients: 1
+31/12/2026 00:53:09 [2] Pixel format:
+31/12/2026 00:53:09 [2]   32 bpp, depth 24, little endian
+31/12/2026 00:53:09 [2]   true colour: max r 255 g 255 b 255, shift r 0 g 8 b 16
+31/12/2026 00:53:09 [2] Enabling CopyRect encoding
+31/12/2026 00:53:09 [2] Using tight encoding
+31/12/2026 00:53:09 [2] rfbProcessClientNormalMessage: ignoring unknown encoding -260 (fffffefc)
+31/12/2026 00:53:09 [2] rfbProcessClientNormalMessage: ignoring unknown encoding 21 (15)
+31/12/2026 00:53:09 [2] Using JPEG subsampling 0, Q79
+31/12/2026 00:53:09 [2] Enabling Desktop Size protocol extension
+31/12/2026 00:53:09 [2] Enabling LastRect protocol extension
+31/12/2026 00:53:09 [2] Enabling QEMU Extended Key Event protocol extension
+31/12/2026 00:53:09 [2] Enabling QEMU LED State protocol extension
+31/12/2026 00:53:09 [2] Enabling Extended Desktop Size protocol extension
+31/12/2026 00:53:09 [2] rfbProcessClientNormalMessage: ignoring unknown encoding -309 (fffffecb)
+31/12/2026 00:53:09 [2] Enabling Fence protocol extension
+31/12/2026 00:53:09 [2] Enabling Continuous Updates protocol extension
+31/12/2026 00:53:09 [2] rfbProcessClientNormalMessage: ignoring unknown encoding -307 (fffffecd)
+31/12/2026 00:53:09 [2] Enabling Extended Clipboard protocol extension
+31/12/2026 00:53:09 [2] rfbProcessClientNormalMessage: ignoring unknown encoding 1464686180 (574d5664)
+31/12/2026 00:53:09 [2] Enabling full-color cursor updates
+31/12/2026 00:53:09 [2] Using Tight compression level 1
+31/12/2026 00:53:09 Using 4 threads for Tight encoding
+31/12/2026 00:53:09 [2] Client clipboard capabilities:
+31/12/2026 00:53:09 [2] - Plain text (limit = 0 bytes)
+31/12/2026 00:53:09 [2] Continuous updates enabled
+31/12/2026 00:53:09 [2] Continuous updates enabled
+31/12/2026 00:53:17 [2] Client gone
+31/12/2026 00:53:17 [2] Statistics:
+31/12/2026 00:53:17 [2]   framebuffer updates 109, rectangles 11025, bytes 5659154
+31/12/2026 00:53:17 [2]     LastRect markers 107, bytes 1284
+31/12/2026 00:53:17 [2]     cursor shape updates 3, bytes 3020
+31/12/2026 00:53:17 [2]     Tight rectangles 10915, bytes 5654850
+31/12/2026 00:53:17 [2]   raw equivalent 359.482552 Mbytes, compression ratio 63.570661
+31/12/2026 00:53:17 Number of connected clients: 0
+
+31/12/2026 00:53:18 [3] Got connection from 127.0.0.1 on port 48135
+31/12/2026 00:53:18 [3] Normal socket connection
+31/12/2026 00:53:18 [3] Using protocol version 3.8
+31/12/2026 00:53:18 [3] rfbSendSecurityTypeList: advertise sectype tight
+31/12/2026 00:53:18 Number of connected clients: 1
+31/12/2026 00:53:18 [3] Pixel format:
+31/12/2026 00:53:18 [3]   32 bpp, depth 24, little endian
+31/12/2026 00:53:18 [3]   true colour: max r 255 g 255 b 255, shift r 16 g 8 b 0
+31/12/2026 00:53:18 [3]   no translation needed
+31/12/2026 00:53:18 [3] Using raw encoding
+31/12/2026 00:53:18 [3] Enabling CopyRect encoding
+31/12/2026 00:53:18 [3] Enabling full-color cursor updates
+31/12/2026 00:53:18 [3] Enabling Desktop Size protocol extension
+31/12/2026 00:53:18 [3] Enabling Extended Clipboard protocol extension
+31/12/2026 00:53:18 [3] Enabling GII protocol extension
+31/12/2026 00:53:18 [3] Client clipboard capabilities:
+31/12/2026 00:53:18 [3] - Plain text (limit = 0 bytes)
+31/12/2026 00:53:18 [3] Client supports GII version 1
+31/12/2026 00:53:18 [3] GII Device Create: MhyOs stylus
+31/12/2026 00:53:18 [3] GII device ID = 1

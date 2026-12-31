@@ -1,0 +1,25 @@
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'CLI=$(ls /opt/arduino-ide/resources/app/lib/backend/resources/arduino-cli 2>/dev/null || command -v arduino-cli); echo "CLI=$CLI"; [ -n "$CLI" ] || exit 2
+  "$CLI" version && "$CLI" core update-index && "$CLI" core install arduino:avr && "$CLI" sketch new /tmp/Kedip &&
+  "$CLI" compile -b arduino:avr:uno /tmp/Kedip'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'CLI=$(ls /opt/arduino-ide/resources/app/lib/backend/resources/arduino-cli 2>/dev/null || command -v arduino-cli); echo "CLI=$CLI"; [ -n "$CLI" ] || exit 2
+  "$CLI" version && "$CLI" core update-index && "$CLI" core install arduino:avr && "$CLI" sketch new /tmp/Kedip &&
+  "$CLI" compile -b arduino:avr:uno /tmp/Kedip'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'CLI=$(ls /opt/arduino-ide/resources/app/lib/backend/resources/arduino-cli 2>/dev/null || command -v arduino-cli); echo "CLI=$CLI"; [ -n "$CLI" ] || exit 2
+  "$CLI" version && "$CLI" core update-index && "$CLI" core install arduino:avr && "$CLI" sketch new /tmp/Kedip &&
+  "$CLI" compile -b arduino:avr:uno /tmp/Kedip'
+CLI=
++ rc=2
++ '[' 2 '!=' 127 ']'
++ return 2
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p /tmp/ab && timeout 400 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn arduino:avr:uno -build-path /tmp/ab /opt/arduino/examples/01.Basics/Blink/Blink.ino'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p /tmp/ab && timeout 400 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn arduino:avr:uno -build-path /tmp/ab /opt/arduino/examples/01.Basics/Blink/Blink.ino'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p /tmp/ab && timeout 400 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn arduino:avr:uno -build-path /tmp/ab /opt/arduino/examples/01.Basics/Blink/Blink.ino'
+Sketch uses 924 bytes (2%) of program storage space. Maximum is 32256 bytes.
+Global variables use 9 bytes (0%) of dynamic memory, leaving 2039 bytes for local variables. Maximum is 2048 bytes.
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0

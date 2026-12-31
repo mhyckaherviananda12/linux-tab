@@ -1,0 +1,46 @@
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink -0 --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root GEOM=1600x1000 DPI=120 PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/start-x
+TurboVNC Server (Xvnc) 64-bit v3.2.1 (build 20251007)
+Copyright (C) 1999-2025 The VirtualGL Project and many others (see README.md)
+Visit http://www.TurboVNC.org for more information on TurboVNC
+
+31/12/2026 00:33:25 Enabled security type 'none'
+31/12/2026 00:33:25 Desktop name 'MhyOs' (runnervm0bzw9:1)
+31/12/2026 00:33:25 Protocol versions supported: 3.3, 3.7, 3.8, 3.7t, 3.8t
+31/12/2026 00:33:25 Listening for VNC connections on TCP port 5901
+31/12/2026 00:33:25   Interface 127.0.0.1
+31/12/2026 00:33:25 Framebuffer: BGRX 8/8/8/8
+31/12/2026 00:33:25 New desktop size: 1600 x 1000
+31/12/2026 00:33:25 New screen layout:
+31/12/2026 00:33:25   0x00000040 (output 0x00000040): 1600x1000+0+0
+31/12/2026 00:33:25 Maximum clipboard transfer size: 4194304 bytes
+31/12/2026 00:33:25 VNC extension running!
+
+31/12/2026 00:39:05 [1] Got connection from 127.0.0.1 on port 48786
+31/12/2026 00:39:05 [1] Normal socket connection
+31/12/2026 00:39:05 [1] Using protocol version 3.8
+31/12/2026 00:39:05 [1] rfbSendSecurityTypeList: advertise sectype tight
+31/12/2026 00:39:05 Number of connected clients: 1
+31/12/2026 00:39:05 [1] Pixel format:
+31/12/2026 00:39:05 [1]   32 bpp, depth 24, little endian
+31/12/2026 00:39:05 [1]   true colour: max r 255 g 255 b 255, shift r 16 g 8 b 0
+31/12/2026 00:39:05 [1]   no translation needed
+31/12/2026 00:39:05 [1] Using raw encoding
+31/12/2026 00:39:05 [1] Enabling CopyRect encoding
+31/12/2026 00:39:05 [1] Enabling full-color cursor updates
+31/12/2026 00:39:05 [1] Enabling Desktop Size protocol extension
+31/12/2026 00:39:05 [1] Enabling Extended Clipboard protocol extension
+31/12/2026 00:39:05 [1] Enabling GII protocol extension
+31/12/2026 00:39:05 [1] Client clipboard capabilities:
+31/12/2026 00:39:05 [1] - Plain text (limit = 0 bytes)
+31/12/2026 00:39:05 [1] Client supports GII version 1
+31/12/2026 00:39:05 [1] GII Device Create: MhyOs stylus
+31/12/2026 00:39:05 [1] GII device ID = 1
+31/12/2026 00:39:16 [1] Client gone
+31/12/2026 00:39:16 [1] Statistics:
+31/12/2026 00:39:16 [1]   key events received 0, pointer events 1
+31/12/2026 00:39:16 [1]   framebuffer updates 241, rectangles 1084, bytes 19211587
+31/12/2026 00:39:16 [1]     cursor shape updates 4, bytes 19887
+31/12/2026 00:39:16 [1]     Raw rectangles 1080, bytes 19191700
+31/12/2026 00:39:16 [1]   raw equivalent 19.191700 Mbytes, compression ratio 1.000000
+31/12/2026 00:39:16 Device 'MhyOs stylus' no longer used by any clients.  Deleting.
+31/12/2026 00:39:16 Number of connected clients: 0

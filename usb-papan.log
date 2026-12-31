@@ -1,0 +1,91 @@
+client
+B {"baud": 115200}
+L {"dtr": false, "rts": false}
+O {"baud": 115200}
+L {"dtr": true, "rts": true}
+W 3020
+flash tertulis 0 byte
+W 3020
+flash tertulis 0 byte
+W 3020
+flash tertulis 0 byte
+W 418120
+flash tertulis 0 byte
+W 418220
+flash tertulis 0 byte
+W 428600000101010103ffffffff008004000000800020
+flash tertulis 0 byte
+W 450504d7c20020
+flash tertulis 0 byte
+W 5020
+flash tertulis 0 byte
+W 7520
+flash tertulis 0 byte
+W 55000020
+flash tertulis 0 byte
+W 640080460c945c000c946e000c946e000c946e000c946e000c946e000c946e000c946e000c946e000c946e000c946e00
+flash tertulis 128 byte
+W 55400020
+flash tertulis 128 byte
+W 640080460404040402020202020203030303030301020408102040800102040810200102040810200000000800020100
+flash tertulis 256 byte
+W 55800020
+flash tertulis 256 byte
+W 64008046213019f1223029f1f0e0ee0fff1fee58ff4fa591b4912fb7f894ec91811126c090959e239c932fbf08952730
+flash tertulis 384 byte
+W 55c00020
+flash tertulis 384 byte
+W 64008046b091080126b5a89b05c02f3f19f00196a11db11d3fbfba2fa92f982f8827bc01cd01620f711d811d911d42e0
+flash tertulis 512 byte
+W 55000120
+flash tertulis 512 byte
+W 64008046880e83e0981ea11cb11cc114d104e104f10429f7ff90ef90df90cf90bf90af909f908f9008951f920f920fb6
+flash tertulis 640 byte
+W 55400120
+flash tertulis 640 byte
+W 6400804608010196a11db11d8093050190930601a0930701b0930801bf91af919f918f913f912f910f900fbe0f901f90
+flash tertulis 768 byte
+W 55800120
+flash tertulis 768 byte
+W 640080468091b10084608093b1008091b00081608093b00080917a00846080937a0080917a00826080937a0080917a00
+flash tertulis 896 byte
+W 55c00120
+flash tertulis 896 byte
+W 640080460e94dd0080e00e9470000e94dd002097a1f30e940000f1cff894ffcfffffffffffffffffffffffffffffffff
+flash tertulis 1024 byte
+W 55000020
+flash tertulis 1024 byte
+W 7400804620
+flash tertulis 1024 byte
+W 55400020
+flash tertulis 1024 byte
+W 7400804620
+flash tertulis 1024 byte
+W 55800020
+flash tertulis 1024 byte
+W 7400804620
+flash tertulis 1024 byte
+W 55c00020
+flash tertulis 1024 byte
+W 7400804620
+flash tertulis 1024 byte
+W 55000120
+flash tertulis 1024 byte
+W 7400804620
+flash tertulis 1024 byte
+W 55400120
+flash tertulis 1024 byte
+W 7400804620
+flash tertulis 1024 byte
+W 55800120
+flash tertulis 1024 byte
+W 7400804620
+flash tertulis 1024 byte
+W 55c00120
+flash tertulis 1024 byte
+W 7400804620
+flash tertulis 1024 byte
+W 5120
+flash tertulis 1024 byte
+L {"dtr": false, "rts": false}
+C {"baud": 38400}

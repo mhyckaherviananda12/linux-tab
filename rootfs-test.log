@@ -1,0 +1,300 @@
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Halaman uji tercetak sebagai PDF ke jembatan Android
++ printf 'Laporan praktikum MhyOs\nBaris kedua untuk uji cetak LibreOffice\n'
++ PE env CUPS_SERVER=/tmp/mhyos-cups/cups.sock timeout 120 soffice --headless --norestore -env:UserInstallation=file:///tmp/lo-cetak --pt MhyOs /tmp/cetak.txt
+++ seq 1 40
++ for i in $(seq 1 40)
++ '[' -s /home/runner/work/linux-tab/linux-tab/shots/cetak-2.pdf ']'
++ sleep 1
++ for i in $(seq 1 40)
++ '[' -s /home/runner/work/linux-tab/linux-tab/shots/cetak-2.pdf ']'
++ break
++ head -c 5 /home/runner/work/linux-tab/linux-tab/shots/cetak-2.pdf
++ grep -q %PDF
++ lulus 'LibreOffice mencetak ke printer MhyOs dan sampai sebagai PDF'
++ echo 'LULUS LibreOffice mencetak ke printer MhyOs dan sampai sebagai PDF'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS LibreOffice mencetak ke printer MhyOs dan sampai sebagai PDF
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/cups-error.log /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/cups-mulai.log /home/runner/work/linux-tab/linux-tab/shots/
++ echo 'mhyos-tema gelap malam'
++ sleep 4
++ echo xfce4-terminal
++ echo thunar
++ sleep 6
++ snap tema-gelap
++ P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/tema-gelap.png
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/tema-gelap.png
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/tema-gelap.png
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cp /home/runner/work/linux-tab/linux-tab/work/run/tema-gelap.png /home/runner/work/linux-tab/linux-tab/shots/
++ lulus 'tangkapan tema-gelap'
++ echo 'LULUS tangkapan tema-gelap'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS tangkapan tema-gelap
++ PE xfconf-query -c xsettings -p /Net/ThemeName
++ grep -qi dark /home/runner/work/linux-tab/linux-tab/shots/tema-gelap.txt
+++ cat /home/runner/work/linux-tab/linux-tab/shots/tema-gelap.txt
++ lulus 'Mode gelap berlaku di Linux (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
+Fluent-round-Dark
++ rc=0
++ '\''['\'' 0 '\''!='\'' 127 '\'']'\''
++ return 0)'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
++ echo 'LULUS Mode gelap berlaku di Linux (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
+Fluent-round-Dark
++ rc=0
++ '\''['\'' 0 '\''!='\'' 127 '\'']'\''
++ return 0)'
+LULUS Mode gelap berlaku di Linux (+ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin xfconf-query -c xsettings -p /Net/ThemeName
+Fluent-round-Dark
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0)
++ PE pkill -f '[x]fce4-terminal'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-terminal'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-terminal'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-terminal'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ PE pkill -x thunar
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -x thunar
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -x thunar
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -x thunar
++ rc=1
++ '[' 1 '!=' 127 ']'
++ return 1
++ echo 'mhyos-tema terang aurora'
++ sleep 3
++ echo xfce4-appfinder
++ sleep 6
++ snap program-lain
++ P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/program-lain.png
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/program-lain.png
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/program-lain.png
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cp /home/runner/work/linux-tab/linux-tab/work/run/program-lain.png /home/runner/work/linux-tab/linux-tab/shots/
++ lulus 'tangkapan program-lain'
++ echo 'LULUS tangkapan program-lain'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS tangkapan program-lain
++ PE pkill -f '[x]fce4-appfinder'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-appfinder'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-appfinder'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]fce4-appfinder'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ echo mhyos-kamera
++ sleep 8
++ for coba in 1 2 3
++ PE bash -c 'xdotool search --class mhyos-kamera | head -1 | xargs -I{} xdotool windowactivate --sync {} key space; sleep 2; ls -la /sdcard/DCIM/MhyOs /root/Gambar'
++ grep -q 'cannot stat shared object' /home/runner/work/linux-tab/linux-tab/shots/foto.log
++ break
++ ls /home/runner/work/linux-tab/linux-tab/work/rootfs/sdcard/DCIM/MhyOs/Foto_20261231_003852.jpg '/home/runner/work/linux-tab/linux-tab/work/rootfs/root/Gambar/Foto_*.jpg'
++ grep -q Foto_
++ lulus 'Kamera memotret dan menyimpan foto'
++ echo 'LULUS Kamera memotret dan menyimpan foto'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Kamera memotret dan menyimpan foto
++ PE pkill -f '[m]hyos-kamera'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[m]hyos-kamera'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[m]hyos-kamera'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[m]hyos-kamera'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ command -v javac
++ cat
++ chmod +x /home/runner/work/linux-tab/linux-tab/work/klip.sh
++ echo xournalpp
++ sleep 9
++ PE bash -c 'wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'wmctrl -r :ACTIVE: -b add,maximized_vert,maximized_horz'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ sleep 2
++ snap catatan-tangan
++ P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/catatan-tangan.png
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/catatan-tangan.png
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/catatan-tangan.png
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cp /home/runner/work/linux-tab/linux-tab/work/run/catatan-tangan.png /home/runner/work/linux-tab/linux-tab/shots/
++ lulus 'tangkapan catatan-tangan'
++ echo 'LULUS tangkapan catatan-tangan'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS tangkapan catatan-tangan
++ mkdir -p /home/runner/work/linux-tab/linux-tab/work/jv
++ LC_ALL=C.UTF-8
++ javac -encoding UTF-8 -d /home/runner/work/linux-tab/linux-tab/work/jv app/src/main/java/app/linuxtab/VncClient.java ci/java/UjiLayar.java
++ LC_ALL=C.UTF-8
++ java -Djava.awt.headless=true -cp /home/runner/work/linux-tab/linux-tab/work/jv app.linuxtab.UjiLayar 560 330 600 /home/runner/work/linux-tab/linux-tab/shots/s-pen.png /home/runner/work/linux-tab/linux-tab/work/klip.sh
++ grep '^LULUS\|^GAGAL' /home/runner/work/linux-tab/linux-tab/shots/s-pen.log
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS X server punya perangkat S Pen
+LULUS garis menebal mengikuti tekanan S Pen (1 lalu 4 piksel)
+LULUS teks dari Android ditempel di Linux [dari Android → Ω / baris dua]
+LULUS teks yang disalin di Linux sampai ke Android [dari Linux €]
++ grep -q '^LULUS X server punya' /home/runner/work/linux-tab/linux-tab/shots/s-pen.log
++ PE pkill -f '[x]ournalpp'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]ournalpp'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]ournalpp'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[x]ournalpp'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ PE bash -c 'mkdir -p "/tmp/dari android"; printf "print(1)\n" > "/tmp/dari android/coba kita.py"'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p "/tmp/dari android"; printf "print(1)\n" > "/tmp/dari android/coba kita.py"'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p "/tmp/dari android"; printf "print(1)\n" > "/tmp/dari android/coba kita.py"'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -c 'mkdir -p "/tmp/dari android"; printf "print(1)\n" > "/tmp/dari android/coba kita.py"'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ echo 'mhyos-buka '\''/tmp/dari android/coba kita.py'\'''
++ sleep 12
++ snap buka-berkas
++ P /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/buka-berkas.png
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/buka-berkas.png
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root DISPLAY=:1 PATH=/usr/bin:/bin scrot -o /run/linuxtab/buka-berkas.png
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ cp /home/runner/work/linux-tab/linux-tab/work/run/buka-berkas.png /home/runner/work/linux-tab/linux-tab/shots/
++ lulus 'tangkapan buka-berkas'
++ echo 'LULUS tangkapan buka-berkas'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS tangkapan buka-berkas
++ grep -q 'coba kita.py' /home/runner/work/linux-tab/linux-tab/work/run/windows.json
++ lulus 'berkas Android terbuka di aplikasi yang sesuai'
++ echo 'LULUS berkas Android terbuka di aplikasi yang sesuai'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS berkas Android terbuka di aplikasi yang sesuai
++ PE pkill -f '[t]honny'
++ P /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[t]honny'
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[t]honny'
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 DISPLAY=:1 USER=user PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin pkill -f '[t]honny'
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0
++ '[' -f out/paket/esp32.tar.xz ']'
++ for k in esp32 esp32s3 esp32c3
++ tar --no-same-owner -xJf out/paket/esp32.tar.xz -C /home/runner/work/linux-tab/linux-tab/work/rootfs
++ for k in esp32 esp32s3 esp32c3
++ tar --no-same-owner -xJf out/paket/esp32s3.tar.xz -C /home/runner/work/linux-tab/linux-tab/work/rootfs
++ for k in esp32 esp32s3 esp32c3
++ tar --no-same-owner -xJf out/paket/esp32c3.tar.xz -C /home/runner/work/linux-tab/linux-tab/work/rootfs
++ esp esp32 ESP32
+++ date +%s
++ local t0=1798677577
++ PE bash -c 'mkdir -p /tmp/esp-$0 /tmp/WifiUji; printf "#include <WiFi.h>\n#include <Wire.h>\nvoid setup(){ Serial.begin(115200); WiFi.begin(\"a\",\"b\"); Wire.begin(); ledcAttach(2, 5000, 8); }\nvoid loop(){ ledcWrite(2, millis() %% 255); delay(10); }\n" > /tmp/WifiUji/WifiUji.ino
+    timeout 900 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn esp32:esp32:$0 -build-path /tmp/esp-$0 /tmp/WifiUji/WifiUji.ino && ls -la /tmp/esp-$0/*.bin' esp32
++ grep -q WifiUji.ino.bin /home/runner/work/linux-tab/linux-tab/shots/esp-esp32.log
+++ date +%s
++ lulus 'ESP32 mengompilasi sketsa WiFi dalam 106 detik'
++ echo 'LULUS ESP32 mengompilasi sketsa WiFi dalam 106 detik'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS ESP32 mengompilasi sketsa WiFi dalam 106 detik
++ esp esp32s3 ESP32-S3
+++ date +%s
++ local t0=1798677683
++ PE bash -c 'mkdir -p /tmp/esp-$0 /tmp/WifiUji; printf "#include <WiFi.h>\n#include <Wire.h>\nvoid setup(){ Serial.begin(115200); WiFi.begin(\"a\",\"b\"); Wire.begin(); ledcAttach(2, 5000, 8); }\nvoid loop(){ ledcWrite(2, millis() %% 255); delay(10); }\n" > /tmp/WifiUji/WifiUji.ino
+    timeout 900 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn esp32:esp32:$0 -build-path /tmp/esp-$0 /tmp/WifiUji/WifiUji.ino && ls -la /tmp/esp-$0/*.bin' esp32s3
++ grep -q WifiUji.ino.bin /home/runner/work/linux-tab/linux-tab/shots/esp-esp32s3.log
+++ date +%s
++ lulus 'ESP32-S3 mengompilasi sketsa WiFi dalam 134 detik'
++ echo 'LULUS ESP32-S3 mengompilasi sketsa WiFi dalam 134 detik'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS ESP32-S3 mengompilasi sketsa WiFi dalam 134 detik
++ esp esp32c3 ESP32-C3
+++ date +%s
++ local t0=1798677817
++ PE bash -c 'mkdir -p /tmp/esp-$0 /tmp/WifiUji; printf "#include <WiFi.h>\n#include <Wire.h>\nvoid setup(){ Serial.begin(115200); WiFi.begin(\"a\",\"b\"); Wire.begin(); ledcAttach(2, 5000, 8); }\nvoid loop(){ ledcWrite(2, millis() %% 255); delay(10); }\n" > /tmp/WifiUji/WifiUji.ino
+    timeout 900 /opt/arduino/arduino-builder -compile -hardware /opt/arduino/hardware -tools /opt/arduino/tools-builder -tools /opt/arduino/hardware/tools/avr -libraries /opt/arduino/libraries -fqbn esp32:esp32:$0 -build-path /tmp/esp-$0 /tmp/WifiUji/WifiUji.ino && ls -la /tmp/esp-$0/*.bin' esp32c3
++ grep -q WifiUji.ino.bin /home/runner/work/linux-tab/linux-tab/shots/esp-esp32c3.log
+++ date +%s
++ lulus 'ESP32-C3 mengompilasi sketsa WiFi dalam 109 detik'
++ echo 'LULUS ESP32-C3 mengompilasi sketsa WiFi dalam 109 detik'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS ESP32-C3 mengompilasi sketsa WiFi dalam 109 detik
++ PE bash -c '/opt/arduino/hardware/esp32/esp32/tools/esptool/esptool version; cd /tmp/esp-esp32 && /opt/arduino/hardware/esp32/esp32/tools/esptool/esptool --chip esp32 image-info WifiUji.ino.bin'
++ grep -qi 'checksum.*valid' /home/runner/work/linux-tab/linux-tab/shots/esptool.log
++ lulus 'esptool membaca hasil kompilasi ESP32 dan checksumnya sah'
++ echo 'LULUS esptool membaca hasil kompilasi ESP32 dan checksumnya sah'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS esptool membaca hasil kompilasi ESP32 dan checksumnya sah
++ PE python3 -c 'import tkinter, sys; print('\''python'\'', sys.version.split()[0])'
++ lulus 'Python dan tkinter tersedia'
++ echo 'LULUS Python dan tkinter tersedia'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS Python dan tkinter tersedia
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/serialbridge.log /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/xfwm4.log /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/cmd.log /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/winlist.log /home/runner/work/linux-tab/linux-tab/work/rootfs/etc/linuxtab-aplikasi /home/runner/work/linux-tab/linux-tab/shots/
++ cp -r /home/runner/work/linux-tab/linux-tab/out/icons /home/runner/work/linux-tab/linux-tab/shots/icons
++ P /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons
++ grep -qi fluent /home/runner/work/linux-tab/linux-tab/shots/tema.txt
++ lulus 'tema Fluent terpasang'
++ echo 'LULUS tema Fluent terpasang'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS tema Fluent terpasang
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/etc/linuxtab-tema /home/runner/work/linux-tab/linux-tab/shots/
++ cp /home/runner/work/linux-tab/linux-tab/work/rootfs/tmp/dbus.log /home/runner/work/linux-tab/linux-tab/shots/
++ echo 'RINGKASAN selesai'
++ kill 2896 2897 2898 2899
++ kill 2928
++ pkill -f start-x
++ pkill -f Xtigervnc
++ pkill -f Xturbo
++ python3 - /home/runner/work/linux-tab/linux-tab
+tanpa logo []
++ lulus 'semua aplikasi punya logo'
++ echo 'LULUS semua aplikasi punya logo'
++ tee -a /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+LULUS semua aplikasi punya logo
++ grep -qE '^GAGAL (desktop|suara|ESP32|garis|teks|X server|logo|daftar jendela|taskbar)' /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
+++ grep -c '^GAGAL aplikasi' /home/runner/work/linux-tab/linux-tab/shots/hasil.txt
++ '[' 0 -ge 3 ']'
++ exit 0

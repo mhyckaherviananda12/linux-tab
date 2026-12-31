@@ -1,0 +1,36 @@
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i PATH=/usr/bin:/bin ls /usr/share/themes /usr/share/icons
+/usr/share/icons:
+Adwaita
+Fluent
+Fluent-cursors
+Fluent-dark
+Fluent-light
+default
+hicolor
+
+/usr/share/themes:
+Adwaita
+Adwaita-dark
+Bright
+Daloa
+Default
+Default-hdpi
+Default-xhdpi
+Emacs
+Fluent-round
+Fluent-round-Dark
+Fluent-round-Dark-compact
+Fluent-round-Light
+Fluent-round-Light-compact
+Fluent-round-compact
+Kokodi
+Moheli
+Retro
+Smoke
+ZOMG-PONIES!
++ rc=0
++ '[' 0 '!=' 127 ']'
++ return 0

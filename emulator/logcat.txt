@@ -1,0 +1,238 @@
+12-31 00:51:25.925  1043  1078 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{app.linuxtab/app.linuxtab.MainActivity}
+12-31 00:51:27.869   491  1392 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.linuxtab/.MainActivity} from uid 2000
+12-31 00:51:27.879   491  1392 V SplashScreenExceptionList: SplashScreen checking exception for package app.linuxtab (target sdk:28) -> false
+12-31 00:51:27.915   491  2166 D CoreBackPreview: Window{aa9930 u0 Splash Screen app.linuxtab}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cfc5e48, mPriority=0}
+12-31 00:51:27.926   491   527 I ActivityManager: Start proc 5430:app.linuxtab/u0a174 for next-top-activity {app.linuxtab/app.linuxtab.MainActivity}
+12-31 00:51:27.991  5430  5430 I app.linuxtab: Late-enabling -Xcheck:jni
+12-31 00:51:28.322  5430  5430 I app.linuxtab: Using CollectorTypeCC GC.
+12-31 00:51:28.322  5430  5430 W app.linuxtab: Unexpected CPU variant for x86: x86_64.
+12-31 00:51:28.322  5430  5430 W app.linuxtab: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-31 00:51:28.387  5430  5430 W ziparchive: Unable to open '/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.dm': No such file or directory
+12-31 00:51:28.387  5430  5430 W ziparchive: Unable to open '/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.dm': No such file or directory
+12-31 00:51:28.497  5430  5430 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.apk. target_sdk_version=28, uses_libraries=, library_path=/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.linuxtab
+12-31 00:51:28.512  5430  5430 V GraphicsEnvironment: ANGLE Developer option for 'app.linuxtab' set to: 'default'
+12-31 00:51:28.512  5430  5430 V GraphicsEnvironment: ANGLE GameManagerService for app.linuxtab: false
+12-31 00:51:28.686  5430  5430 W app.linuxtab: Entry not found
+12-31 00:51:28.733  5430  5430 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-31 00:51:28.733  5430  5430 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-31 00:51:28.734  5430  5430 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-31 00:51:28.734  5430  5430 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-31 00:51:28.734  5430  5430 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-31 00:51:28.744  5430  5460 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.linuxtab/app_webview/variations_seed_new"
+12-31 00:51:28.744  5430  5460 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.linuxtab/app_webview/variations_seed"
+12-31 00:51:28.790   491   527 I ActivityManager: Start proc 5465:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {app.linuxtab/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 00:51:28.859  5465  5465 I cr_WebViewApkApp: Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-31 00:51:28.883  5430  5487 E chromium: [ERROR:simple_index_file.cc(322)] Failed to write the temporary index file
+12-31 00:51:28.904   491   527 I ActivityManager: Start proc 5499:com.google.android.webview:webview_apk/u0a123 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-31 00:51:28.934   491   512 D ConnectivityService: requestNetwork for uid/pid:10174/5430 activeRequest: null callbackRequest: 134 [NetworkRequest [ REQUEST id=135, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-31 00:51:28.935   491   721 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=135, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:51:28.936   491   721 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=135, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:51:28.936   491   721 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=135, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:51:28.936   491   721 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=135, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:51:28.984  5430  5484 W app.linuxtab: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+12-31 00:51:29.065   491  1111 D CoreBackPreview: Window{2341460 u0 app.linuxtab/app.linuxtab.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@43a31de, mPriority=0}
+12-31 00:51:29.646   491   515 W ziparchive: Unable to open '/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.dm': No such file or directory
+12-31 00:51:29.655   491   515 I ActivityTaskManager: Displayed app.linuxtab/.MainActivity: +1s773ms
+12-31 00:51:29.695  5499  5544 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-31 00:51:30.043  1463  1463 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.linuxtab fieldId=-1 fieldName=null extras=null}, false)
+12-31 00:51:30.569   491  2579 W InputManager-JNI: Input channel object 'aa9930 Splash Screen app.linuxtab (client)' was disposed without first being removed with the input manager!
+12-31 00:51:30.803  5499  5535 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-31 00:51:30.803  5499  5544 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-31 00:51:30.968  5499  5544 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-31 00:51:32.846  5430  5438 I app.linuxtab: Background concurrent copying GC freed 51695(3283KB) AllocSpace objects, 24(29MB) LOS objects, 49% free, 17MB/35MB, paused 102us,12us total 134.300ms
+12-31 00:51:34.773   491   526 I ActivityManager: Deferring FGS notification in legacy app app.linuxtab/u0a174 : Notification(channel=linuxtab shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x42 color=0x00000000 vis=PRIVATE)
+12-31 00:51:36.124  1091  1353 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-31 00:51:37.585  5430  5438 I app.linuxtab: Background concurrent copying GC freed 62635(10MB) AllocSpace objects, 5(15MB) LOS objects, 49% free, 15MB/31MB, paused 38.529ms,15us total 851.946ms
+12-31 00:51:38.152  5430  5437 I app.linuxtab: Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
+12-31 00:51:44.156  5430  5438 I app.linuxtab: Background young concurrent copying GC freed 115846(20MB) AllocSpace objects, 0(0B) LOS objects, 62% free, 12MB/31MB, paused 17.751ms,11us total 262.763ms
+12-31 00:51:46.299  5723  5723 W linux-start: type=1400 audit(0.0:39): avc: granted { execute } for name="proot" dev="dm-34" ino=139986 scontext=u:r:untrusted_app_27:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.linuxtab
+12-31 00:51:46.331  5723  5723 W linux-start: type=1400 audit(0.0:40): avc: granted { execute_no_trans } for path="/data/user/0/app.linuxtab/files/proot" dev="dm-34" ino=139986 scontext=u:r:untrusted_app_27:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.linuxtab
+12-31 00:51:46.767  5735  5735 W linux-start: type=1400 audit(0.0:41): avc: granted { execute } for name="proot" dev="dm-34" ino=139986 scontext=u:r:untrusted_app_27:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.linuxtab
+12-31 00:51:46.767  5735  5735 W linux-start: type=1400 audit(0.0:42): avc: granted { execute_no_trans } for path="/data/user/0/app.linuxtab/files/proot" dev="dm-34" ino=139986 scontext=u:r:untrusted_app_27:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.linuxtab
+12-31 00:51:47.247  5750  5750 W sh      : type=1400 audit(0.0:43): avc: granted { execute } for name="winlist" dev="dm-34" ino=147892 scontext=u:r:runas_app:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.linuxtab
+12-31 00:51:47.485   491   839 I ActivityManager: Force stopping app.linuxtab appid=10174 user=0: from pid 5758
+12-31 00:51:47.488   491   839 I ActivityManager: Killing 5430:app.linuxtab/u0a174 (adj 0): stop app.linuxtab due to from pid 5758
+12-31 00:51:47.490   491   839 I ActivityManager: Killing 5465:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i0 (adj 0): isolated not needed
+12-31 00:51:47.491   491   839 W ActivityTaskManager: Force removing ActivityRecord{bbeff18 u0 app.linuxtab/.MainActivity} t9 f}}: app died, no saved state
+12-31 00:51:47.494   491   839 W InputManager-JNI: Input channel object '2341460 app.linuxtab/app.linuxtab.MainActivity (client)' was disposed without first being removed with the input manager!
+12-31 00:51:47.556  1009  1009 D CarrierSvcBindHelper: onHandleForceStop: [app.linuxtab]
+12-31 00:51:47.654   491  2546 V ActivityManager: Got obituary of 5430:app.linuxtab
+12-31 00:51:47.655   491   728 D ConnectivityService: releasing NetworkRequest [ REQUEST id=135, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ] (release request)
+12-31 00:51:54.652  4317  4317 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:51:54.822  5851  5851 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:51:54.960  5868  5868 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:51:55.136  5895  5895 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:51:55.222   491   584 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.linuxtab/.MainActivity} from uid 2000
+12-31 00:51:55.231   491   584 V SplashScreenExceptionList: SplashScreen checking exception for package app.linuxtab (target sdk:28) -> false
+12-31 00:51:55.239   491   612 D CoreBackPreview: Window{8eb541 u0 Splash Screen app.linuxtab}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c8f8827, mPriority=0}
+12-31 00:51:55.280  5926  5926 I app.linuxtab: Late-enabling -Xcheck:jni
+12-31 00:51:55.316   491   527 I ActivityManager: Start proc 5926:app.linuxtab/u0a174 for next-top-activity {app.linuxtab/app.linuxtab.MainActivity}
+12-31 00:51:55.383  5926  5926 I app.linuxtab: Using CollectorTypeCC GC.
+12-31 00:51:55.387  5926  5926 W app.linuxtab: Unexpected CPU variant for x86: x86_64.
+12-31 00:51:55.387  5926  5926 W app.linuxtab: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-31 00:51:55.518  5926  5926 W ziparchive: Unable to open '/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.dm': No such file or directory
+12-31 00:51:55.518  5926  5926 W ziparchive: Unable to open '/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.dm': No such file or directory
+12-31 00:51:55.665  5926  5926 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.apk. target_sdk_version=28, uses_libraries=, library_path=/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.linuxtab
+12-31 00:51:55.670  5926  5926 V GraphicsEnvironment: ANGLE Developer option for 'app.linuxtab' set to: 'default'
+12-31 00:51:55.670  5926  5926 V GraphicsEnvironment: ANGLE GameManagerService for app.linuxtab: false
+12-31 00:51:55.745  5926  5926 W app.linuxtab: Entry not found
+12-31 00:51:55.841  5926  5926 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-31 00:51:55.841  5926  5926 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-31 00:51:55.842  5926  5926 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-31 00:51:55.842  5926  5926 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-31 00:51:55.842  5926  5926 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-31 00:51:55.983   491   527 I ActivityManager: Start proc 5954:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {app.linuxtab/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 00:51:56.070  5954  5954 I cr_WebViewApkApp: Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-31 00:51:56.156   491   612 D ConnectivityService: requestNetwork for uid/pid:10174/5926 activeRequest: null callbackRequest: 142 [NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-31 00:51:56.158   491   721 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:51:56.158   491   721 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:51:56.159   491   721 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:51:56.159   491   721 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:51:56.221  5926  5978 W app.linuxtab: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+12-31 00:51:56.302   491  2583 D CoreBackPreview: Window{9a5eb60 u0 app.linuxtab/app.linuxtab.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b4160de, mPriority=0}
+12-31 00:51:56.963   491   515 W ziparchive: Unable to open '/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.dm': No such file or directory
+12-31 00:51:56.969   491   515 I ActivityTaskManager: Displayed app.linuxtab/.MainActivity: +1s740ms
+12-31 00:51:57.027  1463  1463 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.linuxtab fieldId=-1 fieldName=null extras=null}, false)
+12-31 00:51:57.609   491  1113 D CoreBackPreview: Window{8eb541 u0 Splash Screen app.linuxtab EXITING}: Setting back callback null
+12-31 00:51:57.609   491  1114 W InputManager-JNI: Input channel object '8eb541 Splash Screen app.linuxtab (client)' was disposed without first being removed with the input manager!
+12-31 00:52:02.145  5926  5936 I app.linuxtab: Background concurrent copying GC freed 98776(6819KB) AllocSpace objects, 22(28MB) LOS objects, 49% free, 17MB/35MB, paused 6.126ms,17us total 209.976ms
+12-31 00:52:02.382  6123  6123 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:02.956  6148  6148 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:04.007  6176  6176 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:04.687  6198  6198 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:05.428  6231  6231 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:05.824  6248  6248 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:06.118  5926  5936 I app.linuxtab: Background young concurrent copying GC freed 54314(9200KB) AllocSpace objects, 0(0B) LOS objects, 25% free, 26MB/35MB, paused 84us,14us total 280.924ms
+12-31 00:52:07.296  5926  5935 I app.linuxtab: Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
+12-31 00:52:07.689  6298  6298 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:08.250  6317  6317 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:08.831  6337  6337 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:09.072  6357  6357 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:09.264  6374  6374 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:09.487  6391  6391 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:10.011  6413  6413 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:10.335  6433  6433 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:10.944  5926  5936 I app.linuxtab: Background concurrent copying GC freed 59998(9624KB) AllocSpace objects, 5(15MB) LOS objects, 49% free, 11MB/22MB, paused 131us,13us total 434.012ms
+12-31 00:52:11.040  6450  6450 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:16.681  5926  5936 I app.linuxtab: Background young concurrent copying GC freed 65435(11MB) AllocSpace objects, 0(0B) LOS objects, 22% free, 17MB/22MB, paused 41us,36us total 1.290s
+12-31 00:52:18.383  5926  5936 I app.linuxtab: Background concurrent copying GC freed 79074(11MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 11MB/22MB, paused 38us,24us total 321.162ms
+12-31 00:52:20.619  6545  6545 W linux-start: type=1400 audit(0.0:46): avc: granted { execute } for name="proot" dev="dm-34" ino=139922 scontext=u:r:untrusted_app_27:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.linuxtab
+12-31 00:52:20.655  6545  6545 W linux-start: type=1400 audit(0.0:47): avc: granted { execute_no_trans } for path="/data/user/0/app.linuxtab/files/proot" dev="dm-34" ino=139922 scontext=u:r:untrusted_app_27:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.linuxtab
+12-31 00:52:20.767  6553  6553 W linux-start: type=1400 audit(0.0:48): avc: granted { execute } for name="proot" dev="dm-34" ino=139922 scontext=u:r:untrusted_app_27:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.linuxtab
+12-31 00:52:20.827  6553  6553 W linux-start: type=1400 audit(0.0:49): avc: granted { execute_no_trans } for path="/data/user/0/app.linuxtab/files/proot" dev="dm-34" ino=139922 scontext=u:r:untrusted_app_27:s0:c174,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c174,c256,c512,c768 tclass=file app=app.linuxtab
+12-31 00:52:22.265   491   584 I ActivityManager: Force stopping app.linuxtab appid=10174 user=0: from pid 6606
+12-31 00:52:22.266   491   584 I ActivityManager: Killing 5926:app.linuxtab/u0a174 (adj 0): stop app.linuxtab due to from pid 6606
+12-31 00:52:22.327   491  2166 I WindowManager: WIN DEATH: Window{9a5eb60 u0 app.linuxtab/app.linuxtab.MainActivity}
+12-31 00:52:22.327   491  2166 W InputManager-JNI: Input channel object '9a5eb60 app.linuxtab/app.linuxtab.MainActivity (client)' was disposed without first being removed with the input manager!
+12-31 00:52:22.328   491   728 D ConnectivityService: releasing NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ] (release request)
+12-31 00:52:22.373   491   584 I ActivityManager: Killing 5954:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i1 (adj 0): isolated not needed
+12-31 00:52:22.374   491   584 W ActivityTaskManager: Force removing ActivityRecord{814124b u0 app.linuxtab/.MainActivity} t10 f}}: app died, no saved state
+12-31 00:52:22.446  1009  1009 D CarrierSvcBindHelper: onHandleForceStop: [app.linuxtab]
+12-31 00:52:22.449   491  1114 V ActivityManager: Got obituary of 5926:app.linuxtab
+12-31 00:52:27.254  6676  6676 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:27.308  6693  6693 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:28.280  6740  6740 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:28.348  6757  6757 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:28.408  6774  6774 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:28.477  6791  6791 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:28.556  6808  6808 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:29.913   491  2579 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.linuxtab/.MainActivity} from uid 2000
+12-31 00:52:29.976   491  2579 V SplashScreenExceptionList: SplashScreen checking exception for package app.linuxtab (target sdk:28) -> false
+12-31 00:52:30.068   491   527 I ActivityManager: Start proc 6884:app.linuxtab/u0a174 for next-top-activity {app.linuxtab/app.linuxtab.MainActivity}
+12-31 00:52:30.098  6884  6884 I app.linuxtab: Late-enabling -Xcheck:jni
+12-31 00:52:30.148   491  2166 D CoreBackPreview: Window{2e317e5 u0 Splash Screen app.linuxtab}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5b24d61, mPriority=0}
+12-31 00:52:30.306  6884  6884 I app.linuxtab: Using CollectorTypeCC GC.
+12-31 00:52:30.307  6884  6884 W app.linuxtab: Unexpected CPU variant for x86: x86_64.
+12-31 00:52:30.307  6884  6884 W app.linuxtab: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-31 00:52:30.498  6867  6867 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:30.592  6884  6884 W ziparchive: Unable to open '/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.dm': No such file or directory
+12-31 00:52:30.592  6884  6884 W ziparchive: Unable to open '/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.dm': No such file or directory
+12-31 00:52:30.702  6905  6905 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:30.867  6884  6884 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.apk. target_sdk_version=28, uses_libraries=, library_path=/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.linuxtab
+12-31 00:52:30.881  6884  6884 V GraphicsEnvironment: ANGLE Developer option for 'app.linuxtab' set to: 'default'
+12-31 00:52:30.881  6884  6884 V GraphicsEnvironment: ANGLE GameManagerService for app.linuxtab: false
+12-31 00:52:31.016  6884  6884 W app.linuxtab: Entry not found
+12-31 00:52:31.062  6925  6925 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:31.083  6884  6884 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-31 00:52:31.084  6884  6884 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-31 00:52:31.084  6884  6884 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-31 00:52:31.084  6884  6884 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-31 00:52:31.084  6884  6884 W app.linuxtab: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-31 00:52:31.120  6884  6952 I cr_VariationsUtils: Failed reading seed file "/data/user/0/app.linuxtab/app_webview/variations_seed_new"
+12-31 00:52:31.152   491   527 I ActivityManager: Start proc 6956:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {app.linuxtab/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 00:52:31.196  6956  6956 I cr_WebViewApkApp: Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-31 00:52:31.233  6960  6960 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:31.245   491  2084 D ConnectivityService: requestNetwork for uid/pid:10174/6884 activeRequest: null callbackRequest: 149 [NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-31 00:52:31.246   491   721 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:52:31.246   491   721 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:52:31.246   491   721 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:52:31.246   491   721 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10174 RequestorUid: 10174 RequestorPkg: app.linuxtab UnderlyingNetworks: Null] ]
+12-31 00:52:31.272  6884  6990 W app.linuxtab: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+12-31 00:52:31.345   491   513 D CoreBackPreview: Window{9205af4 u0 app.linuxtab/app.linuxtab.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6d3a663, mPriority=0}
+12-31 00:52:31.411  6884  6955 W GmsClient: 	at PC.a(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:38)
+12-31 00:52:31.411  6884  6955 W GmsClient: 	at IC.l(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:160)
+12-31 00:52:31.411  6884  6955 W GmsClient: 	at CD.run(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:95)
+12-31 00:52:31.411  6884  6955 W GmsClient: 	at lt0.dispatchMessage(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+12-31 00:52:31.411  6884  6955 W GmsClient: 	at PC.a(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:38)
+12-31 00:52:31.411  6884  6955 W GmsClient: 	at IC.l(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:160)
+12-31 00:52:31.411  6884  6955 W GmsClient: 	at CD.run(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:95)
+12-31 00:52:31.411  6884  6955 W GmsClient: 	at lt0.dispatchMessage(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:1)
+12-31 00:52:31.649  7045  7045 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:52:31.775   491   515 W ziparchive: Unable to open '/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.dm': No such file or directory
+12-31 00:52:31.779   491   515 I ActivityTaskManager: Displayed app.linuxtab/.MainActivity: +1s861ms
+12-31 00:52:32.088  1463  1463 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.linuxtab fieldId=-1 fieldName=null extras=null}, false)
+12-31 00:52:32.478   491  2084 W InputManager-JNI: Input channel object '2e317e5 Splash Screen app.linuxtab (client)' was disposed without first being removed with the input manager!
+12-31 00:52:32.479   491  1113 D CoreBackPreview: Window{2e317e5 u0 Splash Screen app.linuxtab EXITING}: Setting back callback null
+12-31 00:52:38.172  7289  7289 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 00:52:38.177  7289  7289 I AndroidRuntime: Using default boot image
+12-31 00:52:38.177  7289  7289 I AndroidRuntime: Leaving lock profiling enabled
+12-31 00:52:38.330  7289  7289 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 00:52:39.769  7289  7289 D AndroidRuntime: Shutting down VM
+12-31 00:52:41.133  6884  6896 I app.linuxtab: Background concurrent copying GC freed 27061(2168KB) AllocSpace objects, 5(100KB) LOS objects, 49% free, 9891KB/19MB, paused 65us,14us total 110.155ms
+12-31 00:52:41.785  7316  7316 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 00:52:41.792  7316  7316 I AndroidRuntime: Using default boot image
+12-31 00:52:41.792  7316  7316 I AndroidRuntime: Leaving lock profiling enabled
+12-31 00:52:42.040  7316  7316 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 00:52:43.116  7316  7316 D AndroidRuntime: Shutting down VM
+12-31 00:52:44.630  7430  7430 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 00:52:44.641  7430  7430 I AndroidRuntime: Using default boot image
+12-31 00:52:44.641  7430  7430 I AndroidRuntime: Leaving lock profiling enabled
+12-31 00:52:44.757  7430  7430 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 00:52:45.794  7430  7430 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b5fa; boundsInParent: Rect(127, 154 - 1046, 765); boundsInScreen: Rect(127, 154 - 1046, 765); packageName: app.linuxtab; className: android.view.View; text: Unable to play media.; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: camV; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: false; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_CONTEXT_CLICK - null, AccessibilityAction: ACTION_NEXT_HTML_ELEMENT - null, AccessibilityAction: ACTION_PREVIOUS_HTML_ELEMENT - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-31 00:52:45.814  7430  7430 D AndroidRuntime: Shutting down VM
+12-31 00:52:55.077   491  1111 W NotificationService: Toast already killed. pkg=app.linuxtab token=android.os.BinderProxy@b87e9db
+12-31 00:52:56.957  6884  6895 I app.linuxtab: Compiler allocated 4355KB to compile void android.view.ViewRootImpl.performTraversals()
+12-31 00:53:02.611  7677  7677 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:53:02.974  7694  7694 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:53:03.267  7714  7714 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:53:03.584  7734  7734 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:53:23.335   491  2546 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=app.linuxtab/.MainActivity} from uid 2000
+12-31 00:53:24.172   491   515 W ziparchive: Unable to open '/data/app/~~vOFpmagggdW6fgtse8isyw==/app.linuxtab-j5cmLbR7nZwtMTvrYzjagw==/base.dm': No such file or directory
+12-31 00:53:24.238  1463  1463 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.linuxtab fieldId=-1 fieldName=null extras=null}, false)
+12-31 00:53:47.448  1463  1463 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=app.linuxtab fieldId=-1 fieldName=null extras=null}, false)
+12-31 00:53:47.578  1463  1463 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=app.linuxtab fieldId=-1 fieldName=null extras=null}, false)
+12-31 00:53:47.696   491  2083 D ContentCapturePerUserService: Notified activity assist data for activity: Token{838a3b0 ActivityRecord{c1d8229 u0 app.linuxtab/.MainActivity} t11}} without a session Id
+12-31 00:53:47.838  1463  1463 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c0a1(WebEditText) imeOptions=0x12000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=app.linuxtab fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-31 00:53:47.948   491   779 D CoreBackPreview: Window{9205af4 u0 app.linuxtab/app.linuxtab.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ffba55, mPriority=0}
+12-31 00:53:49.131   491   603 W InputDispatcher: Dispatching key to 9205af4 app.linuxtab/app.linuxtab.MainActivity even though there are other unprocessed events
+12-31 00:53:51.230  1463  1463 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.linuxtab fieldId=-1 fieldName=null extras=null}, true)
+12-31 00:53:51.299   491  2546 D CoreBackPreview: Window{9205af4 u0 app.linuxtab/app.linuxtab.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a63e200, mPriority=0}
+12-31 00:53:52.033   491  1063 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=file:///... typ=text/plain flg=0x10000000 cmp=app.linuxtab/.MainActivity} from uid 2000
+12-31 00:53:55.297  8038  8038 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 00:53:55.307  8038  8038 I AndroidRuntime: Using default boot image
+12-31 00:53:55.312  8038  8038 I AndroidRuntime: Leaving lock profiling enabled
+12-31 00:53:55.593  8038  8038 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-31 00:53:55.674  8038  8038 D AndroidRuntime: Shutting down VM
+12-31 00:53:58.564  8057  8057 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 00:53:58.567  8057  8057 I AndroidRuntime: Using default boot image
+12-31 00:53:58.567  8057  8057 I AndroidRuntime: Leaving lock profiling enabled
+12-31 00:53:58.642  8057  8057 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-31 00:53:58.647  8057  8057 D AndroidRuntime: Shutting down VM
+12-31 00:53:59.503   491  2576 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://media/... typ=text/plain flg=0x10000000 cmp=app.linuxtab/.MainActivity} from uid 2000
+12-31 00:54:04.728   491  2583 W NotificationService: Toast already killed. pkg=app.linuxtab token=android.os.BinderProxy@f9af705
+12-31 00:54:11.225  8103  8103 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 00:54:11.228  8103  8103 I AndroidRuntime: Using default boot image
+12-31 00:54:11.228  8103  8103 I AndroidRuntime: Leaving lock profiling enabled
+12-31 00:54:11.318  8103  8103 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 00:54:12.335  8103  8103 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b604; boundsInParent: Rect(127, 154 - 1046, 765); boundsInScreen: Rect(127, 154 - 1046, 765); packageName: app.linuxtab; className: android.view.View; text: Unable to play media.; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: camV; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: false; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SHOW_ON_SCREEN - null, AccessibilityAction: ACTION_CONTEXT_CLICK - null, AccessibilityAction: ACTION_NEXT_HTML_ELEMENT - null, AccessibilityAction: ACTION_PREVIOUS_HTML_ELEMENT - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-31 00:54:12.347  8103  8103 D AndroidRuntime: Shutting down VM

@@ -1,0 +1,11 @@
++ local i rc
++ for i in 1 2 3
++ P1 /usr/bin/env -i HOME=/root LANG=C.UTF-8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin GEOM=1600x1000 DPI=120 /usr/local/bin/start-desktop
++ /home/runner/work/linux-tab/linux-tab/out/proot --link2symlink --kill-on-exit -r /home/runner/work/linux-tab/linux-tab/work/rootfs -b /dev -b /proc -b /sys -b /home/runner/work/linux-tab/linux-tab/work/shm:/dev/shm -b /home/runner/work/linux-tab/linux-tab/work/run:/run/linuxtab -w /root /usr/bin/env -i HOME=/root LANG=C.UTF-8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin GEOM=1600x1000 DPI=120 /usr/local/bin/start-desktop
+
+(xfsettingsd:2946): libupower-glib-WARNING **: 00:33:28.198: Couldn't connect to proxy: Could not connect: No such file or directory
+
+(xfsettingsd:2946): xfsettingsd-WARNING **: 00:33:28.870: Failed to get the _NET_NUMBER_OF_DESKTOPS property.
+
+(thunar:2994): GVFS-RemoteVolumeMonitor-WARNING **: 00:35:14.734: remote volume monitor with dbus name org.gtk.vfs.UDisks2VolumeMonitor is not supported
+server X berhenti

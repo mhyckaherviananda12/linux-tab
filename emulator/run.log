@@ -1,0 +1,59 @@
+Perangkat: sdk_gphone64_x86_64, Android 13
+WebView:   Current WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+Physical size: 2560x1800
+Performing Streamed Install
+Success
+LULUS  pasang APK
+8099
+/tmp/tmp.ALm6koHXyK/base.json: 1 file pushed, 0 skipped. 3.7 MB/s (185 bytes in 0.000s)
+LULUS  Linux dasar diunduh dan dipasang di Android
+LULUS  tautan keras terbaca
+LULUS  lapisan MhyOs terpasang
+/tmp/tmp.ALm6koHXyK/base.json: 1 file pushed, 0 skipped. 2.9 MB/s (185 bytes in 0.000s)
+LULUS  Linux dasar diganti
+LULUS  berkas pengguna tetap ada setelah Linux diganti
+LULUS  sisa unduhan dihapus
+/tmp/tmp.ALm6koHXyK/paket.json: 1 file pushed, 0 skipped. 5.0 MB/s (265 bytes in 0.000s)
+xterm: cannot load font "-misc-fixed-medium-r-semicondensed--13-120-75-75-c-60-iso10646-1"
+5901
+Starting: Intent { cmp=app.linuxtab/.MainActivity }
+LULUS  WebView dapat diperiksa
+LULUS  halaman termuat (complete)
+LULUS  jembatan Android ada (true)
+LULUS  tidak ada kesalahan JS saat mulai ([])
+LULUS  layar Linux tersambung lewat mesin gambar cepat
+LULUS  warna dan letak layar benar di belakang taskbar (32 96 192, 255 128 0)
+LULUS  GPU menggambar (true)
+LULUS  tidak memakai noVNC (0)
+LULUS  geser bilah judul memindah jendela (205,179 ke 508,381)
+LULUS  geser isi menggulir tanpa memindah jendela
+LULUS  taskbar menyatu (1)
+INFO   mesin cepat {"halaman":3,"patah":2,"layar":3,"gpu_ms":167.3}
+LULUS  mesin gambar cadangan (noVNC) tetap jalan
+INFO   mesin lama {"halaman":13,"patah":12,"layar":0,"gpu_ms":0}
+LULUS  kembali ke mesin cepat
+Warning: Activity not started, its current task has been brought to the front
+LULUS  layar tampil lagi setelah pindah aplikasi
+LULUS  Start terbuka (1visible)
+LULUS  Start tampil di atas layar Linux (244 246 251)
+/tmp/nada.pcm: 1 file pushed, 0 skipped. 66.1 MB/s (384000 bytes in 0.006s)
+LULUS  suara diputar AudioTrack lalu tidur ({"bunyi":true,"byte":373504} lalu {"bunyi":false,"byte":384000})
+LULUS  volume bisa diatur (true)
+LULUS  server punya pena (true)
+LULUS  S Pen sampai ke Linux sebagai pena dengan tekanan (gerak 42, tekan 1, tekanan tertinggi 2048.0)
+LULUS  S Pen tidak menggeser jendela
+LULUS  teks Android ditempel di Linux (dari Android Ω dua)
+LULUS  teks yang disalin di Linux masuk papan klip Android (true 17)
+LULUS  teks Linux ditempel di Android (dari Linux € satu)
+/tmp/uji baru.py: 1 file pushed, 0 skipped. 0.1 MB/s (9 bytes in 0.000s)
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+LULUS  berkas Android dibuka di tempat aslinya (mhyos-buka '/sdcard/Download/uji baru.py')
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+LULUS  berkas lewat penyedia konten terbuka (mhyos-buka '/sdcard/Download/uji baru.py')
+LULUS  MhyOs muncul di pilihan Buka dengan
+LULUS  paket ESP32 terpasang (true)
+LULUS  isi paket ada di Linux
+LULUS  paket bisa dihapus (false)
+LULUS  tidak ada kesalahan JS sampai akhir ([])
+LULUS  tidak ada crash
+RINGKASAN lulus=39 gagal=0

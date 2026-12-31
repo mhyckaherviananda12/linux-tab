@@ -1,0 +1,45 @@
+Perangkat: sdk_gphone64_x86_64, Android 13
+WebView:   Current WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+Physical size: 2560x1800
+LULUS  pasang APK
+LULUS  Linux dasar diunduh dan dipasang di Android
+LULUS  tautan keras terbaca
+LULUS  lapisan MhyOs terpasang
+LULUS  Linux dasar diganti
+LULUS  berkas pengguna tetap ada setelah Linux diganti
+LULUS  sisa unduhan dihapus
+LULUS  WebView dapat diperiksa
+LULUS  halaman termuat (complete)
+LULUS  jembatan Android ada (true)
+LULUS  tidak ada kesalahan JS saat mulai ([])
+LULUS  layar Linux tersambung lewat mesin gambar cepat
+LULUS  warna dan letak layar benar di belakang taskbar (32 96 192, 255 128 0)
+LULUS  GPU menggambar (true)
+LULUS  tidak memakai noVNC (0)
+LULUS  geser bilah judul memindah jendela (205,179 ke 508,381)
+LULUS  geser isi menggulir tanpa memindah jendela
+LULUS  taskbar menyatu (1)
+INFO   mesin cepat {"halaman":3,"patah":2,"layar":3,"gpu_ms":167.3}
+LULUS  mesin gambar cadangan (noVNC) tetap jalan
+INFO   mesin lama {"halaman":13,"patah":12,"layar":0,"gpu_ms":0}
+LULUS  kembali ke mesin cepat
+LULUS  layar tampil lagi setelah pindah aplikasi
+LULUS  Start terbuka (1visible)
+LULUS  Start tampil di atas layar Linux (244 246 251)
+LULUS  suara diputar AudioTrack lalu tidur ({"bunyi":true,"byte":373504} lalu {"bunyi":false,"byte":384000})
+LULUS  volume bisa diatur (true)
+LULUS  server punya pena (true)
+LULUS  S Pen sampai ke Linux sebagai pena dengan tekanan (gerak 42, tekan 1, tekanan tertinggi 2048.0)
+LULUS  S Pen tidak menggeser jendela
+LULUS  teks Android ditempel di Linux (dari Android Ω dua)
+LULUS  teks yang disalin di Linux masuk papan klip Android (true 17)
+LULUS  teks Linux ditempel di Android (dari Linux € satu)
+LULUS  berkas Android dibuka di tempat aslinya (mhyos-buka '/sdcard/Download/uji baru.py')
+LULUS  berkas lewat penyedia konten terbuka (mhyos-buka '/sdcard/Download/uji baru.py')
+LULUS  MhyOs muncul di pilihan Buka dengan
+LULUS  paket ESP32 terpasang (true)
+LULUS  isi paket ada di Linux
+LULUS  paket bisa dihapus (false)
+LULUS  tidak ada kesalahan JS sampai akhir ([])
+LULUS  tidak ada crash
+RINGKASAN lulus=39 gagal=0
