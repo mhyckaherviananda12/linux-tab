@@ -41,6 +41,12 @@ sudo chroot "$R" env PYTHONPATH=/usr/lib/python3/dist-packages:/usr/lib/mypaint 
 sudo chroot "$R" gcc -O2 -shared -fPIC -o /usr/local/lib/libserialshim.so /usr/local/src/serialshim.c -ldl
 sudo chroot "$R" gcc -O2 -shared -fPIC -o /usr/local/lib/mhyos-v4l2.so /usr/local/src/mhyos-v4l2.c -ldl -ljpeg -lpthread
 sudo chroot "$R" glib-compile-schemas /usr/share/glib-2.0/schemas
+# Cache ikon dan jenis berkas ikut diperbarui, kalau tidak ikon dan berkas milik program di lapisan tidak dikenali
+sudo chroot "$R" gtk-update-icon-cache -q -f /usr/share/icons/hicolor; sudo chroot "$R" update-desktop-database -q /usr/share/applications; sudo chroot "$R" update-mime-database /usr/share/mime
+mkdir -p "$L/usr/share/mime" "$L/usr/share/icons/hicolor" "$L/usr/share/applications"
+sudo cp "$R/usr/share/icons/hicolor/icon-theme.cache" "$L/usr/share/icons/hicolor/"; sudo cp "$R/usr/share/applications/mimeinfo.cache" "$L/usr/share/applications/"
+(cd "$R/usr/share/mime" && find . -maxdepth 1 -type f -exec sudo cp {} "$L/usr/share/mime/" \;)
+grep -c mypaint-brush-symbolic "$L/usr/share/icons/hicolor/icon-theme.cache"
 sudo cp "$R"/usr/local/lib/{libserialshim,mhyos-v4l2}.so "$L/usr/local/lib/"
 sudo cp "$R/usr/share/glib-2.0/schemas/gschemas.compiled" "$L/usr/share/glib-2.0/schemas/"
 sudo chown -R "$(id -u):$(id -g)" "$L"

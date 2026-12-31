@@ -44,7 +44,8 @@ thunar --daemon &
 xfconf-query -c xfwm4 -p /general/margin_bottom -s $(( (60 * DPI + 48) / 96 )) 2>/dev/null
 # Tema dan wallpaper terakhir yang dipilih di Pengaturan
 [ -f "$HOME/.config/mhyos/tema" ] && /usr/local/bin/mhyos-tema "$(cat "$HOME/.config/mhyos/tema")" "$(cat "$HOME/.config/mhyos/wallpaper" 2>/dev/null)" > /tmp/tema.log 2>&1
-/usr/local/bin/winlist > /tmp/winlist.log 2>&1 &
+# Daftar jendela untuk taskbar, dinyalakan ulang otomatis bila berhenti
+: > /tmp/winlist.log; ( while true; do /usr/local/bin/winlist >> /tmp/winlist.log 2>&1; sleep 1; done ) &
 # Suara. Dinyalakan ulang otomatis bila berhenti
 ( export PULSE_RUNTIME_PATH=/tmp/mhyos-pulse PULSE_STATE_PATH=/tmp/mhyos-pulse; mkdir -p /tmp/mhyos-pulse; chmod 700 /tmp/mhyos-pulse
   while true; do rm -f /tmp/mhyos-pulse.sock /tmp/mhyos-pulse/pid; env -u LD_PRELOAD pulseaudio -n -F /etc/mhyos/suara.pa --daemonize=no --use-pid-file=no --disallow-exit >> /tmp/suara.log 2>&1; sleep 3; done ) &
