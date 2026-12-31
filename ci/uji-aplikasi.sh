@@ -78,7 +78,9 @@ PY
 js "Android.copyText('dari Android \u03a9 dua');'ok'" >/dev/null; sleep 2
 K=$(timeout 6 xclip -selection clipboard -o -t UTF8_STRING); [ "$K" = "dari Android Ω dua" ] && lulus "teks Android ditempel di Linux ($K)" || gagal "teks Android ke Linux ($K)"
 printf 'dari Linux € satu' | xclip -selection clipboard; sleep 2
-js "(()=>{let t=document.getElementById('ujiklip')||document.createElement('textarea');t.id='ujiklip';t.style.cssText='position:fixed;left:20px;top:20px;z-index:99';document.body.appendChild(t);t.value='';t.focus();return 'ok'})()" >/dev/null; sleep 1; adb shell input keyevent 279; sleep 2
+js "(()=>{let t=document.getElementById('ujiklip')||document.createElement('textarea');t.id='ujiklip';t.style.cssText='position:fixed;left:20px;top:20px;z-index:99';document.body.appendChild(t);t.value='';t.focus();return 'ok'})()" >/dev/null; sleep 1
+periksa "teks yang disalin di Linux masuk papan klip Android" "Linux.klipInfo()" "true 17"
+adb shell input tap 60 50; sleep 1; adb shell input keycombination 113 50; sleep 2 # Ctrl dan V
 periksa "teks Linux ditempel di Android" "document.getElementById('ujiklip').value" "dari Linux € satu"
 js "document.getElementById('ujiklip').remove();'ok'" >/dev/null
 

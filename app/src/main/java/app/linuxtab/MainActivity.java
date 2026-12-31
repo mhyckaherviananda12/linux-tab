@@ -317,7 +317,8 @@ public class MainActivity extends Activity {
             if (f != null) asli = android.system.Os.readlink("/proc/self/fd/" + f.getFd());
         } catch (Exception ignored) { }
         if (asli != null) {
-            asli = asli.replaceFirst("^/(?:mnt/(?:user|pass_through|runtime/[a-z]+)/\\d+|storage)/emulated/", "/storage/emulated/").replaceFirst("^/data/media/", "/storage/emulated/");
+            asli = asli.replaceFirst("^/(?:mnt/(?:user|pass_through|runtime/[a-z]+)/\\d+|storage)/emulated/", "/storage/emulated/").replaceFirst("^/data/media/", "/storage/emulated/")
+                    .replaceFirst("^/(?:sdcard|mnt/sdcard|storage/self/primary|mnt/user/\\d+/primary)/", "/storage/emulated/0/");
             if (asli.startsWith("/storage/") && new File(asli).canRead())
                 return asli.startsWith("/storage/emulated/0/") ? "/sdcard/" + asli.substring(20) : asli;
         }
@@ -371,6 +372,7 @@ public class MainActivity extends Activity {
 
     private String nameOf(Uri u) {
         String name = "berkas";
+        if ("file".equals(u.getScheme()) && u.getLastPathSegment() != null) return u.getLastPathSegment();
         try (Cursor c = getContentResolver().query(u, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
             if (c != null && c.moveToFirst()) {
                 String n = c.getString(0);
@@ -607,6 +609,13 @@ public class MainActivity extends Activity {
             int max = am.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC);
             if (v >= 0) am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, Math.round(Math.min(100, v) * max / 100f), 0);
             return Math.round(am.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) * 100f / max);
+        }
+        /** Untuk uji, apakah isi papan klip Android sekarang berasal dari Linux dan berapa panjangnya. */
+        @JavascriptInterface public String klipInfo() {
+            android.content.ClipDescription d = klip.getPrimaryClipDescription();
+            boolean linux = d != null && d.getLabel() != null && KLIP_LINUX.contentEquals(d.getLabel());
+            ClipData c = linux ? klip.getPrimaryClip() : null;
+            return linux + " " + (c == null || c.getItemCount() == 0 ? 0 : c.getItemAt(0).getText().length());
         }
         @JavascriptInterface public String suaraInfo() { return "{\"bunyi\":" + suara.bunyi + ",\"byte\":" + suara.diputar + "}"; }
 
